@@ -1,0 +1,5948 @@
+{
+  "stats": {
+    "Total Net Profit ($)": -17435.68,
+    "Gross Profit ($)": 97593.05,
+    "Gross Loss ($)": 115028.73,
+    "Win Rate (%)": 52.27,
+    "Loss Rate (%)": 47.73,
+    "Profit Factor": 0.848,
+    "Recovery Factor": -0.878,
+    "Sharpe Ratio": -0.373,
+    "Sortino Ratio": -0.301,
+    "Calmar Ratio": 0.01,
+    "Expectancy ($/trade)": -11.01,
+    "Avg R Multiple": -0.072,
+    "Average Win ($)": 117.87,
+    "Average Loss ($)": -152.15,
+    "Largest Win ($)": 298.46,
+    "Largest Loss ($)": -221.65,
+    "Avg Trade Duration (h)": 291.89,
+    "Number of Trades": 1584,
+    "Number of Winning Trades": 828,
+    "Number of Losing Trades": 756,
+    "Max Consecutive Wins": 9,
+    "Max Consecutive Losses": 8,
+    "Max Drawdown (%)": 47.224,
+    "Max Drawdown ($)": 19849.03,
+    "Equity High ($)": 42031.84,
+    "Equity Low ($)": 22182.81,
+    "Annual Return (%)": 0.46
+  },
+  "stats_in_sample": {
+    "Total Net Profit ($)": -11796.07,
+    "Gross Profit ($)": 75170.9,
+    "Gross Loss ($)": 86966.97,
+    "Win Rate (%)": 53.88,
+    "Loss Rate (%)": 46.12,
+    "Profit Factor": 0.864,
+    "Recovery Factor": -0.837,
+    "Sharpe Ratio": -10.106,
+    "Sortino Ratio": -50.445,
+    "Calmar Ratio": -0.055,
+    "Expectancy ($/trade)": -10.65,
+    "Avg R Multiple": -0.06,
+    "Average Win ($)": 125.91,
+    "Average Loss ($)": -170.19,
+    "Largest Win ($)": 298.46,
+    "Largest Loss ($)": -221.65,
+    "Avg Trade Duration (h)": 395.45,
+    "Number of Trades": 1108,
+    "Number of Winning Trades": 597,
+    "Number of Losing Trades": 511,
+    "Max Consecutive Wins": 9,
+    "Max Consecutive Losses": 9,
+    "Max Drawdown (%)": 64.191,
+    "Max Drawdown ($)": 14091.23,
+    "Equity High ($)": 21951.89,
+    "Equity Low ($)": 7860.66,
+    "Annual Return (%)": -3.5
+  },
+  "stats_out_of_sample": {
+    "Total Net Profit ($)": -5639.61,
+    "Gross Profit ($)": 22422.14,
+    "Gross Loss ($)": 28061.76,
+    "Win Rate (%)": 48.53,
+    "Loss Rate (%)": 51.47,
+    "Profit Factor": 0.799,
+    "Recovery Factor": -0.875,
+    "Sharpe Ratio": -15.828,
+    "Sortino Ratio": -112.745,
+    "Calmar Ratio": -0.653,
+    "Expectancy ($/trade)": -11.85,
+    "Avg R Multiple": -0.101,
+    "Average Win ($)": 97.07,
+    "Average Loss ($)": -114.54,
+    "Largest Win ($)": 257.21,
+    "Largest Loss ($)": -163.66,
+    "Avg Trade Duration (h)": 50.82,
+    "Number of Trades": 476,
+    "Number of Winning Trades": 231,
+    "Number of Losing Trades": 245,
+    "Max Consecutive Wins": 5,
+    "Max Consecutive Losses": 8,
+    "Max Drawdown (%)": 31.364,
+    "Max Drawdown ($)": 6446.23,
+    "Equity High ($)": 20553.0,
+    "Equity Low ($)": 14106.77,
+    "Annual Return (%)": -20.48
+  },
+  "monte_carlo": {
+    "final_equity_p5": -6627.8,
+    "final_equity_p50": 2514.29,
+    "final_equity_p95": 11705.92,
+    "max_dd_p5": 51.9,
+    "max_dd_p50": 91.75,
+    "max_dd_p95": 135.28,
+    "risk_of_ruin_pct": 90.97,
+    "exp_max_win_streak": 14.0,
+    "exp_max_los_streak": 13.0
+  },
+  "walk_forward": [
+    {
+      "fold": 1,
+      "start": "2000-01-05",
+      "end": "2011-04-19",
+      "n_trades": 316,
+      "net_pnl": -1869.15,
+      "win_rate": 54.4,
+      "profit_factor": 0.934
+    },
+    {
+      "fold": 2,
+      "start": "2011-04-19",
+      "end": "2016-11-17",
+      "n_trades": 316,
+      "net_pnl": -6318.16,
+      "win_rate": 51.3,
+      "profit_factor": 0.763
+    },
+    {
+      "fold": 3,
+      "start": "2016-12-26",
+      "end": "2024-01-17",
+      "n_trades": 316,
+      "net_pnl": -2720.29,
+      "win_rate": 55.1,
+      "profit_factor": 0.877
+    },
+    {
+      "fold": 4,
+      "start": "2024-01-30",
+      "end": "2025-08-18",
+      "n_trades": 316,
+      "net_pnl": -3204.0,
+      "win_rate": 51.3,
+      "profit_factor": 0.848
+    },
+    {
+      "fold": 5,
+      "start": "2025-08-18",
+      "end": "2026-06-26",
+      "n_trades": 320,
+      "net_pnl": -3324.08,
+      "win_rate": 49.4,
+      "profit_factor": 0.805
+    }
+  ],
+  "robustness": {
+    "Baseline": {
+      "Net PnL": -17435.68,
+      "Win Rate %": 52.3,
+      "Profit Factor": 0.848,
+      "Max DD %": 89.32
+    },
+    "Wider spread (+50%)": {
+      "Net PnL": -16215.18,
+      "Win Rate %": 52.3,
+      "Profit Factor": 0.848,
+      "Max DD %": 83.506
+    },
+    "Worse slippage (+2x)": {
+      "Net PnL": -23718.59,
+      "Win Rate %": 52.3,
+      "Profit Factor": 0.799,
+      "Max DD %": 118.356
+    },
+    "Delayed exec (+1 bar)": {
+      "Net PnL": -16912.61,
+      "Win Rate %": 52.3,
+      "Profit Factor": 0.848,
+      "Max DD %": 86.836
+    },
+    "10% missed trades": {
+      "Net PnL": -15722.9,
+      "Win Rate %": 52.3,
+      "Profit Factor": 0.847,
+      "Max DD %": 81.037
+    },
+    "Slight exec diff": {
+      "Net PnL": -17447.92,
+      "Win Rate %": 52.3,
+      "Profit Factor": 0.848,
+      "Max DD %": 89.408
+    }
+  },
+  "breakdown": {
+    "year": [
+      {
+        "year": 2000,
+        "total_pnl": 1443.52,
+        "trades": 17,
+        "win_rate": 0.71
+      },
+      {
+        "year": 2001,
+        "total_pnl": -296.33,
+        "trades": 12,
+        "win_rate": 0.42
+      },
+      {
+        "year": 2002,
+        "total_pnl": 390.27,
+        "trades": 17,
+        "win_rate": 0.47
+      },
+      {
+        "year": 2003,
+        "total_pnl": -814.68,
+        "trades": 9,
+        "win_rate": 0.33
+      },
+      {
+        "year": 2004,
+        "total_pnl": 435.52,
+        "trades": 7,
+        "win_rate": 0.71
+      },
+      {
+        "year": 2005,
+        "total_pnl": -147.79,
+        "trades": 4,
+        "win_rate": 0.5
+      },
+      {
+        "year": 2006,
+        "total_pnl": -171.61,
+        "trades": 13,
+        "win_rate": 0.54
+      },
+      {
+        "year": 2007,
+        "total_pnl": -1060.3,
+        "trades": 10,
+        "win_rate": 0.3
+      },
+      {
+        "year": 2008,
+        "total_pnl": -1325.64,
+        "trades": 50,
+        "win_rate": 0.5
+      },
+      {
+        "year": 2009,
+        "total_pnl": 458.69,
+        "trades": 32,
+        "win_rate": 0.66
+      },
+      {
+        "year": 2010,
+        "total_pnl": -2.64,
+        "trades": 52,
+        "win_rate": 0.62
+      },
+      {
+        "year": 2011,
+        "total_pnl": -6018.32,
+        "trades": 304,
+        "win_rate": 0.5
+      },
+      {
+        "year": 2012,
+        "total_pnl": 439.99,
+        "trades": 26,
+        "win_rate": 0.65
+      },
+      {
+        "year": 2013,
+        "total_pnl": -369.25,
+        "trades": 47,
+        "win_rate": 0.57
+      },
+      {
+        "year": 2014,
+        "total_pnl": -332.26,
+        "trades": 7,
+        "win_rate": 0.43
+      },
+      {
+        "year": 2015,
+        "total_pnl": -651.27,
+        "trades": 9,
+        "win_rate": 0.33
+      },
+      {
+        "year": 2016,
+        "total_pnl": 52.19,
+        "trades": 18,
+        "win_rate": 0.61
+      },
+      {
+        "year": 2017,
+        "total_pnl": -161.24,
+        "trades": 5,
+        "win_rate": 0.4
+      },
+      {
+        "year": 2018,
+        "total_pnl": -39.64,
+        "trades": 15,
+        "win_rate": 0.53
+      },
+      {
+        "year": 2019,
+        "total_pnl": 458.39,
+        "trades": 18,
+        "win_rate": 0.72
+      },
+      {
+        "year": 2020,
+        "total_pnl": -1433.99,
+        "trades": 156,
+        "win_rate": 0.53
+      },
+      {
+        "year": 2021,
+        "total_pnl": -603.98,
+        "trades": 37,
+        "win_rate": 0.57
+      },
+      {
+        "year": 2022,
+        "total_pnl": 123.6,
+        "trades": 44,
+        "win_rate": 0.61
+      },
+      {
+        "year": 2023,
+        "total_pnl": -1126.29,
+        "trades": 34,
+        "win_rate": 0.47
+      },
+      {
+        "year": 2024,
+        "total_pnl": -985.73,
+        "trades": 148,
+        "win_rate": 0.55
+      },
+      {
+        "year": 2025,
+        "total_pnl": -3716.3,
+        "trades": 294,
+        "win_rate": 0.49
+      },
+      {
+        "year": 2026,
+        "total_pnl": -1980.59,
+        "trades": 199,
+        "win_rate": 0.49
+      }
+    ],
+    "quarter": [
+      {
+        "quarter": "2000Q1",
+        "total_pnl": 310.55,
+        "trades": 4,
+        "win_rate": 0.75
+      },
+      {
+        "quarter": "2000Q2",
+        "total_pnl": 618.41,
+        "trades": 6,
+        "win_rate": 0.67
+      },
+      {
+        "quarter": "2000Q3",
+        "total_pnl": -14.51,
+        "trades": 4,
+        "win_rate": 0.5
+      },
+      {
+        "quarter": "2000Q4",
+        "total_pnl": 529.06,
+        "trades": 3,
+        "win_rate": 1.0
+      },
+      {
+        "quarter": "2001Q1",
+        "total_pnl": -325.95,
+        "trades": 4,
+        "win_rate": 0.25
+      },
+      {
+        "quarter": "2001Q2",
+        "total_pnl": -330.87,
+        "trades": 4,
+        "win_rate": 0.25
+      },
+      {
+        "quarter": "2001Q3",
+        "total_pnl": 417.14,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "quarter": "2001Q4",
+        "total_pnl": -56.66,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "quarter": "2002Q1",
+        "total_pnl": 270.23,
+        "trades": 6,
+        "win_rate": 0.5
+      },
+      {
+        "quarter": "2002Q2",
+        "total_pnl": 356.29,
+        "trades": 5,
+        "win_rate": 0.6
+      },
+      {
+        "quarter": "2002Q3",
+        "total_pnl": -207.0,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "quarter": "2002Q4",
+        "total_pnl": -29.25,
+        "trades": 5,
+        "win_rate": 0.4
+      },
+      {
+        "quarter": "2003Q1",
+        "total_pnl": 172.31,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "quarter": "2003Q2",
+        "total_pnl": 42.14,
+        "trades": 3,
+        "win_rate": 0.67
+      },
+      {
+        "quarter": "2003Q3",
+        "total_pnl": -206.87,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "quarter": "2003Q4",
+        "total_pnl": -822.27,
+        "trades": 4,
+        "win_rate": 0.0
+      },
+      {
+        "quarter": "2004Q1",
+        "total_pnl": 89.79,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "quarter": "2004Q2",
+        "total_pnl": 217.48,
+        "trades": 4,
+        "win_rate": 0.75
+      },
+      {
+        "quarter": "2004Q4",
+        "total_pnl": 128.24,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "quarter": "2005Q2",
+        "total_pnl": -208.33,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "quarter": "2005Q3",
+        "total_pnl": -102.57,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "quarter": "2005Q4",
+        "total_pnl": 163.11,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "quarter": "2006Q1",
+        "total_pnl": 104.77,
+        "trades": 5,
+        "win_rate": 0.6
+      },
+      {
+        "quarter": "2006Q2",
+        "total_pnl": -206.7,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "quarter": "2006Q3",
+        "total_pnl": -617.54,
+        "trades": 3,
+        "win_rate": 0.0
+      },
+      {
+        "quarter": "2006Q4",
+        "total_pnl": 547.85,
+        "trades": 4,
+        "win_rate": 1.0
+      },
+      {
+        "quarter": "2007Q1",
+        "total_pnl": -817.53,
+        "trades": 4,
+        "win_rate": 0.0
+      },
+      {
+        "quarter": "2007Q2",
+        "total_pnl": -92.45,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "quarter": "2007Q3",
+        "total_pnl": -56.94,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "quarter": "2007Q4",
+        "total_pnl": -93.38,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "quarter": "2008Q1",
+        "total_pnl": -239.07,
+        "trades": 20,
+        "win_rate": 0.55
+      },
+      {
+        "quarter": "2008Q2",
+        "total_pnl": -831.23,
+        "trades": 12,
+        "win_rate": 0.33
+      },
+      {
+        "quarter": "2008Q3",
+        "total_pnl": 448.98,
+        "trades": 9,
+        "win_rate": 0.78
+      },
+      {
+        "quarter": "2008Q4",
+        "total_pnl": -704.32,
+        "trades": 9,
+        "win_rate": 0.33
+      },
+      {
+        "quarter": "2009Q1",
+        "total_pnl": -498.38,
+        "trades": 6,
+        "win_rate": 0.33
+      },
+      {
+        "quarter": "2009Q2",
+        "total_pnl": 393.03,
+        "trades": 8,
+        "win_rate": 0.75
+      },
+      {
+        "quarter": "2009Q3",
+        "total_pnl": 785.61,
+        "trades": 10,
+        "win_rate": 0.9
+      },
+      {
+        "quarter": "2009Q4",
+        "total_pnl": -221.57,
+        "trades": 8,
+        "win_rate": 0.5
+      },
+      {
+        "quarter": "2010Q1",
+        "total_pnl": -328.39,
+        "trades": 8,
+        "win_rate": 0.5
+      },
+      {
+        "quarter": "2010Q2",
+        "total_pnl": 5.86,
+        "trades": 10,
+        "win_rate": 0.6
+      },
+      {
+        "quarter": "2010Q3",
+        "total_pnl": -92.74,
+        "trades": 12,
+        "win_rate": 0.58
+      },
+      {
+        "quarter": "2010Q4",
+        "total_pnl": 412.63,
+        "trades": 22,
+        "win_rate": 0.68
+      },
+      {
+        "quarter": "2011Q1",
+        "total_pnl": -1505.12,
+        "trades": 63,
+        "win_rate": 0.49
+      },
+      {
+        "quarter": "2011Q2",
+        "total_pnl": -2925.79,
+        "trades": 105,
+        "win_rate": 0.45
+      },
+      {
+        "quarter": "2011Q3",
+        "total_pnl": -733.15,
+        "trades": 84,
+        "win_rate": 0.55
+      },
+      {
+        "quarter": "2011Q4",
+        "total_pnl": -854.25,
+        "trades": 52,
+        "win_rate": 0.54
+      },
+      {
+        "quarter": "2012Q1",
+        "total_pnl": -139.81,
+        "trades": 10,
+        "win_rate": 0.5
+      },
+      {
+        "quarter": "2012Q2",
+        "total_pnl": 479.11,
+        "trades": 7,
+        "win_rate": 0.86
+      },
+      {
+        "quarter": "2012Q3",
+        "total_pnl": 31.06,
+        "trades": 3,
+        "win_rate": 0.67
+      },
+      {
+        "quarter": "2012Q4",
+        "total_pnl": 69.62,
+        "trades": 6,
+        "win_rate": 0.67
+      },
+      {
+        "quarter": "2013Q1",
+        "total_pnl": -266.37,
+        "trades": 13,
+        "win_rate": 0.54
+      },
+      {
+        "quarter": "2013Q2",
+        "total_pnl": 512.52,
+        "trades": 10,
+        "win_rate": 0.8
+      },
+      {
+        "quarter": "2013Q3",
+        "total_pnl": -69.71,
+        "trades": 9,
+        "win_rate": 0.56
+      },
+      {
+        "quarter": "2013Q4",
+        "total_pnl": -545.68,
+        "trades": 15,
+        "win_rate": 0.47
+      },
+      {
+        "quarter": "2014Q2",
+        "total_pnl": -44.48,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "quarter": "2014Q3",
+        "total_pnl": -132.45,
+        "trades": 4,
+        "win_rate": 0.5
+      },
+      {
+        "quarter": "2014Q4",
+        "total_pnl": -155.33,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "quarter": "2015Q2",
+        "total_pnl": -307.45,
+        "trades": 2,
+        "win_rate": 0.0
+      },
+      {
+        "quarter": "2015Q3",
+        "total_pnl": -496.68,
+        "trades": 3,
+        "win_rate": 0.0
+      },
+      {
+        "quarter": "2015Q4",
+        "total_pnl": 152.86,
+        "trades": 4,
+        "win_rate": 0.75
+      },
+      {
+        "quarter": "2016Q1",
+        "total_pnl": -57.79,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "quarter": "2016Q2",
+        "total_pnl": 419.92,
+        "trades": 4,
+        "win_rate": 1.0
+      },
+      {
+        "quarter": "2016Q3",
+        "total_pnl": -392.72,
+        "trades": 6,
+        "win_rate": 0.33
+      },
+      {
+        "quarter": "2016Q4",
+        "total_pnl": 82.79,
+        "trades": 6,
+        "win_rate": 0.67
+      },
+      {
+        "quarter": "2017Q1",
+        "total_pnl": 217.47,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "quarter": "2017Q2",
+        "total_pnl": -378.71,
+        "trades": 4,
+        "win_rate": 0.25
+      },
+      {
+        "quarter": "2018Q1",
+        "total_pnl": -73.6,
+        "trades": 4,
+        "win_rate": 0.5
+      },
+      {
+        "quarter": "2018Q2",
+        "total_pnl": 263.89,
+        "trades": 4,
+        "win_rate": 0.75
+      },
+      {
+        "quarter": "2018Q3",
+        "total_pnl": -310.53,
+        "trades": 2,
+        "win_rate": 0.0
+      },
+      {
+        "quarter": "2018Q4",
+        "total_pnl": 80.6,
+        "trades": 5,
+        "win_rate": 0.6
+      },
+      {
+        "quarter": "2019Q1",
+        "total_pnl": 309.18,
+        "trades": 3,
+        "win_rate": 1.0
+      },
+      {
+        "quarter": "2019Q2",
+        "total_pnl": -426.43,
+        "trades": 6,
+        "win_rate": 0.33
+      },
+      {
+        "quarter": "2019Q3",
+        "total_pnl": 396.96,
+        "trades": 7,
+        "win_rate": 0.86
+      },
+      {
+        "quarter": "2019Q4",
+        "total_pnl": 178.69,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "quarter": "2020Q1",
+        "total_pnl": -77.61,
+        "trades": 25,
+        "win_rate": 0.56
+      },
+      {
+        "quarter": "2020Q2",
+        "total_pnl": 958.8,
+        "trades": 36,
+        "win_rate": 0.64
+      },
+      {
+        "quarter": "2020Q3",
+        "total_pnl": -496.18,
+        "trades": 40,
+        "win_rate": 0.52
+      },
+      {
+        "quarter": "2020Q4",
+        "total_pnl": -1818.99,
+        "trades": 55,
+        "win_rate": 0.45
+      },
+      {
+        "quarter": "2021Q1",
+        "total_pnl": 293.9,
+        "trades": 9,
+        "win_rate": 0.78
+      },
+      {
+        "quarter": "2021Q2",
+        "total_pnl": -74.13,
+        "trades": 13,
+        "win_rate": 0.62
+      },
+      {
+        "quarter": "2021Q3",
+        "total_pnl": -521.62,
+        "trades": 10,
+        "win_rate": 0.4
+      },
+      {
+        "quarter": "2021Q4",
+        "total_pnl": -302.14,
+        "trades": 5,
+        "win_rate": 0.4
+      },
+      {
+        "quarter": "2022Q1",
+        "total_pnl": 224.54,
+        "trades": 8,
+        "win_rate": 0.75
+      },
+      {
+        "quarter": "2022Q2",
+        "total_pnl": 309.61,
+        "trades": 15,
+        "win_rate": 0.67
+      },
+      {
+        "quarter": "2022Q3",
+        "total_pnl": -361.5,
+        "trades": 11,
+        "win_rate": 0.45
+      },
+      {
+        "quarter": "2022Q4",
+        "total_pnl": -49.04,
+        "trades": 10,
+        "win_rate": 0.6
+      },
+      {
+        "quarter": "2023Q1",
+        "total_pnl": -586.91,
+        "trades": 9,
+        "win_rate": 0.33
+      },
+      {
+        "quarter": "2023Q2",
+        "total_pnl": -317.23,
+        "trades": 13,
+        "win_rate": 0.54
+      },
+      {
+        "quarter": "2023Q3",
+        "total_pnl": -157.05,
+        "trades": 6,
+        "win_rate": 0.5
+      },
+      {
+        "quarter": "2023Q4",
+        "total_pnl": -65.09,
+        "trades": 6,
+        "win_rate": 0.5
+      },
+      {
+        "quarter": "2024Q1",
+        "total_pnl": -642.32,
+        "trades": 37,
+        "win_rate": 0.46
+      },
+      {
+        "quarter": "2024Q2",
+        "total_pnl": 462.52,
+        "trades": 23,
+        "win_rate": 0.7
+      },
+      {
+        "quarter": "2024Q3",
+        "total_pnl": -836.59,
+        "trades": 44,
+        "win_rate": 0.5
+      },
+      {
+        "quarter": "2024Q4",
+        "total_pnl": 30.66,
+        "trades": 44,
+        "win_rate": 0.59
+      },
+      {
+        "quarter": "2025Q1",
+        "total_pnl": -213.45,
+        "trades": 59,
+        "win_rate": 0.54
+      },
+      {
+        "quarter": "2025Q2",
+        "total_pnl": -1213.68,
+        "trades": 70,
+        "win_rate": 0.46
+      },
+      {
+        "quarter": "2025Q3",
+        "total_pnl": -1199.71,
+        "trades": 87,
+        "win_rate": 0.49
+      },
+      {
+        "quarter": "2025Q4",
+        "total_pnl": -1089.46,
+        "trades": 78,
+        "win_rate": 0.47
+      },
+      {
+        "quarter": "2026Q1",
+        "total_pnl": -1600.91,
+        "trades": 119,
+        "win_rate": 0.46
+      },
+      {
+        "quarter": "2026Q2",
+        "total_pnl": -379.67,
+        "trades": 80,
+        "win_rate": 0.52
+      }
+    ],
+    "month": [
+      {
+        "month": "2000-01",
+        "total_pnl": 516.53,
+        "trades": 3,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2000-02",
+        "total_pnl": -205.98,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2000-05",
+        "total_pnl": -269.37,
+        "trades": 3,
+        "win_rate": 0.33
+      },
+      {
+        "month": "2000-06",
+        "total_pnl": 887.78,
+        "trades": 3,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2000-07",
+        "total_pnl": 295.86,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2000-08",
+        "total_pnl": -103.9,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "month": "2000-09",
+        "total_pnl": -206.47,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2000-10",
+        "total_pnl": 296.62,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2000-11",
+        "total_pnl": 120.0,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2000-12",
+        "total_pnl": 112.45,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2001-01",
+        "total_pnl": 297.29,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2001-02",
+        "total_pnl": -206.89,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2001-03",
+        "total_pnl": -416.34,
+        "trades": 2,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2001-05",
+        "total_pnl": 85.79,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "month": "2001-06",
+        "total_pnl": -416.66,
+        "trades": 2,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2001-09",
+        "total_pnl": 417.14,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2001-10",
+        "total_pnl": -56.66,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "month": "2002-01",
+        "total_pnl": -412.81,
+        "trades": 2,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2002-02",
+        "total_pnl": 90.12,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "month": "2002-03",
+        "total_pnl": 592.93,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2002-04",
+        "total_pnl": -206.21,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2002-05",
+        "total_pnl": -209.07,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2002-06",
+        "total_pnl": 771.57,
+        "trades": 3,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2002-08",
+        "total_pnl": -207.0,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2002-10",
+        "total_pnl": 88.62,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "month": "2002-11",
+        "total_pnl": 296.57,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2002-12",
+        "total_pnl": -414.44,
+        "trades": 2,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2003-02",
+        "total_pnl": 172.31,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2003-06",
+        "total_pnl": 42.14,
+        "trades": 3,
+        "win_rate": 0.67
+      },
+      {
+        "month": "2003-07",
+        "total_pnl": -206.87,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2003-10",
+        "total_pnl": -207.67,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2003-11",
+        "total_pnl": -410.27,
+        "trades": 2,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2003-12",
+        "total_pnl": -204.33,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2004-02",
+        "total_pnl": -207.06,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2004-03",
+        "total_pnl": 296.85,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2004-04",
+        "total_pnl": -204.6,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2004-05",
+        "total_pnl": 121.43,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2004-06",
+        "total_pnl": 300.65,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2004-10",
+        "total_pnl": 128.24,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2005-06",
+        "total_pnl": -208.33,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2005-07",
+        "total_pnl": -206.68,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2005-08",
+        "total_pnl": 104.11,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2005-11",
+        "total_pnl": 163.11,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2006-01",
+        "total_pnl": 111.54,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2006-02",
+        "total_pnl": -412.92,
+        "trades": 2,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2006-03",
+        "total_pnl": 406.15,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2006-05",
+        "total_pnl": -206.7,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2006-07",
+        "total_pnl": -205.41,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2006-09",
+        "total_pnl": -412.12,
+        "trades": 2,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2006-10",
+        "total_pnl": 109.35,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2006-11",
+        "total_pnl": 192.27,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2006-12",
+        "total_pnl": 246.23,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2007-01",
+        "total_pnl": -206.82,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2007-03",
+        "total_pnl": -610.71,
+        "trades": 3,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2007-04",
+        "total_pnl": -197.59,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2007-06",
+        "total_pnl": 105.13,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2007-07",
+        "total_pnl": 135.73,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2007-09",
+        "total_pnl": -192.66,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2007-10",
+        "total_pnl": 100.9,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2007-11",
+        "total_pnl": -194.28,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2008-01",
+        "total_pnl": 310.76,
+        "trades": 5,
+        "win_rate": 0.8
+      },
+      {
+        "month": "2008-02",
+        "total_pnl": 64.97,
+        "trades": 7,
+        "win_rate": 0.57
+      },
+      {
+        "month": "2008-03",
+        "total_pnl": -614.8,
+        "trades": 8,
+        "win_rate": 0.38
+      },
+      {
+        "month": "2008-04",
+        "total_pnl": -315.38,
+        "trades": 5,
+        "win_rate": 0.4
+      },
+      {
+        "month": "2008-05",
+        "total_pnl": -147.27,
+        "trades": 5,
+        "win_rate": 0.4
+      },
+      {
+        "month": "2008-06",
+        "total_pnl": -368.58,
+        "trades": 2,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2008-07",
+        "total_pnl": 113.82,
+        "trades": 6,
+        "win_rate": 0.67
+      },
+      {
+        "month": "2008-08",
+        "total_pnl": 99.94,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2008-09",
+        "total_pnl": 235.22,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2008-10",
+        "total_pnl": -562.33,
+        "trades": 3,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2008-11",
+        "total_pnl": -38.24,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "month": "2008-12",
+        "total_pnl": -103.75,
+        "trades": 4,
+        "win_rate": 0.5
+      },
+      {
+        "month": "2009-02",
+        "total_pnl": -262.77,
+        "trades": 3,
+        "win_rate": 0.33
+      },
+      {
+        "month": "2009-03",
+        "total_pnl": -235.61,
+        "trades": 3,
+        "win_rate": 0.33
+      },
+      {
+        "month": "2009-04",
+        "total_pnl": 218.25,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2009-05",
+        "total_pnl": -32.65,
+        "trades": 4,
+        "win_rate": 0.5
+      },
+      {
+        "month": "2009-06",
+        "total_pnl": 207.43,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2009-07",
+        "total_pnl": 279.79,
+        "trades": 5,
+        "win_rate": 0.8
+      },
+      {
+        "month": "2009-08",
+        "total_pnl": 505.82,
+        "trades": 5,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2009-10",
+        "total_pnl": -12.9,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "month": "2009-11",
+        "total_pnl": -108.75,
+        "trades": 4,
+        "win_rate": 0.5
+      },
+      {
+        "month": "2009-12",
+        "total_pnl": -99.91,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "month": "2010-01",
+        "total_pnl": 12.9,
+        "trades": 3,
+        "win_rate": 0.67
+      },
+      {
+        "month": "2010-02",
+        "total_pnl": -275.21,
+        "trades": 3,
+        "win_rate": 0.33
+      },
+      {
+        "month": "2010-03",
+        "total_pnl": -66.08,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "month": "2010-04",
+        "total_pnl": -178.52,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2010-05",
+        "total_pnl": 101.91,
+        "trades": 4,
+        "win_rate": 0.75
+      },
+      {
+        "month": "2010-06",
+        "total_pnl": 82.46,
+        "trades": 5,
+        "win_rate": 0.6
+      },
+      {
+        "month": "2010-07",
+        "total_pnl": -109.95,
+        "trades": 9,
+        "win_rate": 0.56
+      },
+      {
+        "month": "2010-08",
+        "total_pnl": 86.74,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2010-09",
+        "total_pnl": -69.53,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "month": "2010-10",
+        "total_pnl": -35.91,
+        "trades": 5,
+        "win_rate": 0.6
+      },
+      {
+        "month": "2010-11",
+        "total_pnl": 245.39,
+        "trades": 10,
+        "win_rate": 0.7
+      },
+      {
+        "month": "2010-12",
+        "total_pnl": 203.15,
+        "trades": 7,
+        "win_rate": 0.71
+      },
+      {
+        "month": "2011-01",
+        "total_pnl": -547.72,
+        "trades": 17,
+        "win_rate": 0.53
+      },
+      {
+        "month": "2011-02",
+        "total_pnl": -880.07,
+        "trades": 21,
+        "win_rate": 0.43
+      },
+      {
+        "month": "2011-03",
+        "total_pnl": -77.33,
+        "trades": 25,
+        "win_rate": 0.52
+      },
+      {
+        "month": "2011-04",
+        "total_pnl": 794.83,
+        "trades": 41,
+        "win_rate": 0.59
+      },
+      {
+        "month": "2011-05",
+        "total_pnl": -2179.62,
+        "trades": 35,
+        "win_rate": 0.31
+      },
+      {
+        "month": "2011-06",
+        "total_pnl": -1541.0,
+        "trades": 29,
+        "win_rate": 0.41
+      },
+      {
+        "month": "2011-07",
+        "total_pnl": -318.53,
+        "trades": 24,
+        "win_rate": 0.54
+      },
+      {
+        "month": "2011-08",
+        "total_pnl": -1046.11,
+        "trades": 36,
+        "win_rate": 0.47
+      },
+      {
+        "month": "2011-09",
+        "total_pnl": 631.48,
+        "trades": 24,
+        "win_rate": 0.67
+      },
+      {
+        "month": "2011-10",
+        "total_pnl": -34.6,
+        "trades": 22,
+        "win_rate": 0.59
+      },
+      {
+        "month": "2011-11",
+        "total_pnl": -267.38,
+        "trades": 15,
+        "win_rate": 0.53
+      },
+      {
+        "month": "2011-12",
+        "total_pnl": -552.26,
+        "trades": 15,
+        "win_rate": 0.47
+      },
+      {
+        "month": "2012-01",
+        "total_pnl": -58.21,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "month": "2012-02",
+        "total_pnl": -212.09,
+        "trades": 3,
+        "win_rate": 0.33
+      },
+      {
+        "month": "2012-03",
+        "total_pnl": 130.49,
+        "trades": 5,
+        "win_rate": 0.6
+      },
+      {
+        "month": "2012-04",
+        "total_pnl": 382.25,
+        "trades": 6,
+        "win_rate": 0.83
+      },
+      {
+        "month": "2012-05",
+        "total_pnl": 96.87,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2012-07",
+        "total_pnl": -156.75,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2012-08",
+        "total_pnl": 93.58,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2012-09",
+        "total_pnl": 94.23,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2012-10",
+        "total_pnl": -139.09,
+        "trades": 4,
+        "win_rate": 0.5
+      },
+      {
+        "month": "2012-12",
+        "total_pnl": 208.72,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2013-01",
+        "total_pnl": 146.78,
+        "trades": 4,
+        "win_rate": 0.75
+      },
+      {
+        "month": "2013-02",
+        "total_pnl": -135.88,
+        "trades": 4,
+        "win_rate": 0.5
+      },
+      {
+        "month": "2013-03",
+        "total_pnl": -277.27,
+        "trades": 5,
+        "win_rate": 0.4
+      },
+      {
+        "month": "2013-04",
+        "total_pnl": 302.09,
+        "trades": 5,
+        "win_rate": 0.8
+      },
+      {
+        "month": "2013-05",
+        "total_pnl": 184.95,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2013-06",
+        "total_pnl": 25.47,
+        "trades": 3,
+        "win_rate": 0.67
+      },
+      {
+        "month": "2013-07",
+        "total_pnl": 293.78,
+        "trades": 3,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2013-08",
+        "total_pnl": 71.8,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "month": "2013-09",
+        "total_pnl": -435.3,
+        "trades": 4,
+        "win_rate": 0.25
+      },
+      {
+        "month": "2013-10",
+        "total_pnl": -319.76,
+        "trades": 5,
+        "win_rate": 0.4
+      },
+      {
+        "month": "2013-11",
+        "total_pnl": -27.19,
+        "trades": 5,
+        "win_rate": 0.6
+      },
+      {
+        "month": "2013-12",
+        "total_pnl": -198.73,
+        "trades": 5,
+        "win_rate": 0.4
+      },
+      {
+        "month": "2014-06",
+        "total_pnl": -44.48,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "month": "2014-07",
+        "total_pnl": 197.46,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2014-08",
+        "total_pnl": -163.38,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2014-09",
+        "total_pnl": -166.53,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2014-10",
+        "total_pnl": -155.33,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2015-06",
+        "total_pnl": -307.45,
+        "trades": 2,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2015-07",
+        "total_pnl": -341.75,
+        "trades": 2,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2015-09",
+        "total_pnl": -154.93,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2015-10",
+        "total_pnl": 198.59,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2015-12",
+        "total_pnl": -45.73,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "month": "2016-01",
+        "total_pnl": 98.58,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2016-02",
+        "total_pnl": -156.37,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2016-04",
+        "total_pnl": 80.7,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2016-05",
+        "total_pnl": 115.0,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2016-06",
+        "total_pnl": 224.22,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2016-07",
+        "total_pnl": 88.45,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2016-08",
+        "total_pnl": -168.2,
+        "trades": 3,
+        "win_rate": 0.33
+      },
+      {
+        "month": "2016-09",
+        "total_pnl": -312.97,
+        "trades": 2,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2016-10",
+        "total_pnl": -72.34,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "month": "2016-11",
+        "total_pnl": -62.26,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "month": "2016-12",
+        "total_pnl": 217.38,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2017-01",
+        "total_pnl": 217.47,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2017-04",
+        "total_pnl": -309.41,
+        "trades": 2,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2017-05",
+        "total_pnl": -155.98,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2017-06",
+        "total_pnl": 86.68,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2018-01",
+        "total_pnl": -39.64,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "month": "2018-02",
+        "total_pnl": 118.87,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2018-03",
+        "total_pnl": -152.83,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2018-04",
+        "total_pnl": 245.9,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2018-05",
+        "total_pnl": 17.99,
+        "trades": 3,
+        "win_rate": 0.67
+      },
+      {
+        "month": "2018-07",
+        "total_pnl": -154.67,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2018-09",
+        "total_pnl": -155.86,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2018-11",
+        "total_pnl": -1.1,
+        "trades": 4,
+        "win_rate": 0.5
+      },
+      {
+        "month": "2018-12",
+        "total_pnl": 81.71,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2019-01",
+        "total_pnl": 95.33,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2019-02",
+        "total_pnl": 132.72,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2019-03",
+        "total_pnl": 81.13,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2019-04",
+        "total_pnl": 88.36,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2019-05",
+        "total_pnl": -313.38,
+        "trades": 2,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2019-06",
+        "total_pnl": -201.42,
+        "trades": 3,
+        "win_rate": 0.33
+      },
+      {
+        "month": "2019-07",
+        "total_pnl": 279.71,
+        "trades": 3,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2019-08",
+        "total_pnl": 102.57,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2019-09",
+        "total_pnl": 14.68,
+        "trades": 3,
+        "win_rate": 0.67
+      },
+      {
+        "month": "2019-12",
+        "total_pnl": 178.69,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2020-01",
+        "total_pnl": -28.79,
+        "trades": 9,
+        "win_rate": 0.56
+      },
+      {
+        "month": "2020-02",
+        "total_pnl": 91.83,
+        "trades": 3,
+        "win_rate": 0.67
+      },
+      {
+        "month": "2020-03",
+        "total_pnl": -140.66,
+        "trades": 13,
+        "win_rate": 0.54
+      },
+      {
+        "month": "2020-04",
+        "total_pnl": 52.82,
+        "trades": 17,
+        "win_rate": 0.59
+      },
+      {
+        "month": "2020-05",
+        "total_pnl": 699.15,
+        "trades": 14,
+        "win_rate": 0.71
+      },
+      {
+        "month": "2020-06",
+        "total_pnl": 206.82,
+        "trades": 5,
+        "win_rate": 0.6
+      },
+      {
+        "month": "2020-07",
+        "total_pnl": -274.08,
+        "trades": 15,
+        "win_rate": 0.47
+      },
+      {
+        "month": "2020-08",
+        "total_pnl": -134.16,
+        "trades": 4,
+        "win_rate": 0.5
+      },
+      {
+        "month": "2020-09",
+        "total_pnl": -87.94,
+        "trades": 21,
+        "win_rate": 0.57
+      },
+      {
+        "month": "2020-10",
+        "total_pnl": -245.44,
+        "trades": 12,
+        "win_rate": 0.5
+      },
+      {
+        "month": "2020-11",
+        "total_pnl": -2156.25,
+        "trades": 35,
+        "win_rate": 0.34
+      },
+      {
+        "month": "2020-12",
+        "total_pnl": 582.69,
+        "trades": 8,
+        "win_rate": 0.88
+      },
+      {
+        "month": "2021-01",
+        "total_pnl": 220.78,
+        "trades": 5,
+        "win_rate": 0.8
+      },
+      {
+        "month": "2021-02",
+        "total_pnl": 77.05,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2021-03",
+        "total_pnl": -3.92,
+        "trades": 3,
+        "win_rate": 0.67
+      },
+      {
+        "month": "2021-04",
+        "total_pnl": -187.54,
+        "trades": 3,
+        "win_rate": 0.33
+      },
+      {
+        "month": "2021-05",
+        "total_pnl": -43.7,
+        "trades": 8,
+        "win_rate": 0.62
+      },
+      {
+        "month": "2021-06",
+        "total_pnl": 157.11,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2021-07",
+        "total_pnl": 76.81,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2021-08",
+        "total_pnl": -322.86,
+        "trades": 4,
+        "win_rate": 0.25
+      },
+      {
+        "month": "2021-09",
+        "total_pnl": -275.57,
+        "trades": 5,
+        "win_rate": 0.4
+      },
+      {
+        "month": "2021-10",
+        "total_pnl": -143.79,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2021-12",
+        "total_pnl": -158.35,
+        "trades": 4,
+        "win_rate": 0.5
+      },
+      {
+        "month": "2022-01",
+        "total_pnl": 42.08,
+        "trades": 3,
+        "win_rate": 0.67
+      },
+      {
+        "month": "2022-02",
+        "total_pnl": 12.25,
+        "trades": 3,
+        "win_rate": 0.67
+      },
+      {
+        "month": "2022-03",
+        "total_pnl": 170.21,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2022-04",
+        "total_pnl": 118.08,
+        "trades": 5,
+        "win_rate": 0.6
+      },
+      {
+        "month": "2022-05",
+        "total_pnl": 334.0,
+        "trades": 4,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2022-06",
+        "total_pnl": -142.47,
+        "trades": 6,
+        "win_rate": 0.5
+      },
+      {
+        "month": "2022-07",
+        "total_pnl": -98.4,
+        "trades": 4,
+        "win_rate": 0.5
+      },
+      {
+        "month": "2022-08",
+        "total_pnl": -118.59,
+        "trades": 6,
+        "win_rate": 0.5
+      },
+      {
+        "month": "2022-09",
+        "total_pnl": -144.52,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2022-10",
+        "total_pnl": -359.68,
+        "trades": 4,
+        "win_rate": 0.25
+      },
+      {
+        "month": "2022-11",
+        "total_pnl": -106.16,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "month": "2022-12",
+        "total_pnl": 416.8,
+        "trades": 4,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2023-01",
+        "total_pnl": -16.93,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "month": "2023-02",
+        "total_pnl": -423.68,
+        "trades": 6,
+        "win_rate": 0.33
+      },
+      {
+        "month": "2023-03",
+        "total_pnl": -146.3,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2023-04",
+        "total_pnl": -144.06,
+        "trades": 4,
+        "win_rate": 0.5
+      },
+      {
+        "month": "2023-05",
+        "total_pnl": 46.04,
+        "trades": 3,
+        "win_rate": 0.67
+      },
+      {
+        "month": "2023-06",
+        "total_pnl": -219.21,
+        "trades": 6,
+        "win_rate": 0.5
+      },
+      {
+        "month": "2023-07",
+        "total_pnl": 198.05,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "month": "2023-08",
+        "total_pnl": -53.24,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "month": "2023-09",
+        "total_pnl": -301.86,
+        "trades": 2,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2023-10",
+        "total_pnl": 226.23,
+        "trades": 4,
+        "win_rate": 0.75
+      },
+      {
+        "month": "2023-12",
+        "total_pnl": -291.33,
+        "trades": 2,
+        "win_rate": 0.0
+      },
+      {
+        "month": "2024-01",
+        "total_pnl": -392.74,
+        "trades": 9,
+        "win_rate": 0.33
+      },
+      {
+        "month": "2024-02",
+        "total_pnl": 201.9,
+        "trades": 7,
+        "win_rate": 0.71
+      },
+      {
+        "month": "2024-03",
+        "total_pnl": -451.49,
+        "trades": 21,
+        "win_rate": 0.43
+      },
+      {
+        "month": "2024-04",
+        "total_pnl": 557.56,
+        "trades": 9,
+        "win_rate": 0.89
+      },
+      {
+        "month": "2024-05",
+        "total_pnl": -320.92,
+        "trades": 9,
+        "win_rate": 0.44
+      },
+      {
+        "month": "2024-06",
+        "total_pnl": 225.87,
+        "trades": 5,
+        "win_rate": 0.8
+      },
+      {
+        "month": "2024-07",
+        "total_pnl": -500.22,
+        "trades": 20,
+        "win_rate": 0.45
+      },
+      {
+        "month": "2024-08",
+        "total_pnl": -314.94,
+        "trades": 10,
+        "win_rate": 0.5
+      },
+      {
+        "month": "2024-09",
+        "total_pnl": -21.43,
+        "trades": 14,
+        "win_rate": 0.57
+      },
+      {
+        "month": "2024-10",
+        "total_pnl": -116.97,
+        "trades": 19,
+        "win_rate": 0.58
+      },
+      {
+        "month": "2024-11",
+        "total_pnl": 82.78,
+        "trades": 14,
+        "win_rate": 0.57
+      },
+      {
+        "month": "2024-12",
+        "total_pnl": 64.84,
+        "trades": 11,
+        "win_rate": 0.64
+      },
+      {
+        "month": "2025-01",
+        "total_pnl": -218.02,
+        "trades": 27,
+        "win_rate": 0.56
+      },
+      {
+        "month": "2025-02",
+        "total_pnl": 267.18,
+        "trades": 15,
+        "win_rate": 0.6
+      },
+      {
+        "month": "2025-03",
+        "total_pnl": -262.61,
+        "trades": 17,
+        "win_rate": 0.47
+      },
+      {
+        "month": "2025-04",
+        "total_pnl": -277.51,
+        "trades": 13,
+        "win_rate": 0.46
+      },
+      {
+        "month": "2025-05",
+        "total_pnl": -459.75,
+        "trades": 32,
+        "win_rate": 0.44
+      },
+      {
+        "month": "2025-06",
+        "total_pnl": -476.42,
+        "trades": 25,
+        "win_rate": 0.48
+      },
+      {
+        "month": "2025-07",
+        "total_pnl": -286.0,
+        "trades": 27,
+        "win_rate": 0.48
+      },
+      {
+        "month": "2025-08",
+        "total_pnl": -272.94,
+        "trades": 28,
+        "win_rate": 0.5
+      },
+      {
+        "month": "2025-09",
+        "total_pnl": -640.77,
+        "trades": 32,
+        "win_rate": 0.5
+      },
+      {
+        "month": "2025-10",
+        "total_pnl": -906.0,
+        "trades": 31,
+        "win_rate": 0.42
+      },
+      {
+        "month": "2025-11",
+        "total_pnl": -300.78,
+        "trades": 24,
+        "win_rate": 0.46
+      },
+      {
+        "month": "2025-12",
+        "total_pnl": 117.32,
+        "trades": 23,
+        "win_rate": 0.57
+      },
+      {
+        "month": "2026-01",
+        "total_pnl": -622.84,
+        "trades": 32,
+        "win_rate": 0.44
+      },
+      {
+        "month": "2026-02",
+        "total_pnl": -519.56,
+        "trades": 52,
+        "win_rate": 0.44
+      },
+      {
+        "month": "2026-03",
+        "total_pnl": -458.51,
+        "trades": 35,
+        "win_rate": 0.51
+      },
+      {
+        "month": "2026-04",
+        "total_pnl": -140.99,
+        "trades": 35,
+        "win_rate": 0.51
+      },
+      {
+        "month": "2026-05",
+        "total_pnl": -257.53,
+        "trades": 17,
+        "win_rate": 0.47
+      },
+      {
+        "month": "2026-06",
+        "total_pnl": 18.85,
+        "trades": 28,
+        "win_rate": 0.57
+      }
+    ],
+    "week": [
+      {
+        "week": "2000-01-03/2000-01-09",
+        "total_pnl": 221.0,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2000-01-17/2000-01-23",
+        "total_pnl": 295.53,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2000-02-14/2000-02-20",
+        "total_pnl": -205.98,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2000-05-01/2000-05-07",
+        "total_pnl": 149.43,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2000-05-08/2000-05-14",
+        "total_pnl": -211.26,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2000-05-22/2000-05-28",
+        "total_pnl": -207.53,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2000-06-12/2000-06-18",
+        "total_pnl": 295.67,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2000-06-19/2000-06-25",
+        "total_pnl": 592.11,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2000-07-10/2000-07-16",
+        "total_pnl": 295.86,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2000-08-28/2000-09-03",
+        "total_pnl": -103.9,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2000-09-25/2000-10-01",
+        "total_pnl": -206.47,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2000-10-30/2000-11-05",
+        "total_pnl": 296.62,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2000-11-27/2000-12-03",
+        "total_pnl": 120.0,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2000-12-04/2000-12-10",
+        "total_pnl": 112.45,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2001-01-15/2001-01-21",
+        "total_pnl": 297.29,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2001-02-12/2001-02-18",
+        "total_pnl": -206.89,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2001-03-05/2001-03-11",
+        "total_pnl": -206.91,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2001-03-19/2001-03-25",
+        "total_pnl": -209.43,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2001-05-07/2001-05-13",
+        "total_pnl": 296.66,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2001-05-28/2001-06-03",
+        "total_pnl": -210.87,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2001-06-04/2001-06-10",
+        "total_pnl": -209.31,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2001-06-18/2001-06-24",
+        "total_pnl": -207.35,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2001-09-03/2001-09-09",
+        "total_pnl": 297.14,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2001-09-10/2001-09-16",
+        "total_pnl": 120.0,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2001-10-01/2001-10-07",
+        "total_pnl": 148.04,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2001-10-22/2001-10-28",
+        "total_pnl": -204.7,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2002-01-14/2002-01-20",
+        "total_pnl": -205.83,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2002-01-28/2002-02-03",
+        "total_pnl": -413.2,
+        "trades": 2,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2002-02-18/2002-02-24",
+        "total_pnl": 296.34,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2002-02-25/2002-03-03",
+        "total_pnl": 294.81,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2002-03-04/2002-03-10",
+        "total_pnl": 298.11,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2002-04-01/2002-04-07",
+        "total_pnl": -206.21,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2002-05-13/2002-05-19",
+        "total_pnl": -209.07,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2002-06-03/2002-06-09",
+        "total_pnl": 296.7,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2002-06-17/2002-06-23",
+        "total_pnl": 294.71,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2002-06-24/2002-06-30",
+        "total_pnl": 180.16,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2002-08-26/2002-09-01",
+        "total_pnl": -207.0,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2002-10-07/2002-10-13",
+        "total_pnl": -208.45,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2002-10-14/2002-10-20",
+        "total_pnl": 297.07,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2002-11-11/2002-11-17",
+        "total_pnl": 296.57,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2002-12-02/2002-12-08",
+        "total_pnl": -207.96,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2002-12-16/2002-12-22",
+        "total_pnl": -206.49,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2003-02-24/2003-03-02",
+        "total_pnl": 172.31,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2003-06-02/2003-06-08",
+        "total_pnl": -207.29,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2003-06-09/2003-06-15",
+        "total_pnl": 249.43,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2003-07-28/2003-08-03",
+        "total_pnl": -206.87,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2003-10-27/2003-11-02",
+        "total_pnl": -207.67,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2003-11-10/2003-11-16",
+        "total_pnl": -205.6,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2003-11-24/2003-11-30",
+        "total_pnl": -204.67,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2003-12-15/2003-12-21",
+        "total_pnl": -204.33,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2004-02-23/2004-02-29",
+        "total_pnl": -207.06,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2004-03-15/2004-03-21",
+        "total_pnl": 296.85,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2004-04-26/2004-05-02",
+        "total_pnl": -204.6,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2004-05-10/2004-05-16",
+        "total_pnl": 121.43,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2004-05-31/2004-06-06",
+        "total_pnl": 120.0,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2004-06-28/2004-07-04",
+        "total_pnl": 180.65,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2004-10-25/2004-10-31",
+        "total_pnl": 128.24,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2005-06-27/2005-07-03",
+        "total_pnl": -415.01,
+        "trades": 2,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2005-08-15/2005-08-21",
+        "total_pnl": 104.11,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2005-11-21/2005-11-27",
+        "total_pnl": 163.11,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2006-01-09/2006-01-15",
+        "total_pnl": 111.54,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2006-02-13/2006-02-19",
+        "total_pnl": -412.92,
+        "trades": 2,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2006-03-06/2006-03-12",
+        "total_pnl": 110.41,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2006-03-13/2006-03-19",
+        "total_pnl": 295.74,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2006-05-29/2006-06-04",
+        "total_pnl": -206.7,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2006-07-10/2006-07-16",
+        "total_pnl": -205.41,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2006-09-04/2006-09-10",
+        "total_pnl": -208.12,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2006-09-18/2006-09-24",
+        "total_pnl": -204.0,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2006-10-23/2006-10-29",
+        "total_pnl": 109.35,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2006-11-27/2006-12-03",
+        "total_pnl": 192.27,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2006-12-11/2006-12-17",
+        "total_pnl": 120.0,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2006-12-18/2006-12-24",
+        "total_pnl": 126.23,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2007-01-15/2007-01-21",
+        "total_pnl": -206.82,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2007-03-05/2007-03-11",
+        "total_pnl": -415.16,
+        "trades": 2,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2007-03-26/2007-04-01",
+        "total_pnl": -195.55,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2007-04-23/2007-04-29",
+        "total_pnl": -197.59,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2007-06-18/2007-06-24",
+        "total_pnl": 105.13,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2007-07-30/2007-08-05",
+        "total_pnl": 135.73,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2007-09-03/2007-09-09",
+        "total_pnl": -192.66,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2007-10-15/2007-10-21",
+        "total_pnl": 100.9,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2007-11-26/2007-12-02",
+        "total_pnl": -194.28,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2007-12-31/2008-01-06",
+        "total_pnl": 101.43,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2008-01-07/2008-01-13",
+        "total_pnl": 117.72,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2008-01-14/2008-01-20",
+        "total_pnl": 171.32,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2008-01-21/2008-01-27",
+        "total_pnl": -79.71,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2008-01-28/2008-02-03",
+        "total_pnl": 130.95,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2008-02-11/2008-02-17",
+        "total_pnl": -56.43,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2008-02-18/2008-02-24",
+        "total_pnl": 185.09,
+        "trades": 3,
+        "win_rate": 0.67
+      },
+      {
+        "week": "2008-02-25/2008-03-02",
+        "total_pnl": -194.64,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2008-03-03/2008-03-09",
+        "total_pnl": 135.38,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2008-03-10/2008-03-16",
+        "total_pnl": -82.77,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2008-03-17/2008-03-23",
+        "total_pnl": -197.46,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2008-03-24/2008-03-30",
+        "total_pnl": -272.63,
+        "trades": 3,
+        "win_rate": 0.33
+      },
+      {
+        "week": "2008-03-31/2008-04-06",
+        "total_pnl": -281.4,
+        "trades": 3,
+        "win_rate": 0.33
+      },
+      {
+        "week": "2008-04-07/2008-04-13",
+        "total_pnl": -187.11,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2008-04-21/2008-04-27",
+        "total_pnl": 143.74,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2008-04-28/2008-05-04",
+        "total_pnl": -106.57,
+        "trades": 3,
+        "win_rate": 0.33
+      },
+      {
+        "week": "2008-05-05/2008-05-11",
+        "total_pnl": -42.27,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2008-05-12/2008-05-18",
+        "total_pnl": -186.36,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2008-06-23/2008-06-29",
+        "total_pnl": -368.58,
+        "trades": 2,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2008-07-07/2008-07-13",
+        "total_pnl": 122.13,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2008-07-14/2008-07-20",
+        "total_pnl": -236.17,
+        "trades": 3,
+        "win_rate": 0.33
+      },
+      {
+        "week": "2008-07-21/2008-07-27",
+        "total_pnl": 227.86,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2008-08-04/2008-08-10",
+        "total_pnl": 99.94,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2008-09-01/2008-09-07",
+        "total_pnl": 138.56,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2008-09-15/2008-09-21",
+        "total_pnl": 96.65,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2008-10-06/2008-10-12",
+        "total_pnl": -185.24,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2008-10-20/2008-10-26",
+        "total_pnl": -192.97,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2008-10-27/2008-11-02",
+        "total_pnl": -184.12,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2008-11-10/2008-11-16",
+        "total_pnl": -173.89,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2008-11-17/2008-11-23",
+        "total_pnl": 135.65,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2008-12-15/2008-12-21",
+        "total_pnl": -27.78,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2008-12-22/2008-12-28",
+        "total_pnl": 97.4,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2008-12-29/2009-01-04",
+        "total_pnl": -173.37,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2009-02-02/2009-02-08",
+        "total_pnl": -85.24,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2009-02-09/2009-02-15",
+        "total_pnl": -177.54,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2009-03-02/2009-03-08",
+        "total_pnl": -180.94,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2009-03-09/2009-03-15",
+        "total_pnl": -54.67,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2009-04-13/2009-04-19",
+        "total_pnl": 87.89,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2009-04-27/2009-05-03",
+        "total_pnl": 130.36,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2009-05-18/2009-05-24",
+        "total_pnl": 144.78,
+        "trades": 3,
+        "win_rate": 0.67
+      },
+      {
+        "week": "2009-05-25/2009-05-31",
+        "total_pnl": -177.43,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2009-06-22/2009-06-28",
+        "total_pnl": 207.43,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2009-06-29/2009-07-05",
+        "total_pnl": 116.97,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2009-07-06/2009-07-12",
+        "total_pnl": -179.46,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2009-07-27/2009-08-02",
+        "total_pnl": 342.29,
+        "trades": 3,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2009-08-10/2009-08-16",
+        "total_pnl": 100.73,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2009-08-17/2009-08-23",
+        "total_pnl": 191.38,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2009-08-24/2009-08-30",
+        "total_pnl": 213.71,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2009-09-28/2009-10-04",
+        "total_pnl": 171.67,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2009-10-12/2009-10-18",
+        "total_pnl": -184.57,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2009-11-09/2009-11-15",
+        "total_pnl": 77.15,
+        "trades": 3,
+        "win_rate": 0.67
+      },
+      {
+        "week": "2009-11-16/2009-11-22",
+        "total_pnl": -185.9,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2009-12-14/2009-12-20",
+        "total_pnl": 91.06,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2009-12-21/2009-12-27",
+        "total_pnl": -190.97,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2010-01-04/2010-01-10",
+        "total_pnl": 200.46,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2010-01-11/2010-01-17",
+        "total_pnl": -187.56,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2010-02-08/2010-02-14",
+        "total_pnl": -356.28,
+        "trades": 2,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2010-02-22/2010-02-28",
+        "total_pnl": 81.07,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2010-03-08/2010-03-14",
+        "total_pnl": 110.04,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2010-03-22/2010-03-28",
+        "total_pnl": -176.11,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2010-04-26/2010-05-02",
+        "total_pnl": -178.52,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2010-05-10/2010-05-16",
+        "total_pnl": 84.53,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2010-05-17/2010-05-23",
+        "total_pnl": 131.4,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2010-05-24/2010-05-30",
+        "total_pnl": -114.02,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2010-05-31/2010-06-06",
+        "total_pnl": -172.42,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2010-06-07/2010-06-13",
+        "total_pnl": 91.43,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2010-06-14/2010-06-20",
+        "total_pnl": -92.64,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2010-06-21/2010-06-27",
+        "total_pnl": 256.09,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2010-07-05/2010-07-11",
+        "total_pnl": 75.2,
+        "trades": 5,
+        "win_rate": 0.6
+      },
+      {
+        "week": "2010-07-19/2010-07-25",
+        "total_pnl": -102.86,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2010-07-26/2010-08-01",
+        "total_pnl": -82.28,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2010-08-30/2010-09-05",
+        "total_pnl": 202.76,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2010-09-13/2010-09-19",
+        "total_pnl": -185.55,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2010-10-04/2010-10-10",
+        "total_pnl": -173.53,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2010-10-11/2010-10-17",
+        "total_pnl": 90.02,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2010-10-18/2010-10-24",
+        "total_pnl": -85.79,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2010-10-25/2010-10-31",
+        "total_pnl": 133.39,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2010-11-01/2010-11-07",
+        "total_pnl": 345.75,
+        "trades": 3,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2010-11-08/2010-11-14",
+        "total_pnl": -67.93,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2010-11-15/2010-11-21",
+        "total_pnl": 10.32,
+        "trades": 3,
+        "win_rate": 0.67
+      },
+      {
+        "week": "2010-11-29/2010-12-05",
+        "total_pnl": -42.75,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2010-12-06/2010-12-12",
+        "total_pnl": 90.07,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2010-12-13/2010-12-19",
+        "total_pnl": -186.51,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2010-12-20/2010-12-26",
+        "total_pnl": 141.21,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2010-12-27/2011-01-02",
+        "total_pnl": 158.37,
+        "trades": 4,
+        "win_rate": 0.75
+      },
+      {
+        "week": "2011-01-03/2011-01-09",
+        "total_pnl": -67.12,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2011-01-10/2011-01-16",
+        "total_pnl": -209.1,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2011-01-17/2011-01-23",
+        "total_pnl": -472.49,
+        "trades": 12,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2011-01-24/2011-01-30",
+        "total_pnl": 200.99,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2011-01-31/2011-02-06",
+        "total_pnl": -174.39,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2011-02-07/2011-02-13",
+        "total_pnl": -504.48,
+        "trades": 8,
+        "win_rate": 0.38
+      },
+      {
+        "week": "2011-02-14/2011-02-20",
+        "total_pnl": -31.76,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2011-02-21/2011-02-27",
+        "total_pnl": -281.58,
+        "trades": 9,
+        "win_rate": 0.44
+      },
+      {
+        "week": "2011-02-28/2011-03-06",
+        "total_pnl": 12.24,
+        "trades": 9,
+        "win_rate": 0.56
+      },
+      {
+        "week": "2011-03-07/2011-03-13",
+        "total_pnl": 255.99,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2011-03-14/2011-03-20",
+        "total_pnl": 61.14,
+        "trades": 8,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2011-03-21/2011-03-27",
+        "total_pnl": -215.75,
+        "trades": 6,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2011-03-28/2011-04-03",
+        "total_pnl": -78.81,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2011-04-04/2011-04-10",
+        "total_pnl": 523.65,
+        "trades": 11,
+        "win_rate": 0.73
+      },
+      {
+        "week": "2011-04-11/2011-04-17",
+        "total_pnl": -365.59,
+        "trades": 11,
+        "win_rate": 0.45
+      },
+      {
+        "week": "2011-04-18/2011-04-24",
+        "total_pnl": 636.77,
+        "trades": 19,
+        "win_rate": 0.58
+      },
+      {
+        "week": "2011-05-09/2011-05-15",
+        "total_pnl": -86.97,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2011-05-16/2011-05-22",
+        "total_pnl": -1126.08,
+        "trades": 16,
+        "win_rate": 0.25
+      },
+      {
+        "week": "2011-05-23/2011-05-29",
+        "total_pnl": -1115.83,
+        "trades": 14,
+        "win_rate": 0.29
+      },
+      {
+        "week": "2011-05-30/2011-06-05",
+        "total_pnl": -447.3,
+        "trades": 16,
+        "win_rate": 0.44
+      },
+      {
+        "week": "2011-06-06/2011-06-12",
+        "total_pnl": -252.56,
+        "trades": 3,
+        "win_rate": 0.33
+      },
+      {
+        "week": "2011-06-13/2011-06-19",
+        "total_pnl": -497.99,
+        "trades": 7,
+        "win_rate": 0.43
+      },
+      {
+        "week": "2011-06-20/2011-06-26",
+        "total_pnl": -236.66,
+        "trades": 3,
+        "win_rate": 0.33
+      },
+      {
+        "week": "2011-06-27/2011-07-03",
+        "total_pnl": 42.76,
+        "trades": 3,
+        "win_rate": 0.67
+      },
+      {
+        "week": "2011-07-04/2011-07-10",
+        "total_pnl": -401.17,
+        "trades": 13,
+        "win_rate": 0.46
+      },
+      {
+        "week": "2011-07-11/2011-07-17",
+        "total_pnl": -21.23,
+        "trades": 5,
+        "win_rate": 0.6
+      },
+      {
+        "week": "2011-07-18/2011-07-24",
+        "total_pnl": -166.22,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2011-07-25/2011-07-31",
+        "total_pnl": 270.1,
+        "trades": 5,
+        "win_rate": 0.8
+      },
+      {
+        "week": "2011-08-01/2011-08-07",
+        "total_pnl": -152.11,
+        "trades": 9,
+        "win_rate": 0.56
+      },
+      {
+        "week": "2011-08-08/2011-08-14",
+        "total_pnl": -383.3,
+        "trades": 12,
+        "win_rate": 0.42
+      },
+      {
+        "week": "2011-08-15/2011-08-21",
+        "total_pnl": -209.72,
+        "trades": 6,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2011-08-22/2011-08-28",
+        "total_pnl": -132.21,
+        "trades": 4,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2011-08-29/2011-09-04",
+        "total_pnl": 208.46,
+        "trades": 10,
+        "win_rate": 0.6
+      },
+      {
+        "week": "2011-09-05/2011-09-11",
+        "total_pnl": 124.73,
+        "trades": 7,
+        "win_rate": 0.71
+      },
+      {
+        "week": "2011-09-12/2011-09-18",
+        "total_pnl": -143.57,
+        "trades": 5,
+        "win_rate": 0.4
+      },
+      {
+        "week": "2011-09-26/2011-10-02",
+        "total_pnl": 273.1,
+        "trades": 7,
+        "win_rate": 0.71
+      },
+      {
+        "week": "2011-10-03/2011-10-09",
+        "total_pnl": -78.19,
+        "trades": 9,
+        "win_rate": 0.56
+      },
+      {
+        "week": "2011-10-10/2011-10-16",
+        "total_pnl": -401.79,
+        "trades": 4,
+        "win_rate": 0.25
+      },
+      {
+        "week": "2011-10-17/2011-10-23",
+        "total_pnl": 389.14,
+        "trades": 6,
+        "win_rate": 0.83
+      },
+      {
+        "week": "2011-10-24/2011-10-30",
+        "total_pnl": 56.23,
+        "trades": 3,
+        "win_rate": 0.67
+      },
+      {
+        "week": "2011-10-31/2011-11-06",
+        "total_pnl": 104.7,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2011-11-07/2011-11-13",
+        "total_pnl": 46.23,
+        "trades": 3,
+        "win_rate": 0.67
+      },
+      {
+        "week": "2011-11-14/2011-11-20",
+        "total_pnl": -151.47,
+        "trades": 6,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2011-11-21/2011-11-27",
+        "total_pnl": 235.8,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2011-11-28/2011-12-04",
+        "total_pnl": -657.63,
+        "trades": 4,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2011-12-05/2011-12-11",
+        "total_pnl": -425.13,
+        "trades": 11,
+        "win_rate": 0.45
+      },
+      {
+        "week": "2011-12-12/2011-12-18",
+        "total_pnl": 27.85,
+        "trades": 3,
+        "win_rate": 0.67
+      },
+      {
+        "week": "2012-01-23/2012-01-29",
+        "total_pnl": -58.21,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2012-02-13/2012-02-19",
+        "total_pnl": 126.28,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2012-02-20/2012-02-26",
+        "total_pnl": -338.38,
+        "trades": 2,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2012-03-12/2012-03-18",
+        "total_pnl": 331.93,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2012-03-19/2012-03-25",
+        "total_pnl": -201.43,
+        "trades": 3,
+        "win_rate": 0.33
+      },
+      {
+        "week": "2012-04-02/2012-04-08",
+        "total_pnl": 222.38,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2012-04-09/2012-04-15",
+        "total_pnl": -45.98,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2012-04-16/2012-04-22",
+        "total_pnl": 90.84,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2012-04-23/2012-04-29",
+        "total_pnl": 115.0,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2012-05-28/2012-06-03",
+        "total_pnl": 96.87,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2012-07-09/2012-07-15",
+        "total_pnl": -156.75,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2012-07-30/2012-08-05",
+        "total_pnl": 93.58,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2012-09-17/2012-09-23",
+        "total_pnl": 94.23,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2012-10-01/2012-10-07",
+        "total_pnl": -154.32,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2012-10-08/2012-10-14",
+        "total_pnl": -72.36,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2012-10-22/2012-10-28",
+        "total_pnl": 87.59,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2012-12-10/2012-12-16",
+        "total_pnl": 80.7,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2012-12-24/2012-12-30",
+        "total_pnl": 128.02,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2012-12-31/2013-01-06",
+        "total_pnl": 114.34,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2013-01-21/2013-01-27",
+        "total_pnl": 32.44,
+        "trades": 3,
+        "win_rate": 0.67
+      },
+      {
+        "week": "2013-02-11/2013-02-17",
+        "total_pnl": -135.88,
+        "trades": 4,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2013-03-04/2013-03-10",
+        "total_pnl": -154.82,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2013-03-11/2013-03-17",
+        "total_pnl": 113.06,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2013-03-18/2013-03-24",
+        "total_pnl": 103.17,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2013-03-25/2013-03-31",
+        "total_pnl": -338.69,
+        "trades": 2,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2013-04-15/2013-04-21",
+        "total_pnl": 214.98,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2013-04-22/2013-04-28",
+        "total_pnl": -56.71,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2013-04-29/2013-05-05",
+        "total_pnl": 143.82,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2013-05-06/2013-05-12",
+        "total_pnl": 81.85,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2013-05-13/2013-05-19",
+        "total_pnl": 103.1,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2013-06-10/2013-06-16",
+        "total_pnl": -168.22,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2013-06-17/2013-06-23",
+        "total_pnl": 98.58,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2013-06-24/2013-06-30",
+        "total_pnl": 95.11,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2013-07-01/2013-07-07",
+        "total_pnl": 110.87,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2013-07-22/2013-07-28",
+        "total_pnl": 182.92,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2013-08-05/2013-08-11",
+        "total_pnl": 236.84,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2013-08-19/2013-08-25",
+        "total_pnl": -165.03,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2013-09-02/2013-09-08",
+        "total_pnl": -169.86,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2013-09-16/2013-09-22",
+        "total_pnl": -265.44,
+        "trades": 3,
+        "win_rate": 0.33
+      },
+      {
+        "week": "2013-09-30/2013-10-06",
+        "total_pnl": 98.75,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2013-10-14/2013-10-20",
+        "total_pnl": -164.37,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2013-10-21/2013-10-27",
+        "total_pnl": -165.42,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2013-10-28/2013-11-03",
+        "total_pnl": -255.0,
+        "trades": 3,
+        "win_rate": 0.33
+      },
+      {
+        "week": "2013-11-11/2013-11-17",
+        "total_pnl": 205.96,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2013-11-25/2013-12-01",
+        "total_pnl": -66.87,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2013-12-02/2013-12-08",
+        "total_pnl": 81.02,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2013-12-09/2013-12-15",
+        "total_pnl": 236.62,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2013-12-16/2013-12-22",
+        "total_pnl": -165.02,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2013-12-23/2013-12-29",
+        "total_pnl": -184.93,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2013-12-30/2014-01-05",
+        "total_pnl": -166.43,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2014-06-02/2014-06-08",
+        "total_pnl": -44.48,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2014-06-30/2014-07-06",
+        "total_pnl": 93.84,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2014-07-21/2014-07-27",
+        "total_pnl": 103.62,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2014-08-11/2014-08-17",
+        "total_pnl": -163.38,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2014-09-15/2014-09-21",
+        "total_pnl": -166.53,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2014-10-13/2014-10-19",
+        "total_pnl": -155.33,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2015-06-15/2015-06-21",
+        "total_pnl": -307.45,
+        "trades": 2,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2015-07-20/2015-07-26",
+        "total_pnl": -341.75,
+        "trades": 2,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2015-09-21/2015-09-27",
+        "total_pnl": -154.93,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2015-10-05/2015-10-11",
+        "total_pnl": 115.8,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2015-10-26/2015-11-01",
+        "total_pnl": 82.79,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2015-11-30/2015-12-06",
+        "total_pnl": 132.0,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2015-12-21/2015-12-27",
+        "total_pnl": -177.73,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2016-01-11/2016-01-17",
+        "total_pnl": 98.58,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2016-02-08/2016-02-14",
+        "total_pnl": -156.37,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2016-04-25/2016-05-01",
+        "total_pnl": 80.7,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2016-05-30/2016-06-05",
+        "total_pnl": 115.0,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2016-06-06/2016-06-12",
+        "total_pnl": 224.22,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2016-07-25/2016-07-31",
+        "total_pnl": 88.45,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2016-08-08/2016-08-14",
+        "total_pnl": -12.86,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2016-08-15/2016-08-21",
+        "total_pnl": -155.34,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2016-09-19/2016-09-25",
+        "total_pnl": -312.97,
+        "trades": 2,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2016-10-03/2016-10-09",
+        "total_pnl": -72.34,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2016-10-31/2016-11-06",
+        "total_pnl": 122.87,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2016-11-14/2016-11-20",
+        "total_pnl": -185.13,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2016-12-26/2017-01-01",
+        "total_pnl": 217.38,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2017-01-30/2017-02-05",
+        "total_pnl": 217.47,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2017-04-10/2017-04-16",
+        "total_pnl": -152.65,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2017-04-17/2017-04-23",
+        "total_pnl": -156.76,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2017-05-01/2017-05-07",
+        "total_pnl": -155.98,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2017-06-26/2017-07-02",
+        "total_pnl": 86.68,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2018-01-15/2018-01-21",
+        "total_pnl": -39.64,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2018-02-12/2018-02-18",
+        "total_pnl": 118.87,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2018-03-12/2018-03-18",
+        "total_pnl": -152.83,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2018-04-02/2018-04-08",
+        "total_pnl": 245.9,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2018-04-30/2018-05-06",
+        "total_pnl": -156.9,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2018-05-21/2018-05-27",
+        "total_pnl": 174.9,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2018-07-02/2018-07-08",
+        "total_pnl": -154.67,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2018-09-24/2018-09-30",
+        "total_pnl": -155.86,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2018-11-12/2018-11-18",
+        "total_pnl": -142.68,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2018-11-19/2018-11-25",
+        "total_pnl": 206.84,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2018-11-26/2018-12-02",
+        "total_pnl": -65.26,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2018-12-17/2018-12-23",
+        "total_pnl": 81.71,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2019-01-07/2019-01-13",
+        "total_pnl": 95.33,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2019-02-04/2019-02-10",
+        "total_pnl": 132.72,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2019-03-18/2019-03-24",
+        "total_pnl": 81.13,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2019-04-22/2019-04-28",
+        "total_pnl": 88.36,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2019-04-29/2019-05-05",
+        "total_pnl": -157.72,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2019-05-20/2019-05-26",
+        "total_pnl": -155.66,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2019-06-03/2019-06-09",
+        "total_pnl": 106.0,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2019-06-10/2019-06-16",
+        "total_pnl": -152.92,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2019-06-24/2019-06-30",
+        "total_pnl": -154.5,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2019-07-01/2019-07-07",
+        "total_pnl": 101.66,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2019-07-08/2019-07-14",
+        "total_pnl": 95.47,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2019-07-22/2019-07-28",
+        "total_pnl": 82.58,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2019-08-05/2019-08-11",
+        "total_pnl": 102.57,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2019-09-02/2019-09-08",
+        "total_pnl": -99.12,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2019-09-16/2019-09-22",
+        "total_pnl": 113.8,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2019-12-02/2019-12-08",
+        "total_pnl": 81.17,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2019-12-09/2019-12-15",
+        "total_pnl": 97.52,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2020-01-06/2020-01-12",
+        "total_pnl": 43.24,
+        "trades": 3,
+        "win_rate": 0.67
+      },
+      {
+        "week": "2020-01-13/2020-01-19",
+        "total_pnl": -156.91,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2020-01-20/2020-01-26",
+        "total_pnl": -154.87,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2020-01-27/2020-02-02",
+        "total_pnl": 239.76,
+        "trades": 4,
+        "win_rate": 0.75
+      },
+      {
+        "week": "2020-02-17/2020-02-23",
+        "total_pnl": 91.83,
+        "trades": 3,
+        "win_rate": 0.67
+      },
+      {
+        "week": "2020-03-02/2020-03-08",
+        "total_pnl": 169.47,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2020-03-09/2020-03-15",
+        "total_pnl": 16.4,
+        "trades": 4,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2020-03-16/2020-03-22",
+        "total_pnl": -42.91,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2020-03-23/2020-03-29",
+        "total_pnl": -283.62,
+        "trades": 5,
+        "win_rate": 0.4
+      },
+      {
+        "week": "2020-03-30/2020-04-05",
+        "total_pnl": 200.23,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2020-04-13/2020-04-19",
+        "total_pnl": -123.8,
+        "trades": 6,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2020-04-20/2020-04-26",
+        "total_pnl": -105.44,
+        "trades": 8,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2020-04-27/2020-05-03",
+        "total_pnl": 164.15,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2020-05-04/2020-05-10",
+        "total_pnl": 48.09,
+        "trades": 3,
+        "win_rate": 0.67
+      },
+      {
+        "week": "2020-05-18/2020-05-24",
+        "total_pnl": 122.1,
+        "trades": 6,
+        "win_rate": 0.67
+      },
+      {
+        "week": "2020-05-25/2020-05-31",
+        "total_pnl": 446.66,
+        "trades": 4,
+        "win_rate": 0.75
+      },
+      {
+        "week": "2020-06-01/2020-06-07",
+        "total_pnl": 300.24,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2020-06-15/2020-06-21",
+        "total_pnl": -93.42,
+        "trades": 3,
+        "win_rate": 0.33
+      },
+      {
+        "week": "2020-06-29/2020-07-05",
+        "total_pnl": 12.42,
+        "trades": 3,
+        "win_rate": 0.67
+      },
+      {
+        "week": "2020-07-06/2020-07-12",
+        "total_pnl": -44.61,
+        "trades": 5,
+        "win_rate": 0.4
+      },
+      {
+        "week": "2020-07-13/2020-07-19",
+        "total_pnl": -225.66,
+        "trades": 3,
+        "win_rate": 0.33
+      },
+      {
+        "week": "2020-07-27/2020-08-02",
+        "total_pnl": -16.23,
+        "trades": 4,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2020-08-10/2020-08-16",
+        "total_pnl": -54.6,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2020-08-17/2020-08-23",
+        "total_pnl": -79.56,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2020-08-31/2020-09-06",
+        "total_pnl": -236.78,
+        "trades": 3,
+        "win_rate": 0.33
+      },
+      {
+        "week": "2020-09-07/2020-09-13",
+        "total_pnl": 86.6,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2020-09-14/2020-09-20",
+        "total_pnl": 29.47,
+        "trades": 10,
+        "win_rate": 0.6
+      },
+      {
+        "week": "2020-09-28/2020-10-04",
+        "total_pnl": -179.27,
+        "trades": 10,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2020-10-05/2020-10-11",
+        "total_pnl": -157.74,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2020-10-12/2020-10-18",
+        "total_pnl": 285.61,
+        "trades": 3,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2020-10-19/2020-10-25",
+        "total_pnl": 115.83,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2020-10-26/2020-11-01",
+        "total_pnl": -277.08,
+        "trades": 4,
+        "win_rate": 0.25
+      },
+      {
+        "week": "2020-11-02/2020-11-08",
+        "total_pnl": -462.73,
+        "trades": 6,
+        "win_rate": 0.33
+      },
+      {
+        "week": "2020-11-09/2020-11-15",
+        "total_pnl": -751.86,
+        "trades": 12,
+        "win_rate": 0.33
+      },
+      {
+        "week": "2020-11-16/2020-11-22",
+        "total_pnl": -246.37,
+        "trades": 7,
+        "win_rate": 0.43
+      },
+      {
+        "week": "2020-11-23/2020-11-29",
+        "total_pnl": -638.72,
+        "trades": 8,
+        "win_rate": 0.25
+      },
+      {
+        "week": "2020-11-30/2020-12-06",
+        "total_pnl": 77.44,
+        "trades": 3,
+        "win_rate": 0.67
+      },
+      {
+        "week": "2020-12-14/2020-12-20",
+        "total_pnl": 165.78,
+        "trades": 4,
+        "win_rate": 0.75
+      },
+      {
+        "week": "2020-12-21/2020-12-27",
+        "total_pnl": 282.9,
+        "trades": 3,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2020-12-28/2021-01-03",
+        "total_pnl": -142.89,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2021-01-04/2021-01-10",
+        "total_pnl": 363.67,
+        "trades": 4,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2021-02-22/2021-02-28",
+        "total_pnl": 77.05,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2021-03-01/2021-03-07",
+        "total_pnl": 105.61,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2021-03-15/2021-03-21",
+        "total_pnl": 70.7,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2021-03-22/2021-03-28",
+        "total_pnl": -180.23,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2021-03-29/2021-04-04",
+        "total_pnl": -147.33,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2021-04-19/2021-04-25",
+        "total_pnl": -144.6,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2021-04-26/2021-05-02",
+        "total_pnl": 104.4,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2021-05-03/2021-05-09",
+        "total_pnl": -145.55,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2021-05-10/2021-05-16",
+        "total_pnl": -149.21,
+        "trades": 4,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2021-05-17/2021-05-23",
+        "total_pnl": 77.62,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2021-05-24/2021-05-30",
+        "total_pnl": 173.44,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2021-06-21/2021-06-27",
+        "total_pnl": 157.11,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2021-07-05/2021-07-11",
+        "total_pnl": 76.81,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2021-08-02/2021-08-08",
+        "total_pnl": -158.52,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2021-08-09/2021-08-15",
+        "total_pnl": -144.08,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2021-08-23/2021-08-29",
+        "total_pnl": -20.27,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2021-08-30/2021-09-05",
+        "total_pnl": -146.76,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2021-09-06/2021-09-12",
+        "total_pnl": 99.93,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2021-09-13/2021-09-19",
+        "total_pnl": -147.14,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2021-09-20/2021-09-26",
+        "total_pnl": -81.6,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2021-10-18/2021-10-24",
+        "total_pnl": -143.79,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2021-12-27/2022-01-02",
+        "total_pnl": -158.35,
+        "trades": 4,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2022-01-03/2022-01-09",
+        "total_pnl": 185.64,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2022-01-31/2022-02-06",
+        "total_pnl": -143.56,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2022-02-07/2022-02-13",
+        "total_pnl": 88.82,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2022-02-14/2022-02-20",
+        "total_pnl": -76.57,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2022-03-07/2022-03-13",
+        "total_pnl": 88.22,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2022-03-21/2022-03-27",
+        "total_pnl": 81.98,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2022-04-04/2022-04-10",
+        "total_pnl": 261.68,
+        "trades": 4,
+        "win_rate": 0.75
+      },
+      {
+        "week": "2022-04-25/2022-05-01",
+        "total_pnl": -143.6,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2022-05-02/2022-05-08",
+        "total_pnl": 89.97,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2022-05-16/2022-05-22",
+        "total_pnl": 161.76,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2022-05-23/2022-05-29",
+        "total_pnl": 82.27,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2022-06-06/2022-06-12",
+        "total_pnl": -78.96,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2022-06-13/2022-06-19",
+        "total_pnl": -143.65,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2022-06-20/2022-06-26",
+        "total_pnl": 80.14,
+        "trades": 3,
+        "win_rate": 0.67
+      },
+      {
+        "week": "2022-06-27/2022-07-03",
+        "total_pnl": 93.56,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2022-07-11/2022-07-17",
+        "total_pnl": -146.9,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2022-07-25/2022-07-31",
+        "total_pnl": -45.06,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2022-08-08/2022-08-14",
+        "total_pnl": -141.86,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2022-08-15/2022-08-21",
+        "total_pnl": -217.65,
+        "trades": 3,
+        "win_rate": 0.33
+      },
+      {
+        "week": "2022-08-22/2022-08-28",
+        "total_pnl": 128.93,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2022-08-29/2022-09-04",
+        "total_pnl": 112.0,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2022-09-26/2022-10-02",
+        "total_pnl": -144.52,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2022-10-10/2022-10-16",
+        "total_pnl": -215.36,
+        "trades": 3,
+        "win_rate": 0.33
+      },
+      {
+        "week": "2022-10-24/2022-10-30",
+        "total_pnl": -144.32,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2022-11-07/2022-11-13",
+        "total_pnl": -106.16,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2022-11-28/2022-12-04",
+        "total_pnl": 135.06,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2022-12-05/2022-12-11",
+        "total_pnl": 94.92,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2022-12-19/2022-12-25",
+        "total_pnl": 186.82,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2023-01-23/2023-01-29",
+        "total_pnl": -16.93,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2023-01-30/2023-02-05",
+        "total_pnl": 99.57,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2023-02-06/2023-02-12",
+        "total_pnl": -299.79,
+        "trades": 2,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2023-02-13/2023-02-19",
+        "total_pnl": -77.86,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2023-02-20/2023-02-26",
+        "total_pnl": -145.6,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2023-03-27/2023-04-02",
+        "total_pnl": -146.3,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2023-04-03/2023-04-09",
+        "total_pnl": 75.25,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2023-04-17/2023-04-23",
+        "total_pnl": -145.17,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2023-04-24/2023-04-30",
+        "total_pnl": -74.14,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2023-05-01/2023-05-07",
+        "total_pnl": 128.81,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2023-05-29/2023-06-04",
+        "total_pnl": -82.77,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2023-06-05/2023-06-11",
+        "total_pnl": 87.69,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2023-06-12/2023-06-18",
+        "total_pnl": 72.67,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2023-06-19/2023-06-25",
+        "total_pnl": 73.26,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2023-06-26/2023-07-02",
+        "total_pnl": -452.83,
+        "trades": 3,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2023-07-10/2023-07-16",
+        "total_pnl": 198.05,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2023-07-31/2023-08-06",
+        "total_pnl": 92.86,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2023-08-07/2023-08-13",
+        "total_pnl": -146.11,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2023-09-11/2023-09-17",
+        "total_pnl": -146.12,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2023-09-18/2023-09-24",
+        "total_pnl": -155.73,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2023-10-02/2023-10-08",
+        "total_pnl": 63.41,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2023-10-09/2023-10-15",
+        "total_pnl": 86.42,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2023-10-16/2023-10-22",
+        "total_pnl": 76.4,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2023-12-18/2023-12-24",
+        "total_pnl": -291.33,
+        "trades": 2,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2024-01-08/2024-01-14",
+        "total_pnl": -9.38,
+        "trades": 4,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2024-01-15/2024-01-21",
+        "total_pnl": -145.16,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2024-01-29/2024-02-04",
+        "total_pnl": -370.9,
+        "trades": 5,
+        "win_rate": 0.2
+      },
+      {
+        "week": "2024-02-05/2024-02-11",
+        "total_pnl": 115.05,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2024-02-12/2024-02-18",
+        "total_pnl": 151.38,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2024-02-19/2024-02-25",
+        "total_pnl": -32.29,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2024-02-26/2024-03-03",
+        "total_pnl": 100.46,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2024-03-04/2024-03-10",
+        "total_pnl": -298.99,
+        "trades": 2,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2024-03-11/2024-03-17",
+        "total_pnl": 49.32,
+        "trades": 6,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2024-03-18/2024-03-24",
+        "total_pnl": -203.81,
+        "trades": 5,
+        "win_rate": 0.4
+      },
+      {
+        "week": "2024-03-25/2024-03-31",
+        "total_pnl": 2.0,
+        "trades": 8,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2024-04-01/2024-04-07",
+        "total_pnl": 42.15,
+        "trades": 3,
+        "win_rate": 0.67
+      },
+      {
+        "week": "2024-04-08/2024-04-14",
+        "total_pnl": 237.63,
+        "trades": 3,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2024-04-15/2024-04-21",
+        "total_pnl": 99.92,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2024-04-22/2024-04-28",
+        "total_pnl": 177.87,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2024-04-29/2024-05-05",
+        "total_pnl": -144.36,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2024-05-06/2024-05-12",
+        "total_pnl": 108.54,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2024-05-13/2024-05-19",
+        "total_pnl": -320.07,
+        "trades": 4,
+        "win_rate": 0.25
+      },
+      {
+        "week": "2024-05-20/2024-05-26",
+        "total_pnl": 100.58,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2024-05-27/2024-06-02",
+        "total_pnl": -65.61,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2024-06-03/2024-06-09",
+        "total_pnl": 200.17,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2024-06-10/2024-06-16",
+        "total_pnl": 170.77,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2024-06-24/2024-06-30",
+        "total_pnl": -145.07,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2024-07-01/2024-07-07",
+        "total_pnl": -104.87,
+        "trades": 5,
+        "win_rate": 0.4
+      },
+      {
+        "week": "2024-07-08/2024-07-14",
+        "total_pnl": 149.17,
+        "trades": 8,
+        "win_rate": 0.62
+      },
+      {
+        "week": "2024-07-15/2024-07-21",
+        "total_pnl": -212.18,
+        "trades": 3,
+        "win_rate": 0.33
+      },
+      {
+        "week": "2024-07-29/2024-08-04",
+        "total_pnl": -425.25,
+        "trades": 6,
+        "win_rate": 0.33
+      },
+      {
+        "week": "2024-08-05/2024-08-11",
+        "total_pnl": 90.71,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2024-08-12/2024-08-18",
+        "total_pnl": -199.07,
+        "trades": 3,
+        "win_rate": 0.33
+      },
+      {
+        "week": "2024-08-19/2024-08-25",
+        "total_pnl": -113.67,
+        "trades": 4,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2024-09-02/2024-09-08",
+        "total_pnl": 195.06,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2024-09-09/2024-09-15",
+        "total_pnl": -451.13,
+        "trades": 5,
+        "win_rate": 0.2
+      },
+      {
+        "week": "2024-09-16/2024-09-22",
+        "total_pnl": 171.61,
+        "trades": 6,
+        "win_rate": 0.67
+      },
+      {
+        "week": "2024-09-23/2024-09-29",
+        "total_pnl": 63.03,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2024-09-30/2024-10-06",
+        "total_pnl": 204.02,
+        "trades": 3,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2024-10-07/2024-10-13",
+        "total_pnl": -136.28,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2024-10-14/2024-10-20",
+        "total_pnl": -105.94,
+        "trades": 8,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2024-10-21/2024-10-27",
+        "total_pnl": 190.61,
+        "trades": 5,
+        "win_rate": 0.8
+      },
+      {
+        "week": "2024-10-28/2024-11-03",
+        "total_pnl": -443.52,
+        "trades": 5,
+        "win_rate": 0.2
+      },
+      {
+        "week": "2024-11-04/2024-11-10",
+        "total_pnl": 355.92,
+        "trades": 3,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2024-11-11/2024-11-17",
+        "total_pnl": 210.54,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2024-11-18/2024-11-24",
+        "total_pnl": 77.12,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2024-11-25/2024-12-01",
+        "total_pnl": -386.65,
+        "trades": 5,
+        "win_rate": 0.2
+      },
+      {
+        "week": "2024-12-02/2024-12-08",
+        "total_pnl": 89.26,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2024-12-09/2024-12-15",
+        "total_pnl": -134.76,
+        "trades": 6,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2024-12-23/2024-12-29",
+        "total_pnl": 40.01,
+        "trades": 3,
+        "win_rate": 0.67
+      },
+      {
+        "week": "2024-12-30/2025-01-05",
+        "total_pnl": -28.55,
+        "trades": 5,
+        "win_rate": 0.6
+      },
+      {
+        "week": "2025-01-06/2025-01-12",
+        "total_pnl": 176.54,
+        "trades": 12,
+        "win_rate": 0.67
+      },
+      {
+        "week": "2025-01-13/2025-01-19",
+        "total_pnl": -93.07,
+        "trades": 7,
+        "win_rate": 0.57
+      },
+      {
+        "week": "2025-01-20/2025-01-26",
+        "total_pnl": -202.59,
+        "trades": 4,
+        "win_rate": 0.25
+      },
+      {
+        "week": "2025-02-03/2025-02-09",
+        "total_pnl": 225.7,
+        "trades": 2,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2025-02-10/2025-02-16",
+        "total_pnl": 90.66,
+        "trades": 5,
+        "win_rate": 0.6
+      },
+      {
+        "week": "2025-02-17/2025-02-23",
+        "total_pnl": 93.83,
+        "trades": 7,
+        "win_rate": 0.57
+      },
+      {
+        "week": "2025-02-24/2025-03-02",
+        "total_pnl": -143.02,
+        "trades": 1,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2025-03-03/2025-03-09",
+        "total_pnl": -328.25,
+        "trades": 4,
+        "win_rate": 0.25
+      },
+      {
+        "week": "2025-03-10/2025-03-16",
+        "total_pnl": 130.93,
+        "trades": 3,
+        "win_rate": 0.67
+      },
+      {
+        "week": "2025-03-17/2025-03-23",
+        "total_pnl": -26.57,
+        "trades": 6,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2025-03-24/2025-03-30",
+        "total_pnl": -38.72,
+        "trades": 4,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2025-04-07/2025-04-13",
+        "total_pnl": 119.85,
+        "trades": 7,
+        "win_rate": 0.57
+      },
+      {
+        "week": "2025-04-21/2025-04-27",
+        "total_pnl": -397.36,
+        "trades": 6,
+        "win_rate": 0.33
+      },
+      {
+        "week": "2025-04-28/2025-05-04",
+        "total_pnl": -95.63,
+        "trades": 5,
+        "win_rate": 0.4
+      },
+      {
+        "week": "2025-05-05/2025-05-11",
+        "total_pnl": 90.0,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2025-05-12/2025-05-18",
+        "total_pnl": 263.56,
+        "trades": 9,
+        "win_rate": 0.56
+      },
+      {
+        "week": "2025-05-19/2025-05-25",
+        "total_pnl": -405.6,
+        "trades": 9,
+        "win_rate": 0.33
+      },
+      {
+        "week": "2025-05-26/2025-06-01",
+        "total_pnl": -312.07,
+        "trades": 8,
+        "win_rate": 0.38
+      },
+      {
+        "week": "2025-06-02/2025-06-08",
+        "total_pnl": -375.78,
+        "trades": 8,
+        "win_rate": 0.38
+      },
+      {
+        "week": "2025-06-09/2025-06-15",
+        "total_pnl": -7.0,
+        "trades": 13,
+        "win_rate": 0.54
+      },
+      {
+        "week": "2025-06-16/2025-06-22",
+        "total_pnl": -165.39,
+        "trades": 3,
+        "win_rate": 0.33
+      },
+      {
+        "week": "2025-06-23/2025-06-29",
+        "total_pnl": 71.75,
+        "trades": 1,
+        "win_rate": 1.0
+      },
+      {
+        "week": "2025-06-30/2025-07-06",
+        "total_pnl": 53.68,
+        "trades": 3,
+        "win_rate": 0.67
+      },
+      {
+        "week": "2025-07-07/2025-07-13",
+        "total_pnl": 115.66,
+        "trades": 3,
+        "win_rate": 0.67
+      },
+      {
+        "week": "2025-07-14/2025-07-20",
+        "total_pnl": -195.8,
+        "trades": 4,
+        "win_rate": 0.25
+      },
+      {
+        "week": "2025-07-21/2025-07-27",
+        "total_pnl": 12.2,
+        "trades": 13,
+        "win_rate": 0.54
+      },
+      {
+        "week": "2025-07-28/2025-08-03",
+        "total_pnl": -271.74,
+        "trades": 4,
+        "win_rate": 0.25
+      },
+      {
+        "week": "2025-08-04/2025-08-10",
+        "total_pnl": -436.16,
+        "trades": 9,
+        "win_rate": 0.33
+      },
+      {
+        "week": "2025-08-11/2025-08-17",
+        "total_pnl": -100.48,
+        "trades": 7,
+        "win_rate": 0.43
+      },
+      {
+        "week": "2025-08-18/2025-08-24",
+        "total_pnl": 217.88,
+        "trades": 9,
+        "win_rate": 0.67
+      },
+      {
+        "week": "2025-08-25/2025-08-31",
+        "total_pnl": 45.82,
+        "trades": 3,
+        "win_rate": 0.67
+      },
+      {
+        "week": "2025-09-01/2025-09-07",
+        "total_pnl": -174.35,
+        "trades": 6,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2025-09-08/2025-09-14",
+        "total_pnl": -184.63,
+        "trades": 3,
+        "win_rate": 0.33
+      },
+      {
+        "week": "2025-09-15/2025-09-21",
+        "total_pnl": -53.6,
+        "trades": 9,
+        "win_rate": 0.56
+      },
+      {
+        "week": "2025-09-22/2025-09-28",
+        "total_pnl": -53.82,
+        "trades": 11,
+        "win_rate": 0.55
+      },
+      {
+        "week": "2025-09-29/2025-10-05",
+        "total_pnl": -364.45,
+        "trades": 7,
+        "win_rate": 0.29
+      },
+      {
+        "week": "2025-10-06/2025-10-12",
+        "total_pnl": -339.94,
+        "trades": 6,
+        "win_rate": 0.33
+      },
+      {
+        "week": "2025-10-13/2025-10-19",
+        "total_pnl": -468.36,
+        "trades": 9,
+        "win_rate": 0.33
+      },
+      {
+        "week": "2025-10-20/2025-10-26",
+        "total_pnl": 139.2,
+        "trades": 6,
+        "win_rate": 0.67
+      },
+      {
+        "week": "2025-10-27/2025-11-02",
+        "total_pnl": -46.83,
+        "trades": 6,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2025-11-03/2025-11-09",
+        "total_pnl": -59.49,
+        "trades": 2,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2025-11-10/2025-11-16",
+        "total_pnl": -210.66,
+        "trades": 2,
+        "win_rate": 0.0
+      },
+      {
+        "week": "2025-11-17/2025-11-23",
+        "total_pnl": 132.2,
+        "trades": 11,
+        "win_rate": 0.55
+      },
+      {
+        "week": "2025-11-24/2025-11-30",
+        "total_pnl": -162.84,
+        "trades": 9,
+        "win_rate": 0.44
+      },
+      {
+        "week": "2025-12-01/2025-12-07",
+        "total_pnl": 14.11,
+        "trades": 5,
+        "win_rate": 0.6
+      },
+      {
+        "week": "2025-12-08/2025-12-14",
+        "total_pnl": 19.38,
+        "trades": 5,
+        "win_rate": 0.6
+      },
+      {
+        "week": "2025-12-15/2025-12-21",
+        "total_pnl": 68.58,
+        "trades": 3,
+        "win_rate": 0.67
+      },
+      {
+        "week": "2025-12-22/2025-12-28",
+        "total_pnl": -162.96,
+        "trades": 4,
+        "win_rate": 0.25
+      },
+      {
+        "week": "2025-12-29/2026-01-04",
+        "total_pnl": 212.88,
+        "trades": 8,
+        "win_rate": 0.62
+      },
+      {
+        "week": "2026-01-05/2026-01-11",
+        "total_pnl": -320.15,
+        "trades": 6,
+        "win_rate": 0.33
+      },
+      {
+        "week": "2026-01-12/2026-01-18",
+        "total_pnl": -219.16,
+        "trades": 7,
+        "win_rate": 0.43
+      },
+      {
+        "week": "2026-01-19/2026-01-25",
+        "total_pnl": -32.68,
+        "trades": 4,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2026-01-26/2026-02-01",
+        "total_pnl": -85.52,
+        "trades": 13,
+        "win_rate": 0.46
+      },
+      {
+        "week": "2026-02-02/2026-02-08",
+        "total_pnl": 84.57,
+        "trades": 8,
+        "win_rate": 0.62
+      },
+      {
+        "week": "2026-02-09/2026-02-15",
+        "total_pnl": -263.69,
+        "trades": 15,
+        "win_rate": 0.4
+      },
+      {
+        "week": "2026-02-16/2026-02-22",
+        "total_pnl": -451.97,
+        "trades": 21,
+        "win_rate": 0.38
+      },
+      {
+        "week": "2026-02-23/2026-03-01",
+        "total_pnl": 111.54,
+        "trades": 8,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2026-03-02/2026-03-08",
+        "total_pnl": 112.49,
+        "trades": 6,
+        "win_rate": 0.67
+      },
+      {
+        "week": "2026-03-09/2026-03-15",
+        "total_pnl": 34.72,
+        "trades": 6,
+        "win_rate": 0.67
+      },
+      {
+        "week": "2026-03-16/2026-03-22",
+        "total_pnl": -41.13,
+        "trades": 9,
+        "win_rate": 0.56
+      },
+      {
+        "week": "2026-03-23/2026-03-29",
+        "total_pnl": -489.1,
+        "trades": 10,
+        "win_rate": 0.3
+      },
+      {
+        "week": "2026-03-30/2026-04-05",
+        "total_pnl": -75.49,
+        "trades": 4,
+        "win_rate": 0.5
+      },
+      {
+        "week": "2026-04-06/2026-04-12",
+        "total_pnl": -260.7,
+        "trades": 7,
+        "win_rate": 0.29
+      },
+      {
+        "week": "2026-04-13/2026-04-19",
+        "total_pnl": -170.7,
+        "trades": 11,
+        "win_rate": 0.45
+      },
+      {
+        "week": "2026-04-20/2026-04-26",
+        "total_pnl": -21.59,
+        "trades": 13,
+        "win_rate": 0.54
+      },
+      {
+        "week": "2026-04-27/2026-05-03",
+        "total_pnl": 133.82,
+        "trades": 6,
+        "win_rate": 0.67
+      },
+      {
+        "week": "2026-05-04/2026-05-10",
+        "total_pnl": 225.83,
+        "trades": 6,
+        "win_rate": 0.83
+      },
+      {
+        "week": "2026-05-18/2026-05-24",
+        "total_pnl": -163.53,
+        "trades": 5,
+        "win_rate": 0.4
+      },
+      {
+        "week": "2026-05-25/2026-05-31",
+        "total_pnl": -141.66,
+        "trades": 4,
+        "win_rate": 0.25
+      },
+      {
+        "week": "2026-06-01/2026-06-07",
+        "total_pnl": -227.68,
+        "trades": 9,
+        "win_rate": 0.33
+      },
+      {
+        "week": "2026-06-08/2026-06-14",
+        "total_pnl": 246.81,
+        "trades": 9,
+        "win_rate": 0.78
+      },
+      {
+        "week": "2026-06-15/2026-06-21",
+        "total_pnl": 86.91,
+        "trades": 4,
+        "win_rate": 0.75
+      },
+      {
+        "week": "2026-06-22/2026-06-28",
+        "total_pnl": -87.18,
+        "trades": 6,
+        "win_rate": 0.5
+      }
+    ],
+    "dow": [
+      {
+        "dow": "Friday",
+        "total_pnl": -6129.88,
+        "trades": 325,
+        "win_rate": 0.49
+      },
+      {
+        "dow": "Monday",
+        "total_pnl": -1648.86,
+        "trades": 342,
+        "win_rate": 0.54
+      },
+      {
+        "dow": "Thursday",
+        "total_pnl": -2903.42,
+        "trades": 312,
+        "win_rate": 0.52
+      },
+      {
+        "dow": "Tuesday",
+        "total_pnl": -2920.61,
+        "trades": 315,
+        "win_rate": 0.54
+      },
+      {
+        "dow": "Wednesday",
+        "total_pnl": -3832.91,
+        "trades": 290,
+        "win_rate": 0.53
+      }
+    ],
+    "hour": [
+      {
+        "hour": 7,
+        "total_pnl": -1579.45,
+        "trades": 458,
+        "win_rate": 0.55
+      },
+      {
+        "hour": 8,
+        "total_pnl": -2495.77,
+        "trades": 188,
+        "win_rate": 0.51
+      },
+      {
+        "hour": 9,
+        "total_pnl": -675.84,
+        "trades": 104,
+        "win_rate": 0.55
+      },
+      {
+        "hour": 10,
+        "total_pnl": -282.29,
+        "trades": 76,
+        "win_rate": 0.57
+      },
+      {
+        "hour": 11,
+        "total_pnl": -2647.3,
+        "trades": 96,
+        "win_rate": 0.46
+      },
+      {
+        "hour": 12,
+        "total_pnl": -1020.98,
+        "trades": 64,
+        "win_rate": 0.5
+      },
+      {
+        "hour": 13,
+        "total_pnl": -1273.06,
+        "trades": 88,
+        "win_rate": 0.51
+      },
+      {
+        "hour": 14,
+        "total_pnl": 1664.84,
+        "trades": 63,
+        "win_rate": 0.62
+      },
+      {
+        "hour": 15,
+        "total_pnl": -3072.21,
+        "trades": 60,
+        "win_rate": 0.38
+      },
+      {
+        "hour": 16,
+        "total_pnl": -466.26,
+        "trades": 46,
+        "win_rate": 0.48
+      },
+      {
+        "hour": 22,
+        "total_pnl": 407.42,
+        "trades": 110,
+        "win_rate": 0.56
+      },
+      {
+        "hour": 23,
+        "total_pnl": -5994.77,
+        "trades": 231,
+        "win_rate": 0.49
+      }
+    ],
+    "session": [
+      {
+        "session": "Asian",
+        "total_pnl": -5587.35,
+        "trades": 341,
+        "win_rate": 0.51
+      },
+      {
+        "session": "London",
+        "total_pnl": -11382.06,
+        "trades": 1197,
+        "win_rate": 0.53
+      },
+      {
+        "session": "NewYork",
+        "total_pnl": -466.26,
+        "trades": 46,
+        "win_rate": 0.48
+      }
+    ],
+    "direction": [
+      {
+        "direction": "long",
+        "total_pnl": -9829.02,
+        "trades": 712,
+        "win_rate": 0.52
+      },
+      {
+        "direction": "short",
+        "total_pnl": -7606.66,
+        "trades": 872,
+        "win_rate": 0.53
+      }
+    ],
+    "symbol": [
+      {
+        "symbol": "XAGUSD",
+        "total_pnl": -5854.72,
+        "trades": 259,
+        "win_rate": 0.49
+      },
+      {
+        "symbol": "XAUUSD",
+        "total_pnl": -11580.96,
+        "trades": 1325,
+        "win_rate": 0.53
+      }
+    ]
+  },
+  "confidence": 0
+}

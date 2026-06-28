@@ -1,0 +1,111 @@
+
+# =============================================================================
+# OB-STD v4.0 — Configuration File  (Kit v2.1)
+# =============================================================================
+
+SYMBOLS = [
+    ("XAUUSD", ["GOLD", "XAUUSDm", "XAUUSD.pro"]),
+    ("XAGUSD", ["SILVER", "XAGUSDm", "XAGUSD.pro"]),
+    ("EURUSD", ["EURUSDm", "EURUSD.a", "EURUSD.pro"]),
+    ("USDJPY", ["USDJPYm", "USDJPY.a", "USDJPY.pro"]),
+]
+
+SIGNAL_TF   = "M15"
+BIAS_TF     = "H4"
+
+H1_BARS     = 1200
+H4_BARS     = 150
+
+SWING_PIVOT_BARS = 5
+OB_EXPIRY_BARS   = 100
+OB_MITIGATION_PCT = 0.50
+
+MIN_SCORE = 3
+
+SINGLE_TF_MIN_SCORE  = 7
+EMA1H_SOFT_FILTER    = False
+EMA1H_SOFT_MIN_SCORE = 4
+
+BODY_STRENGTH_MIN   = 0.50
+ATR_SIZE_MIN_MULT   = 0.40
+EMA_PROXIMITY_MAX   = 5.0
+
+EMA_FAST      = 20
+EMA_SLOW      = 50
+ATR_LEN       = 14
+BIAS_EMA_FAST = 50
+BIAS_EMA_SLOW = 100
+
+RANGE_ATR_MULT = 1.5
+RANGE_LOOKBACK = 20
+
+SKIP_HOURS_UTC  = [0, 1, 2, 3, 4, 5, 6, 17, 18, 19, 20, 21]
+SKIP_WEEKDAYS   = []
+
+NEWS_BLACKOUT_UTC = [
+    ("2026-05-28", 11, 15),
+    ("2026-06-05", 11, 15),
+    ("2026-06-17", 16, 22),
+]
+
+DIRECTION_FILTER = {
+    "XAUUSD": None,
+    "XAGUSD": None,
+}
+
+FIXED_LOTS = {
+    "XAUUSD": 0.20,
+    "XAGUSD": 0.01,
+}
+
+RISK_PER_TRADE         = 0.01
+RISK_DOLLARS_PER_TRADE = 200.0
+REWARD_RATIO           = 2.0
+
+MAX_POSITIONS_PER_SYMBOL = 1
+MAX_TOTAL_POSITIONS      = 1
+
+SL_MIN_DISTANCE = {
+    "XAUUSD": 10.0,
+    "XAGUSD": 0.5,
+    "EURUSD": 0.00100,
+    "USDJPY": 0.100,
+}
+
+PARTIAL_CLOSE_ENABLED = True
+PARTIAL_CLOSE_R       = 1.0
+PARTIAL_CLOSE_PCT     = 0.50
+
+BREAKEVEN_TRIGGER_R     = 1.0
+BREAKEVEN_BUFFER_POINTS = 10
+
+TRAILING_STOP_ENABLED   = True
+TRAILING_STOP_DISTANCE  = {
+    "XAUUSD": 10.0,
+    "XAGUSD": 1.0,
+}
+
+USD_PER_POINT_PER_LOT = {
+    "XAUUSD": 100.0,
+    "XAGUSD": 5000.0,
+    "EURUSD": 100000.0,
+    "USDJPY": 625.0,
+}
+
+DAILY_LOSS_LIMIT         = -0.03
+CLOSE_ONLY_PAUSE_MINUTES = 30
+MAGIC_NUMBER             = 20240519
+
+LOOP_INTERVAL_SECONDS = 5
+MT5_RETRY_SECONDS     = 30
+MARKET_TICK_STALE_SECONDS = 120
+
+TELEGRAM_ENABLED   = True
+TELEGRAM_BOT_TOKEN = "8981493654:AAFzbFNORkz_paZeYh6puRJZ-etRCN8uVIY"
+TELEGRAM_CHANNEL   = "@snypratrades"
+
+TREND_EXTENSION_ENABLED  = False
+TREND_EXTENSION_ATR_MULT = 2.0
+
+LOG_FILE  = "ob_bot.log"
+LOG_LEVEL = "INFO"
