@@ -181,10 +181,13 @@ async function newsEvents(): Promise<{ events: IntelEvent[]; ok: boolean }> {
 /* ---------------- Aggregate ---------------- */
 
 export async function getEvents(): Promise<EventsResponse> {
+  // URLhaus is optional: without a free Auth-Key it is switched off and not listed.
+  const urlhausOn = !!process.env.URLHAUS_AUTH_KEY?.trim();
+  const off = { status: 'DOWN' as const, data: null, fetchedAt: null };
   const [gdelt, kev, urlhaus, news] = await Promise.all([
     cached('ev:gdelt', 5 * 60_000, loadGdeltEvents, 60_000),
     cached('ev:kev', 30 * 60_000, loadKev, 120_000),
-    cached('ev:urlhaus', 5 * 60_000, loadUrlhaus, 120_000),
+    urlhausOn ? cached('ev:urlhaus', 5 * 60_000, loadUrlhaus, 120_000) : off,
     newsEvents().catch(() => ({ events: [] as IntelEvent[], ok: false })),
   ]);
 
@@ -199,7 +202,7 @@ export async function getEvents(): Promise<EventsResponse> {
   const sources: SourceStatus[] = [
     mk('GDELT 2.0 Events', gdelt),
     mk('CISA KEV', kev),
-    mk('abuse.ch URLhaus', urlhaus),
+    ...(urlhausOn ? [mk('abuse.ch URLhaus', urlhaus)] : []),
     { name: 'News geocoder', status: news.ok ? 'LIVE' : 'DOWN', count: news.events.length, updatedAt: new Date().toISOString() },
   ];
 
