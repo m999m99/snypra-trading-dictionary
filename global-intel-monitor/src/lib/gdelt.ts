@@ -22,7 +22,11 @@ const MAX_EVENTS = 250;
 const C = {
   id: 0,
   actor1Name: 6,
+  actor1Country: 7,
+  actor1Type: 12,
   actor2Name: 16,
+  actor2Country: 17,
+  actor2Type: 22,
   isRoot: 25,
   eventCode: 26,
   rootCode: 28,
@@ -42,11 +46,14 @@ const C = {
 /** CAMEO root codes we keep, with display label and base severity. */
 const ROOTS: Record<string, { label: string; sev: number }> = {
   '15': { label: 'Military force posture', sev: 4 },
-  '17': { label: 'Coercion / sanctions / arrests', sev: 4 },
   '18': { label: 'Assault', sev: 6 },
   '19': { label: 'Armed clash', sev: 7 },
   '20': { label: 'Mass violence', sev: 9 },
 };
+
+// Actor type codes that make an event a security/conflict story rather than local crime.
+const ARMED_TYPES = new Set(['MIL', 'REB', 'INS', 'SEP', 'UAF']);
+const STATE_TYPES = new Set(['MIL', 'GOV']);
 
 const MARITIME_URL = /hormuz|tanker|vessel|ship|maritime|navy|naval|houthi|red-?sea|strait|port|coast-?guard|frigate|warship/i;
 const CYBER_URL = /cyber|hack|ransomware|malware|breach/i;
@@ -120,7 +127,14 @@ export function parseExport(tsv: string): IntelEvent[] {
     if (!rule || f[C.isRoot] !== '1') continue;
     const sources = Number(f[C.numSources]);
     const mentions = Number(f[C.numMentions]);
-    if (!(sources >= 2 || mentions >= 6)) continue; // drop single-article noise
+    if (!(sources >= 2 && mentions >= 5)) continue; // drop thinly reported noise
+    // Keep conflict between armed actors or between two countries; drop domestic crime.
+    const types = [f[C.actor1Type], f[C.actor2Type]];
+    const c1 = f[C.actor1Country];
+    const c2 = f[C.actor2Country];
+    const international = !!c1 && !!c2 && c1 !== c2;
+    const armed = types.some((t) => ARMED_TYPES.has(t));
+    if (root === '15' ? !(types.some((t) => STATE_TYPES.has(t)) && international) : root !== '20' && !(armed || international)) continue;
     const lat = Number(f[C.lat]);
     const lng = Number(f[C.lng]);
     const geoType = Number(f[C.geoType]);
