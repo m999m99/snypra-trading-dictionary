@@ -15,6 +15,17 @@ jobs:
         with: { node-version: 22 }
       - working-directory: global-intel-monitor
         run: npm ci --no-audit --no-fund
+      - name: Inspect raw export columns
+        run: |
+          U=$(curl -s https://data.gdeltproject.org/gdeltv2/lastupdate.txt | head -1 | awk '{print $3}' | sed 's#^http:#https:#')
+          curl -s -o /tmp/e.zip "$U"; unzip -p /tmp/e.zip > /tmp/e.tsv
+          echo "rows $(wc -l < /tmp/e.tsv)  cols $(head -1 /tmp/e.tsv | awk -F'\t' '{print NF}')"
+          awk -F'\t' '{r=$29; if(r==15||r==18||r==19||r==20) n++; if((r==15||r==18||r==19||r==20)&&$26==1) nr++;
+            if((r==15||r==18||r==19||r==20)&&$26==1&&$33>=2&&$32>=5) ns++;
+            if((r==15||r==18||r==19||r==20)&&$26==1&&$33>=2) s2++;
+            if((r==18||r==19||r==20)&&$26==1&&$33>=2){t[$13]++; t[$23]++; if($8!=""&&$18!=""&&$8!=$18) intl++}}
+            END{print "conflict roots",n," root-event",nr," src>=2",s2," src>=2&ment>=5",ns," international",intl; for(k in t) if(t[k]>2) printf "%s=%d ",k,t[k]; print ""}' /tmp/e.tsv
+          echo "sample:"; awk -F'\t' '($29==19||$29==18)&&$26==1{print $29"|"$7"|"$8"|"$13"|"$17"|"$18"|"$23"|ment="$32"|src="$33"|"$53}' /tmp/e.tsv | head -15
       - name: Dry-run collector (no publish)
         working-directory: global-intel-monitor
         timeout-minutes: 3
