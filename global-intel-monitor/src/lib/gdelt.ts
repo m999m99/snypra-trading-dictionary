@@ -4,7 +4,7 @@
  * The GDELT GEO 2.0 API is retired (HTTP 404). The raw event exports are GDELT's core
  * product: a new tab-separated file every 15 minutes, each row a machine-coded event with
  * actors, a CAMEO event code and geocoded coordinates. We read the latest few files,
- * keep material-conflict and force-posture events that several sources reported, and
+ * keep armed or cross-border conflict and force-posture events with repeat coverage, and
  * cluster near-duplicates. Rows are machine-coded: expect some misgeocoding and noise.
  */
 import { inflateRawSync } from 'node:zlib';
@@ -17,6 +17,7 @@ const LASTUPDATE_URL = 'https://data.gdeltproject.org/gdeltv2/lastupdate.txt';
 const FILE_URL = (ts: string) => `https://data.gdeltproject.org/gdeltv2/${ts}.export.CSV.zip`;
 const WINDOW_MS = 24 * 3600_000;
 const MAX_EVENTS = 250;
+const MIN_CLUSTER_MENTIONS = 4;
 
 // Column indexes in the GDELT 2.0 event export (61 columns).
 const C = {
@@ -52,7 +53,7 @@ const ROOTS: Record<string, { label: string; sev: number }> = {
 };
 
 // Actor type codes that make an event a security/conflict story rather than local crime.
-const ARMED_TYPES = new Set(['MIL', 'REB', 'INS', 'SEP', 'UAF']);
+const ARMED_TYPES = new Set(['MIL', 'REB', 'INS', 'SEP']);
 const STATE_TYPES = new Set(['MIL', 'GOV']);
 
 const MARITIME_URL = /hormuz|tanker|vessel|ship|maritime|navy|naval|houthi|red-?sea|strait|port|coast-?guard|frigate|warship/i;
@@ -127,7 +128,9 @@ export function parseExport(tsv: string): IntelEvent[] {
     if (!rule || f[C.isRoot] !== '1') continue;
     const sources = Number(f[C.numSources]);
     const mentions = Number(f[C.numMentions]);
-    if (!(sources >= 2 && mentions >= 5)) continue; // drop thinly reported noise
+    // NumSources is ~always 1 within a single 15-min file, so gate on mentions here
+    // and on the clustered total below.
+    if (!(mentions >= 2)) continue;
     // Keep conflict between armed actors or between two countries; drop domestic crime.
     const types = [f[C.actor1Type], f[C.actor2Type]];
     const c1 = f[C.actor1Country];
@@ -166,7 +169,7 @@ export function parseExport(tsv: string): IntelEvent[] {
     if (CYBER_URL.test(url)) c.cyber = true;
   }
 
-  return [...clusters.values()].map((c) => {
+  return [...clusters.values()].filter((c) => c.mentions >= MIN_CLUSTER_MENTIONS).map((c) => {
     const rule = ROOTS[c.root];
     const actors = [...c.actors.entries()].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([a]) => titleCase(a));
     let sev = rule.sev;
@@ -186,7 +189,7 @@ export function parseExport(tsv: string): IntelEvent[] {
       timestamp: c.latest,
       source: 'GDELT 2.0 Events',
       url: c.urls[0] ?? '',
-      summary: `Machine-coded from news by GDELT (CAMEO root ${c.root}). ${c.mentions} mentions across ${c.sources} source reports, geocoded to ${c.place}${c.precision === 'country' ? ' (country centroid)' : ''}. Treat as a lead, not a confirmed incident — verify via the source link.`,
+      summary: `Machine-coded from news by GDELT (CAMEO root ${c.root}). ${c.mentions} article mentions in this 15-minute window, geocoded to ${c.place}${c.precision === 'country' ? ' (country centroid)' : ''}. Treat as a lead, not a confirmed incident — verify via the source link.`,
       geoPrecision: c.precision,
     };
   });
