@@ -16,6 +16,11 @@ const g = globalThis as unknown as { __gimFirstSeen?: Map<string, string>; __gim
 const firstSeen = (g.__gimFirstSeen ??= new Map());
 const ipGeoCache = (g.__gimIpGeo ??= new Map());
 
+/** Restore first-seen times from a previous run (used by the static collector). */
+export function seedFirstSeen(entries: Array<{ id: string; timestamp: string }>) {
+  for (const e of entries) if (e.id.startsWith('gdelt-') && !firstSeen.has(e.id)) firstSeen.set(e.id, e.timestamp);
+}
+
 function seen(id: string): string {
   let t = firstSeen.get(id);
   if (!t) {
