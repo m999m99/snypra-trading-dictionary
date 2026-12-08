@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem('gim.theme'))||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch{document.documentElement.dataset.theme='dark'}</script>
 <style>
 /* VOICE: operations centre, terse and clinical
    IDEA: the wall display of a SOC / macro desk
@@ -16,7 +17,7 @@
    COLOUR and TYPE: obsidian #060911, cyan telemetry, red threat, amber watch; Inter + JetBrains Mono numbers
    LAYOUT: ticker bar, map + wire, dock beneath; stacks on narrow screens */
 :root{color-scheme:dark;--bg:#060911;--card:#0D1320;--card2:#111A2B;--edge:#1E293B;--cyan:#00F0FF;--red:#FF3B5C;--amber:#F59E0B;--green:#10B981;--violet:#A78BFA;--muted:#64748B;--ink:#E2E8F0;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
-:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -140,6 +141,30 @@ textarea{width:100%;min-height:220px;background:transparent;border:0;resize:vert
 .maplibregl-ctrl-attrib{background:#060911b3!important;color:var(--muted)!important}
 @media (max-width:1100px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}.news{grid-row:auto;grid-column:auto;height:560px}.dock{grid-column:auto}.mapwrap{min-height:460px}.sigs{grid-template-columns:minmax(0,1fr)}.pe,.rb{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:720px){.board{grid-template-columns:minmax(0,1fr)}.health{display:none}.ingest{max-width:calc(100% - 20px);bottom:auto;top:10px;left:auto;right:10px;display:none}.legend{display:none}}
+/* LIGHT THEME: same layout, paper background, accents darkened for contrast on white */
+:root[data-theme=light]{--bg:#F1F5F9;--card:#FFFFFF;--card2:#F8FAFC;--edge:#D5DDE8;--cyan:#0E7490;--red:#BE123C;--amber:#B45309;--green:#047857;--violet:#6D28D9;--muted:#5B6B80;--ink:#0F172A}
+[data-theme=light] .bar{background:#F1F5F9f2}
+[data-theme=light] .ov,[data-theme=light] .jump{background:#FFFFFFe6}
+[data-theme=light] .drawer{background:#FFFFFFf7;border-left-color:#0E749055}
+[data-theme=light] .maplibregl-ctrl-attrib{background:#FFFFFFb3!important}
+[data-theme=light] .maplibregl-ctrl-group button .maplibregl-ctrl-icon{filter:none}
+[data-theme=light] .btn,[data-theme=light] .tk .l,[data-theme=light] .hd h2,[data-theme=light] .jump{color:#334155}
+[data-theme=light] .chip,[data-theme=light] .dtab,[data-theme=light] .sig p,[data-theme=light] details summary,[data-theme=light] details ul{color:#475569}
+[data-theme=light] .chip{background:#F8FAFC}
+[data-theme=light] .chip.on{color:var(--c,var(--cyan))}
+[data-theme=light] .dtab.on{color:var(--cyan)}
+[data-theme=light] .btn.on{color:var(--cyan)}
+[data-theme=light] .chip:hover{color:#0F172A;border-color:#94A3B8}
+[data-theme=light] .feed a{color:#0F172A}
+[data-theme=light] .feed li:hover{background:#E2E8F0aa}
+[data-theme=light] .pin .d{border-color:#FFFFFF;box-shadow:0 0 4px var(--p)}
+[data-theme=light] .pin.sel .d{box-shadow:0 0 0 2px #FFFFFF,0 0 0 3.5px var(--cyan),0 0 12px var(--cyan)}
+[data-theme=light] .choke{text-shadow:0 0 4px #FFFFFF}
+[data-theme=light] .stale{background:#FFE4E6;border-bottom-color:#FDA4AF}
+[data-theme=light] .preview{background:#FEF3C7;border-bottom-color:#FCD34D}
+[data-theme=light] .LIVE{background:#04785714;border-color:#04785766}
+[data-theme=light] .CACHED{background:#B4530914;border-color:#B4530966}
+[data-theme=light] .DOWN{background:#BE123C14;border-color:#BE123C66}
 </style>
 </head>
 <body>
@@ -149,7 +174,7 @@ textarea{width:100%;min-height:220px;background:transparent;border:0;resize:vert
     <div><h1>GLOBAL INTEL MONITOR</h1><div class="sub">CYBER · MARITIME · MACRO PATTERN OPS</div></div></div>
   <div class="health sub" style="display:flex;gap:12px"><span id="h-mkt">● MKT</span><span id="h-geo">● GEO</span><span id="h-wire">● WIRE</span></div>
   <div style="display:flex;gap:12px;align-items:center"><div class="clock"><b id="utc">--:--:-- UTC</b><span id="loc">--:--:-- LOCAL</span></div>
-  <button class="btn" id="mute" type="button">MUTED</button></div>
+  <button class="btn" id="theme" type="button" aria-label="Switch light or dark theme"></button><button class="btn" id="mute" type="button">MUTED</button></div>
 </header>
 <div class="bar" id="bar"></div>
 <main>
@@ -215,6 +240,11 @@ let ac=null;
 const unlock=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch{}};
 const ping=(v=.1)=>{if(!ac||ac.state!=='running')return;const t=ac.currentTime;[[0,v],[.32,v*.3]].forEach(([d,g])=>{const o=ac.createOscillator(),gn=ac.createGain();o.frequency.setValueAtTime(1400,t+d);o.frequency.exponentialRampToValueAtTime(900,t+d+.9);gn.gain.setValueAtTime(.0001,t+d);gn.gain.exponentialRampToValueAtTime(g,t+d+.02);gn.gain.exponentialRampToValueAtTime(.0001,t+d+1.1);o.connect(gn).connect(ac.destination);o.start(t+d);o.stop(t+d+1.15)})};
 addEventListener('pointerdown',unlock,{once:true});
+const MAPC=()=>document.documentElement.dataset.theme==='light'?{bg:'#DCE7F2',land:'#FFFFFF',coast:'#9FB1C7',border:'#C3CFDD'}:{bg:'#070B14',land:'#0F1828',coast:'#23344d',border:'#1b2a40'};
+const drawTheme=()=>{$('#theme').textContent=document.documentElement.dataset.theme==='light'?'☾ DARK':'☀ LIGHT'};
+$('#theme').onclick=()=>{const t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;store.set('gim.theme',t);drawTheme();
+ if(typeof map!=='undefined'&&map&&map.getLayer){const c=MAPC();try{map.setPaintProperty('bg','background-color',c.bg);if(map.getLayer('land')){map.setPaintProperty('land','fill-color',c.land);map.setPaintProperty('coast','line-color',c.coast);map.setPaintProperty('borders','line-color',c.border)}}catch{}}};
+drawTheme();
 const drawMute=()=>{const b=$('#mute');b.textContent=muted?'MUTED':'SONAR ON';b.classList.toggle('on',!muted)};
 $('#mute').onclick=()=>{unlock();muted=!muted;store.set('gim.muted',muted);drawMute();if(!muted)setTimeout(()=>ping(.08),60)};
 
@@ -278,9 +308,9 @@ $('#jumps').innerHTML=`<button class="jump" data-j="g">◎ GLOBAL VIEW</button>`
 $('#jumps').onclick=e=>{const b=e.target.closest('button');if(!b||!map)return;const j=b.dataset.j;j==='g'?map.flyTo({center:[30,22],zoom:1.4}):map.flyTo({center:CHOKE[j].c,zoom:CHOKE[j].z})};
 $('#legend').innerHTML=Object.values(CAT).map(c=>`<div><span class="dot" style="background:${c.c}"></span>${c.l}</div>`).join('')+'<div style="color:var(--amber);margin-top:4px"><span style="width:12px;height:8px;border:1px dashed var(--amber);background:#F59E0B33"></span>CHOKEPOINT GEOFENCE</div>';
 async function initMap(){let world=null;try{world=await (await fetch('world.json')).json()}catch{}
- const sources={},layers=[{id:'bg',type:'background',paint:{'background-color':'#070B14'}}];
+ const sources={},layers=[{id:'bg',type:'background',paint:{'background-color':MAPC().bg}}];
  if(world){sources.land={type:'geojson',data:world.land};sources.borders={type:'geojson',data:world.borders};
-  layers.push({id:'land',type:'fill',source:'land',paint:{'fill-color':'#0F1828'}},{id:'coast',type:'line',source:'land',paint:{'line-color':'#23344d','line-width':.8}},{id:'borders',type:'line',source:'borders',paint:{'line-color':'#1b2a40','line-width':.6}})}
+  layers.push({id:'land',type:'fill',source:'land',paint:{'fill-color':MAPC().land}},{id:'coast',type:'line',source:'land',paint:{'line-color':MAPC().coast,'line-width':.8}},{id:'borders',type:'line',source:'borders',paint:{'line-color':MAPC().border,'line-width':.6}})}
  if(!window.maplibregl){$('#map').innerHTML='<p class="mono muted" style="padding:60px 20px;text-align:center">Map library failed to load.</p>';return}
  map=new maplibregl.Map({container:'map',style:{version:8,sources,layers},center:[30,22],zoom:1.4,attributionControl:false});
  map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
@@ -330,11 +360,11 @@ function drawPatterns(){const c=D?.correlation;const el=$('#p-patterns');
  if(!c){el.innerHTML=`<p class="mono muted">${err?esc(err):'Computing composite risk…'}</p>`;return}
  el.querySelectorAll('details[open]').forEach(d=>openDet.add(d.dataset.k));
  const L=Math.PI*52,col=LC[c.level]||'#00F0FF',score=Math.max(0,Math.min(100,+c.score||0));
- el.innerHTML=`<div class="pe"><div><div class="box" style="text-align:center"><div class="sub">GLOBAL ESCALATION & ANOMALY SCORE</div><svg viewBox="0 0 130 80" width="180"><path d="M13 70A52 52 0 0 1 117 70" fill="none" stroke="#1E293B" stroke-width="10" stroke-linecap="round"/><path d="M13 70A52 52 0 0 1 117 70" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${L*score/100} ${L}"/><text x="65" y="62" text-anchor="middle" font-family="JetBrains Mono" font-size="26" font-weight="700" fill="#F1F5F9">${score}</text><text x="65" y="77" text-anchor="middle" font-family="JetBrains Mono" font-size="8" letter-spacing="2" fill="${col}">${esc(c.level)}</text></svg></div>
+ el.innerHTML=`<div class="pe"><div><div class="box" style="text-align:center"><div class="sub">GLOBAL ESCALATION & ANOMALY SCORE</div><svg viewBox="0 0 130 80" width="180"><path d="M13 70A52 52 0 0 1 117 70" fill="none" style="stroke:var(--edge)" stroke-width="10" stroke-linecap="round"/><path d="M13 70A52 52 0 0 1 117 70" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${L*score/100} ${L}"/><text x="65" y="62" text-anchor="middle" font-family="JetBrains Mono" font-size="26" font-weight="700" style="fill:var(--ink)">${score}</text><text x="65" y="77" text-anchor="middle" font-family="JetBrains Mono" font-size="8" letter-spacing="2" fill="${col}">${esc(c.level)}</text></svg></div>
  ${(c.components||[]).map(x=>`<div style="margin-top:10px" class="mono"><div style="display:flex;justify-content:space-between;font-size:10.5px"><span>${esc(x.label)} <span class="muted">×${esc(x.weight)}</span></span><b>${esc(x.value)}</b></div><div class="meter"><i style="width:${Math.max(0,Math.min(100,+x.value||0))}%;background:${x.value>=70?'#FF3B5C':x.value>=40?'#F59E0B':'#00F0FF'}"></i></div><div class="muted" style="font-size:9.5px">${esc(x.detail)}</div></div>`).join('')}
  <p class="note">Feed coverage: markets ${Math.round((c.dataQuality?.markets||0)*100)}% · geo ${Math.round((c.dataQuality?.events||0)*100)}% · wire ${Math.round((c.dataQuality?.news||0)*100)}%</p></div>
  <div><div class="sigs">${[...(c.signals||[])].sort((a,b)=>b.active-a.active||b.confidence-a.confidence).map(s=>`<article class="box sig${s.active?' act':''}"><div style="display:flex;justify-content:space-between;gap:6px;align-items:flex-start"><h3>${esc(String(s.name).toUpperCase())}</h3><span class="pill ${s.active?'DOWN':s.confidence>=.5?'CACHED':''}" style="${s.active||s.confidence>=.5?'':'color:#64748B'}">${s.active?'ACTIVE SIGNAL':s.confidence>=.5?'FORMING':'DORMANT'} · ${Math.round(s.confidence*100)}%</span></div><p>${esc(s.description)}</p>
- <ul class="fac">${(s.factors||[]).map(f=>`<li><span style="color:${f.met?'#10B981':'#64748B'}">${f.met?'✔':'○'}</span><span style="color:${f.met?'#e2e8f0':'#64748B'}">${esc(f.label)}${f.detail?` <span style="color:var(--cyan)">[${esc(f.detail)}]</span>`:''}</span></li>`).join('')}</ul>
+ <ul class="fac">${(s.factors||[]).map(f=>`<li><span style="color:${f.met?'#10B981':'#64748B'}">${f.met?'✔':'○'}</span><span style="color:${f.met?'var(--ink)':'var(--muted)'}">${esc(f.label)}${f.detail?` <span style="color:var(--cyan)">[${esc(f.detail)}]</span>`:''}</span></li>`).join('')}</ul>
  <details data-k="${esc(s.id)}p" ${openDet.has(s.id+'p')?'open':''}><summary>HISTORICAL PRECEDENT</summary><ul>${(s.precedent||[]).map(p=>`<li>${esc(p)}</li>`).join('')}</ul></details>
  <details data-k="${esc(s.id)}w" ${s.active||openDet.has(s.id+'w')?'open':''}><summary>SCENARIO WATCH TRIGGERS</summary><ul class="watch">${(s.watch||[]).map(w=>`<li>▸ ${esc(w)}</li>`).join('')}</ul></details></article>`).join('')}</div>
  <p class="note">${esc(c.methodology)} Precedent figures are approximate historical context, not forecasts.</p></div></div>`}
