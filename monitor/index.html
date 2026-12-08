@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global Intel Monitor</title>
+<meta name="claude:search" content="Interactive preview of a dark operations-center dashboard that combines a macro price telemetry bar, a world threat map with cyber, maritime, AI-infrastructure and geopolitical pins, a breaking-news wire, and a pattern correlation engine. Visitors filter map layers, inspect pins, bookmark headlines, build alert rules and keep investigation notes. Shows live public data refreshed every few minutes, like a Bloomberg-style situation room or SOC wall display.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css" rel="stylesheet">
+<style>
+/* VOICE: operations centre, terse and clinical
+   IDEA: the wall display of a SOC / macro desk
+   PICTURE: the live threat map with pulsing pins and chokepoint geofences
+   COLOUR and TYPE: obsidian #060911, cyan telemetry, red threat, amber watch; Inter + JetBrains Mono numbers
+   LAYOUT: ticker bar, map + wire, dock beneath; stacks on narrow screens */
+:root{color-scheme:dark;--bg:#060911;--card:#0D1320;--card2:#111A2B;--edge:#1E293B;--cyan:#00F0FF;--red:#FF3B5C;--amber:#F59E0B;--green:#10B981;--violet:#A78BFA;--muted:#64748B;--ink:#E2E8F0;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.preview{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:6px 12px;background:#1a1405;border-bottom:1px solid #5c3d07;color:var(--amber);font:600 12px var(--mono)}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px;border-bottom:1px solid var(--edge)}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:32px;height:32px;border:1px solid #00F0FF66;border-radius:4px;display:grid;place-items:center;position:relative;background:#00F0FF0d}
+.logo i{position:absolute;right:-3px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--red);animation:blink 1.4s infinite}
+h1{margin:0;font:700 14px var(--mono);letter-spacing:.2em}
+.sub{font:10px var(--mono);letter-spacing:.16em;color:var(--muted)}
+.clock{text-align:right;font-family:var(--mono)}
+.clock b{display:block;color:var(--cyan);font-size:13px}.clock span{font-size:10px;color:var(--muted)}
+.btn{border:1px solid var(--edge);border-radius:3px;padding:7px 10px;font:700 11px var(--mono);letter-spacing:.08em;color:#cbd5e1;min-height:36px}
+.btn:hover{border-color:#00F0FF99;color:var(--cyan)}
+.btn.on{border-color:#00F0FF88;background:#00F0FF14;color:var(--cyan)}
+.bar{position:sticky;top:0;z-index:30;background:#060911f2;backdrop-filter:blur(6px);border-bottom:1px solid var(--edge);padding:8px 16px;display:flex;gap:8px;overflow-x:auto}
+.tk{flex:1 0 220px;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border:1px solid var(--edge);border-radius:4px;padding:8px 10px}
+.tk.vol{border-color:#F59E0B99}
+.tk .l{font:700 10px var(--mono);letter-spacing:.14em;color:#cbd5e1;display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.tk .s{font:9px var(--mono);color:var(--muted)}
+.tk .p{font:700 19px var(--mono);margin-top:2px;white-space:nowrap}
+.tk .c{font:600 11px var(--mono);white-space:nowrap}
+.up{color:var(--green)}.dn{color:var(--red)}
+.pill{display:inline-flex;align-items:center;gap:4px;border:1px solid;border-radius:2px;padding:0 5px;font:700 9px var(--mono);letter-spacing:.08em;white-space:nowrap}
+.pill i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.LIVE{color:var(--green);border-color:#10B98180;background:#10B9811a}.LIVE i{animation:blink 1.4s infinite}
+.CACHED{color:var(--amber);border-color:#F59E0B80;background:#F59E0B1a}
+.DOWN{color:var(--red);border-color:#FF3B5C80;background:#FF3B5C1a}
+.LOADING{color:var(--muted);border-color:var(--edge)}
+.stale{display:none;padding:6px 12px;background:#2a0b12;border-bottom:1px solid #7f1d2d;color:var(--red);font:600 12px var(--mono);text-align:center}.stale.on{display:block}
+.sweep{flex:0 0 100px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--card);border:1px solid var(--edge);border-radius:4px;font-family:var(--mono)}
+.sweep b{font-size:20px;color:var(--cyan)}
+main{display:grid;gap:12px;padding:12px;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:minmax(480px,58vh) auto}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:4px;display:flex;flex-direction:column;overflow:hidden}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-bottom:1px solid var(--edge)}
+.hd h2{margin:0;font:700 11px var(--mono);letter-spacing:.18em;color:#cbd5e1}
+.chips{display:flex;flex-wrap:wrap;gap:5px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--edge)}
+.chip{border:1px solid var(--edge);background:#111A2B99;border-radius:2px;padding:6px 8px;font:700 10px var(--mono);letter-spacing:.06em;color:#94a3b8;white-space:nowrap;min-height:30px}
+.chip:hover{color:#e2e8f0;border-color:#475569}
+.chip.on{color:var(--c,var(--cyan));border-color:var(--c,var(--cyan));background:color-mix(in srgb,var(--c,var(--cyan)) 12%,transparent)}
+.sep{width:1px;height:18px;background:var(--edge);margin:0 3px}
+.mapwrap{position:relative;flex:1;min-height:380px}
+#map{position:absolute;inset:0}
+.ov{position:absolute;z-index:5;background:#060911d9;border:1px solid var(--edge);border-radius:4px;padding:8px;backdrop-filter:blur(4px)}
+.jumps{left:10px;top:10px;display:flex;flex-direction:column;gap:4px;padding:0;background:none;border:0}
+.jump{background:#060911d9;border:1px solid var(--edge);border-radius:2px;padding:6px 9px;font:700 10px var(--mono);letter-spacing:.1em;color:#cbd5e1;text-align:left}
+.jump:hover{color:var(--cyan);border-color:#00F0FF99}
+.ingest{left:10px;bottom:10px;max-width:68%;font:10px var(--mono)}
+.legend{right:10px;bottom:10px;font:10px var(--mono)}
+.legend div{display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.pin{cursor:pointer}
+.pin .d{position:absolute;inset:0;border-radius:50%;background:var(--p);border:1px solid #060911;box-shadow:0 0 8px var(--p);transition:transform .15s}
+.pin:hover .d{transform:scale(1.5)}
+.pin .r{position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--p);animation:radar 1.8s ease-out infinite;pointer-events:none}
+.pin .r2{animation-delay:.9s}
+.pin.sel .d{transform:scale(1.7);box-shadow:0 0 0 2px #060911,0 0 0 3.5px var(--cyan),0 0 18px var(--cyan)}
+.choke{font:700 9px var(--mono);letter-spacing:.16em;color:var(--amber);text-shadow:0 0 6px #060911;pointer-events:none;white-space:nowrap}
+.drawer{position:absolute;top:0;right:0;bottom:0;width:340px;max-width:100%;z-index:8;background:#060911f5;border-left:1px solid #00F0FF4d;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s;visibility:hidden}
+.drawer.open{transform:none;visibility:visible}
+.drawer .body{flex:1;overflow-y:auto;padding:12px 16px}
+.drawer h3{font-size:15px;margin:6px 0 12px;line-height:1.3}
+dl{display:grid;grid-template-columns:90px 1fr;gap:5px 8px;font:11px var(--mono);margin:12px 0}
+dt{color:var(--muted)}dd{margin:0}
+.gauge{display:flex;gap:2px;align-items:center}.gauge i{width:8px;height:12px;border-radius:1px;background:var(--edge)}
+.wide{width:100%;padding:10px;border:1px solid #00F0FF99;background:#00F0FF1a;color:var(--cyan);border-radius:2px;font:700 11px var(--mono);letter-spacing:.1em;min-height:44px}
+.wide.pinned{border-color:#F59E0B99;background:#F59E0B1a;color:var(--amber)}
+.news{grid-row:1/3;grid-column:2}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.search{display:flex;gap:6px;align-items:center;border:1px solid var(--edge);background:var(--bg);border-radius:2px;padding:4px 8px}
+.search input{flex:1;background:none;border:0;outline:0;font:16px var(--mono);font-size:max(16px,1rem)}
+.feed{list-style:none;margin:0;padding:0;overflow-y:auto;flex:1}
+.feed li{display:flex;gap:8px;padding:9px 12px;border-bottom:1px solid var(--edge)}
+.feed li:hover{background:#111A2B99}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:9px var(--mono);margin-bottom:3px}
+.feed a{color:#f1f5f9;text-decoration:none;font-size:13px;line-height:1.35}
+.feed a:hover{color:var(--cyan)}
+.bm{color:var(--muted);padding:6px;border-radius:3px;min-width:32px;min-height:32px}
+.bm.on{color:var(--amber)}
+.trend{color:var(--red);border-color:#FF3B5C80;background:#FF3B5C1a}
+.dock{grid-column:1}
+.dtabs{display:flex;gap:2px;border-bottom:1px solid var(--edge);padding:0 8px;overflow-x:auto}
+.dtab{padding:11px 12px;font:700 10px var(--mono);letter-spacing:.12em;color:#94a3b8;border-bottom:2px solid transparent;white-space:nowrap}
+.dtab.on{color:var(--cyan);border-color:var(--cyan)}
+.badge{margin-left:5px;padding:0 4px;border-radius:2px;background:#00F0FF26;color:var(--cyan)}
+.badge.r{background:#FF3B5C33;color:var(--red)}
+.pane{padding:12px;display:none}.pane.on{display:block}
+.pe{display:grid;grid-template-columns:260px minmax(0,1fr);gap:12px}
+.sigs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.box{background:var(--bg);border:1px solid var(--edge);border-radius:4px;padding:12px}
+.sig.act{border-color:#FF3B5Cb3;box-shadow:0 0 24px #FF3B5C26}
+.sig>div:first-child{flex-wrap:wrap}.sig h3{margin:0;font:700 11px var(--mono);letter-spacing:.08em}
+.sig p{font-size:12px;color:#94a3b8;margin:8px 0}
+.fac{list-style:none;padding:0;margin:0 0 8px;font:10.5px var(--mono)}
+.fac li{display:flex;gap:6px;margin:3px 0}
+details summary{cursor:pointer;font:10px var(--mono);color:#94a3b8;margin-top:6px}
+details ul{margin:5px 0 0;padding-left:16px;font-size:11.5px;color:#94a3b8}
+.watch{list-style:none;padding:0!important;font:10.5px var(--mono)!important;color:var(--amber)!important}
+.meter{height:6px;border-radius:3px;background:var(--edge);margin-top:3px}.meter i{display:block;height:100%;border-radius:3px;transition:width .7s}
+.rb{display:grid;grid-template-columns:380px minmax(0,1fr);gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:11px var(--mono);margin:6px 0}
+.in{background:var(--bg);border:1px solid var(--edge);border-radius:2px;padding:6px 8px;font:16px var(--mono);font-size:max(16px,1rem);min-height:36px}
+.in.n{width:72px}
+.rule{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.rule.fire{border-color:#FF3B5Cb3;box-shadow:0 0 18px #FF3B5C2e}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.board ul{list-style:none;margin:0;padding:0;max-height:300px;overflow-y:auto}
+.board li{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--edge);font-size:12px}
+textarea{width:100%;min-height:220px;background:transparent;border:0;resize:vertical;font:12px/1.6 var(--mono);outline:0}
+.sub2{font:700 10px var(--mono);letter-spacing:.14em;color:var(--cyan);margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.note{font:10px var(--mono);color:var(--muted);margin-top:8px}
+@keyframes radar{0%{transform:scale(.6);opacity:.95}100%{transform:scale(4);opacity:0}}
+@keyframes blink{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.pin .r,.LIVE i,.logo i{animation:none}}
+.maplibregl-ctrl-group{background:var(--card)!important;border:1px solid var(--edge)}
+.maplibregl-ctrl-group button .maplibregl-ctrl-icon{filter:invert(.85)}
+.maplibregl-ctrl-attrib{background:#060911b3!important;color:var(--muted)!important}
+@media (max-width:1100px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}.news{grid-row:auto;grid-column:auto;height:560px}.dock{grid-column:auto}.mapwrap{min-height:460px}.sigs{grid-template-columns:minmax(0,1fr)}.pe,.rb{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:720px){.board{grid-template-columns:minmax(0,1fr)}.health{display:none}.ingest{max-width:calc(100% - 20px);bottom:auto;top:10px;left:auto;right:10px;display:none}.legend{display:none}}
+</style>
+</head>
+<body>
+<div class="stale" id="stale"></div>
+<header class="top">
+  <div class="brand"><div class="logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00F0FF" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12l6-6"/></svg><i></i></div>
+    <div><h1>GLOBAL INTEL MONITOR</h1><div class="sub">CYBER · MARITIME · MACRO PATTERN OPS</div></div></div>
+  <div class="health sub" style="display:flex;gap:12px"><span id="h-mkt">● MKT</span><span id="h-geo">● GEO</span><span id="h-wire">● WIRE</span></div>
+  <div style="display:flex;gap:12px;align-items:center"><div class="clock"><b id="utc">--:--:-- UTC</b><span id="loc">--:--:-- LOCAL</span></div>
+  <button class="btn" id="mute" type="button">MUTED</button></div>
+</header>
+<div class="bar" id="bar"></div>
+<main>
+  <section class="card">
+    <div class="chips" id="cats"></div>
+    <div class="mapwrap">
+      <div id="map"></div>
+      <div class="ov jumps" id="jumps"></div>
+      <div class="ov ingest" id="ingest"></div>
+      <div class="ov legend" id="legend"></div>
+      <aside class="drawer" id="drawer" aria-hidden="true"></aside>
+    </div>
+  </section>
+  <section class="card news">
+    <div class="hd"><h2>INTEL WIRE</h2><span class="mono muted" id="ncount"></span></div>
+    <div style="padding:8px;border-bottom:1px solid var(--edge);display:grid;gap:8px">
+      <div class="tabs" id="ntabs"></div>
+      <label class="search"><span class="muted">⌕</span><input id="q" placeholder="Filter headlines…" aria-label="Filter headlines"></label>
+      <div class="chips" id="trend" style="padding:0;border:0"></div>
+    </div>
+    <ul class="feed" id="feed"></ul>
+    <div class="chips" id="nsrc" style="border-top:1px solid var(--edge);border-bottom:0"></div>
+  </section>
+  <section class="card dock">
+    <nav class="dtabs" id="dtabs"></nav>
+    <div class="pane on" id="p-patterns"></div>
+    <div class="pane" id="p-rules"></div>
+    <div class="pane" id="p-board"></div>
+  </section>
+</main>
+<script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
+<script>
+{
+const DATA_URL=new URLSearchParams(location.search).get('data')||'https://raw.githubusercontent.com/m999m99/snypra-trading-dictionary/monitor-data/data.json';
+const POLL=60;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>typeof u==='string'&&/^https:\/\//i.test(u)?u:'';
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const fmt=(v,dp=2)=>v==null||!isFinite(v)?'—':v.toLocaleString('en-US',{minimumFractionDigits:dp,maximumFractionDigits:dp});
+const sgn=(v,dp=2,s='')=>v==null||!isFinite(v)?'—':(v>=0?'+':'−')+fmt(Math.abs(v),dp)+s;
+const ago=t=>{const s=Math.max(0,(Date.now()-t)/1000|0);return s<60?s+'s ago':s<3600?(s/60|0)+'m ago':s<172800?(s/3600|0)+'h ago':(s/86400|0)+'d ago'};
+const utc=t=>new Date(t).toISOString().slice(0,19).replace('T',' ')+' UTC';
+const H=3600e3;
+const ST=s=>['LIVE','CACHED','DOWN'].includes(s)?s:'LOADING';
+const pill=s=>`<span class="pill ${ST(s)}"><i></i>${ST(s)}</span>`;
+
+const CAT={CYBER:{l:'CYBER ATTACKS',s:'CYBER',c:'#00F0FF'},MARITIME_HORMUZ:{l:'HORMUZ / MARITIME',s:'MARITIME',c:'#F59E0B'},AI_INFRA:{l:'AI & INFRA',s:'AI/INFRA',c:'#A78BFA'},GEOPOLITICAL:{l:'GEOPOLITICAL',s:'GEOPOL',c:'#FF3B5C'}};
+const CHOKE=[
+ {n:'Strait of Hormuz',c:[56.3,26.4],z:6.2,p:[[54.6,27.2],[56,27.2],[57.2,26.9],[57.6,25.9],[57,24.9],[56.4,24.9],[56.1,25.8],[55.2,26.1],[54.6,26.4],[54.6,27.2]]},
+ {n:'Red Sea / Bab el-Mandeb',c:[42.2,15],z:5,p:[[41.4,17.5],[42.8,17],[43.6,13.2],[45.2,12.4],[44.8,11.4],[43.3,11.6],[42.6,12.7],[41.2,14.4],[40.2,16.4],[41.4,17.5]]},
+ {n:'Taiwan Strait',c:[119.8,24.2],z:5.8,p:[[118.2,25.9],[120.4,26.2],[121.2,25.3],[120.3,23],[120.4,22.2],[118.5,22.6],[117.4,23.6],[118.2,25.9]]}];
+
+/* ---------- state ---------- */
+let D=null, err=null, nextAt=Date.now(), known=null, newIds=new Set();
+let quotes=[], events=[], news=[], trendC=[];
+let muted=store.get('gim.muted',true), pinE=store.get('gim.pinE',[]), pinN=store.get('gim.pinN',[]), rules=store.get('gim.rules',[]), notes=store.get('gim.notes','');
+let cat='ALL', win='24H', ntab='ALL', q='', sel=null, dtab='patterns';
+const WIN={'1H':H,'6H':6*H,'24H':24*H,'7D':168*H};
+
+/* ---------- audio ---------- */
+let ac=null;
+const unlock=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch{}};
+const ping=(v=.1)=>{if(!ac||ac.state!=='running')return;const t=ac.currentTime;[[0,v],[.32,v*.3]].forEach(([d,g])=>{const o=ac.createOscillator(),gn=ac.createGain();o.frequency.setValueAtTime(1400,t+d);o.frequency.exponentialRampToValueAtTime(900,t+d+.9);gn.gain.setValueAtTime(.0001,t+d);gn.gain.exponentialRampToValueAtTime(g,t+d+.02);gn.gain.exponentialRampToValueAtTime(.0001,t+d+1.1);o.connect(gn).connect(ac.destination);o.start(t+d);o.stop(t+d+1.15)})};
+addEventListener('pointerdown',unlock,{once:true});
+const drawMute=()=>{const b=$('#mute');b.textContent=muted?'MUTED':'SONAR ON';b.classList.toggle('on',!muted)};
+$('#mute').onclick=()=>{unlock();muted=!muted;store.set('gim.muted',muted);drawMute();if(!muted)setTimeout(()=>ping(.08),60)};
+
+/* ---------- load ---------- */
+async function load(){
+ nextAt=Date.now()+POLL*1e3;
+ try{
+  const r=await fetch(DATA_URL+(DATA_URL.includes('?')?'&':'?')+'t='+Math.floor(Date.now()/6e4),{cache:'no-store'});
+  if(!r.ok)throw new Error(r.status===404?'No data published yet — the first collection run has not finished.':'Data request failed (HTTP '+r.status+')');
+  D=await r.json();err=null;
+ }catch(e){err=e.message||'Could not reach data source';}
+ if(D){
+  quotes=D.markets?.quotes||[];
+  events=(D.events?.events||[]).map(e=>({...e,t:Date.parse(e.timestamp)})).filter(e=>isFinite(e.t)&&isFinite(e.lat)&&isFinite(e.lng)&&CAT[e.category]);
+  news=(D.news?.items||[]).map(n=>({...n,t:Date.parse(n.publishedAt)}));
+  trendC=D.news?.trending||[];
+  const ids=new Set(events.map(e=>e.id));
+  if(known){const fresh=events.filter(e=>!known.has(e.id));if(fresh.length){newIds=new Set(fresh.map(e=>e.id));if(!muted&&fresh.some(e=>e.severity>=7))ping();setTimeout(()=>{newIds=new Set();syncPins()},60e3)}}
+  known=new Set([...(known||[]),...ids]);
+ }
+ render();
+}
+function render(){drawStale();drawBar();drawHealth();drawCats();syncPins();drawNews();drawPatterns();drawRules();drawBoard();drawDockTabs()}
+function drawStale(){const el=$('#stale');let msg='';
+ if(err&&!D)msg=err;
+ else if(err)msg='Refresh failed ('+err+'). Showing the last snapshot.';
+ else if(D&&Date.now()-Date.parse(D.generatedAt)>40*60e3)msg='Data is '+ago(Date.parse(D.generatedAt))+' old. The scheduled collector may be paused or delayed.';
+ el.textContent=msg;el.classList.toggle('on',!!msg)}
+function drawHealth(){const set=(id,ok)=>{$(id).style.color=ok?'#10B981':'#FF3B5C'};
+ set('#h-mkt',quotes.some(x=>x.price!=null));set('#h-geo',(D?.events?.sources||[]).some(s=>s.status!=='DOWN'));set('#h-wire',(D?.news?.sources||[]).some(s=>s.status!=='DOWN'))}
+
+/* ---------- telemetry ---------- */
+function spark(d,pos){const W=110,Hh=30;if(!d||d.length<2)return`<svg width="${W}" height="${Hh}"><line x1="0" y1="15" x2="${W}" y2="15" stroke="#1E293B" stroke-dasharray="3 3"/></svg>`;
+ const mn=Math.min(...d),mx=Math.max(...d),sp=mx-mn||1;const pts=d.map((v,i)=>[i/(d.length-1)*W,Hh-2-(v-mn)/sp*(Hh-4)]);const p=pts.map((x,i)=>(i?'L':'M')+x[0].toFixed(1)+','+x[1].toFixed(1)).join('');const c=pos==null?'#00F0FF':pos?'#10B981':'#FF3B5C';const l=pts.at(-1);
+ return `<svg width="${W}" height="${Hh}" style="overflow:visible;flex:none"><path d="${p}L${W},${Hh}L0,${Hh}Z" fill="${c}" opacity=".14"/><path d="${p}" fill="none" stroke="${c}" stroke-width="1.4"/><circle cx="${l[0]}" cy="${l[1]}" r="2.2" fill="${c}"/></svg>`}
+function drawBar(){
+ const cards=quotes.length?quotes.map(a=>{const dp=a.key==='BTC'?0:a.key==='DXY'?3:2,pos=a.changePct==null?null:a.changePct>=0;
+  const tip=`${a.source||''} · change ${a.changeBasis||'n/a'}${a.updatedAt?' · quote fetched '+utc(Date.parse(a.updatedAt)):''}${a.volatilityReason?' · '+a.volatilityReason:''}`;
+  return `<div class="tk${a.volatilityAlert?' vol':''}" title="${esc(tip)}"><div><div class="l">${esc(a.label)} ${pill(a.status)}${a.volatilityAlert?'<span class="pill CACHED">⚠ VOL</span>':''}</div><div class="s">${esc(a.symbol)}</div><div class="p">${a.price==null?'—':esc(a.unit)+fmt(a.price,dp)}</div><div class="c ${pos==null?'muted':pos?'up':'dn'}">${sgn(a.change,dp)} (${sgn(a.changePct,2,'%')})</div></div>${spark(a.sparkline,pos)}</div>`}).join('')
+  :Array.from({length:5},()=>'<div class="tk" style="min-height:84px"><span class="mono muted">'+(err?'unavailable':'loading…')+'</span></div>').join('');
+ $('#bar').innerHTML=cards+`<div class="sweep"><span class="sub">DATA AS OF</span><b id="asof" style="font-size:13px">${D?ago(Date.parse(D.generatedAt)):'—'}</b><span class="sub" id="secs"></span></div>`}
+
+/* ---------- map ---------- */
+let map=null,markers=new Map(),ready=false;
+const inWin=()=>events.filter(e=>Date.now()-e.t<=WIN[win]);
+function drawCats(){const iw=inWin(),cnt={ALL:iw.length};iw.forEach(e=>cnt[e.category]=(cnt[e.category]||0)+1);
+ $('#cats').innerHTML=['ALL',...Object.keys(CAT)].map(c=>`<button class="chip${cat===c?' on':''}" data-cat="${c}" ${c!=='ALL'?`style="--c:${CAT[c].c}"`:''}>[${c==='ALL'?'ALL':CAT[c].l}] <span class="muted">${cnt[c]||0}</span></button>`).join('')+'<span class="sep"></span>'+
+ Object.keys(WIN).map(w=>`<button class="chip${win===w?' on':''}" data-win="${w}">${w}</button>`).join('')}
+$('#cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.cat)cat=b.dataset.cat;if(b.dataset.win)win=b.dataset.win;drawCats();syncPins()};
+function pinEl(e){const el=document.createElement('div');const sz=7+Math.round(e.severity*.9);el.className='pin';el.style.cssText=`width:${sz}px;height:${sz}px;--p:${CAT[e.category].c}`;el.title=`[${CAT[e.category].s} · SEV ${e.severity}] ${e.title}`;
+ el.innerHTML=(newIds.has(e.id)||e.severity>=9?'<span class="r"></span><span class="r r2"></span>':'')+'<span class="d"></span>';el.onclick=ev=>{ev.stopPropagation();openDrawer(e)};return el}
+function syncPins(){
+ const want=new Map(inWin().filter(e=>cat==='ALL'||e.category===cat).map(e=>[e.id,e]));
+ $('#ingest').innerHTML=`<div class="sub" style="margin-bottom:4px">GEO INGEST · ${want.size} PLOTTED</div><div style="display:flex;flex-wrap:wrap;gap:4px 10px">`+
+  ((D?.events?.sources)||[]).map(s=>`<span title="${esc(s.error||'')}">${esc(s.name)} <span class="muted">${s.count}</span> ${pill(s.status)}</span>`).join('')+'</div>';
+ if(!ready)return;
+ for(const[id,m]of markers)if(!want.has(id)||m.n!==newIds.has(id)){m.mk.remove();markers.delete(id)}
+ [...want.values()].filter(e=>!markers.has(e.id)).sort((a,b)=>a.severity-b.severity).forEach(e=>markers.set(e.id,{mk:new maplibregl.Marker({element:pinEl(e)}).setLngLat([e.lng,e.lat]).addTo(map),n:newIds.has(e.id)}));
+ markers.forEach((m,id)=>m.mk.getElement().classList.toggle('sel',id===sel?.id))}
+$('#jumps').innerHTML=`<button class="jump" data-j="g">◎ GLOBAL VIEW</button>`+CHOKE.map((c,i)=>`<button class="jump" data-j="${i}">⌖ ${c.n.toUpperCase()}</button>`).join('');
+$('#jumps').onclick=e=>{const b=e.target.closest('button');if(!b||!map)return;const j=b.dataset.j;j==='g'?map.flyTo({center:[30,22],zoom:1.4}):map.flyTo({center:CHOKE[j].c,zoom:CHOKE[j].z})};
+$('#legend').innerHTML=Object.values(CAT).map(c=>`<div><span class="dot" style="background:${c.c}"></span>${c.l}</div>`).join('')+'<div style="color:var(--amber);margin-top:4px"><span style="width:12px;height:8px;border:1px dashed var(--amber);background:#F59E0B33"></span>CHOKEPOINT GEOFENCE</div>';
+async function initMap(){let world=null;try{world=await (await fetch('world.json')).json()}catch{}
+ const sources={},layers=[{id:'bg',type:'background',paint:{'background-color':'#070B14'}}];
+ if(world){sources.land={type:'geojson',data:world.land};sources.borders={type:'geojson',data:world.borders};
+  layers.push({id:'land',type:'fill',source:'land',paint:{'fill-color':'#0F1828'}},{id:'coast',type:'line',source:'land',paint:{'line-color':'#23344d','line-width':.8}},{id:'borders',type:'line',source:'borders',paint:{'line-color':'#1b2a40','line-width':.6}})}
+ if(!window.maplibregl){$('#map').innerHTML='<p class="mono muted" style="padding:60px 20px;text-align:center">Map library failed to load.</p>';return}
+ map=new maplibregl.Map({container:'map',style:{version:8,sources,layers},center:[30,22],zoom:1.4,attributionControl:false});
+ map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
+ map.on('load',()=>{map.addSource('ch',{type:'geojson',data:{type:'FeatureCollection',features:CHOKE.map(c=>({type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[c.p]}}))}});
+  map.addLayer({id:'chf',type:'fill',source:'ch',paint:{'fill-color':'#F59E0B','fill-opacity':.14}});
+  map.addLayer({id:'chl',type:'line',source:'ch',paint:{'line-color':'#F59E0B','line-width':1.2,'line-dasharray':[3,2]}});
+  CHOKE.forEach(c=>{const el=document.createElement('div');el.className='choke';el.textContent=c.n.toUpperCase();new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat([c.c[0],c.c[1]+1.4]).addTo(map)});
+  ready=true;syncPins()});
+ map.on('click',()=>closeDrawer())}
+
+/* ---------- inspector ---------- */
+function openDrawer(e){sel=e;const pinned=pinE.some(p=>p.id===e.id);const col=e.severity>=8?'#FF3B5C':e.severity>=6?'#F59E0B':e.severity>=4?'#00F0FF':'#64748B';const url=safeUrl(e.url);const prec=String(e.geoPrecision||'').toUpperCase();
+ $('#drawer').innerHTML=`<div class="hd"><div><div class="sub" style="color:var(--cyan)">INTEL INSPECTOR</div><span class="pill" style="color:${CAT[e.category].c};margin-top:4px">${CAT[e.category].l}</span></div><button class="bm" id="dx" aria-label="Close">✕</button></div>
+ <div class="body"><h3>${esc(e.title)}</h3><div class="sub">SEVERITY</div><div class="gauge">${Array.from({length:10},(_,i)=>`<i style="${i<e.severity?'background:'+col:''}"></i>`).join('')}<b class="mono" style="color:${col};margin-left:6px">${esc(e.severity)}/10</b></div>
+ <dl><dt>COORDS</dt><dd>${fmt(e.lat,4)}, ${fmt(e.lng,4)}</dd><dt>GEO PREC.</dt><dd style="color:${prec==='CITY'||prec==='EXACT'?'inherit':'var(--amber)'}">${esc(prec)}</dd><dt>UTC</dt><dd>${utc(e.t)}</dd><dt>LOCAL</dt><dd>${new Date(e.t).toLocaleString([],{hour12:false})}</dd><dt>SOURCE</dt><dd>${esc(e.source)}</dd></dl>
+ <p style="font-size:12.5px;color:#cbd5e1">${esc(e.summary)}</p>${url?`<a class="mono" style="color:var(--cyan);font-size:11px" href="${esc(url)}" target="_blank" rel="noopener noreferrer">↗ OPEN SOURCE</a>`:''}</div>
+ <div style="padding:12px;border-top:1px solid var(--edge)"><button class="wide${pinned?' pinned':''}" id="dp">${pinned?'UNPIN FROM INVESTIGATION BOARD':'PIN TO INVESTIGATION BOARD'}</button></div>`;
+ $('#drawer').classList.add('open');$('#drawer').setAttribute('aria-hidden','false');
+ $('#dx').onclick=closeDrawer;$('#dp').onclick=()=>{togglePinE(e);openDrawer(e)};syncPins()}
+function closeDrawer(){sel=null;$('#drawer').classList.remove('open');$('#drawer').setAttribute('aria-hidden','true');syncPins()}
+const slimE=e=>({id:e.id,title:e.title,category:e.category,severity:e.severity,lat:e.lat,lng:e.lng,timestamp:e.timestamp,t:e.t,source:e.source,url:e.url,summary:e.summary,geoPrecision:e.geoPrecision});
+function togglePinE(e){pinE=pinE.some(p=>p.id===e.id)?pinE.filter(p=>p.id!==e.id):[slimE(e),...pinE];store.set('gim.pinE',pinE);drawBoard();drawDockTabs()}
+function togglePinN(n){pinN=pinN.some(p=>p.id===n.id)?pinN.filter(p=>p.id!==n.id):[n,...pinN];store.set('gim.pinN',pinN);drawNews();drawBoard();drawDockTabs()}
+
+/* ---------- news ---------- */
+const NTABS=[['ALL','ALL'],['HORMUZ_OIL','HORMUZ/OIL'],['CYBER_AI','CYBER/AI'],['MACRO','MACRO'],['PINNED','PINNED']];
+const NCOL={HORMUZ_OIL:'#F59E0B',CYBER_AI:'#00F0FF',MACRO:'#10B981',GENERAL:'#94a3b8'};
+function drawNews(){
+ $('#ntabs').innerHTML=NTABS.map(([k,l])=>`<button class="chip${ntab===k?' on':''}" data-t="${k}">${l}${k==='PINNED'&&pinN.length?' ('+pinN.length+')':''}</button>`).join('');
+ $('#trend').innerHTML=trendC.slice(0,6).map(t=>`<button class="chip trend" data-k="${esc(t.keyword)}" title="${t.count} headlines in the last 60 min">🔥 ${esc(String(t.keyword).toUpperCase())} ×${t.count}</button>`).join('');
+ let list=ntab==='PINNED'?pinN:news;if(ntab!=='ALL'&&ntab!=='PINNED')list=list.filter(n=>n.category===ntab);
+ const term=q.trim().toLowerCase();if(term)list=list.filter(n=>(n.title+' '+(n.summary||'')+' '+n.source).toLowerCase().includes(term));
+ list=[...list].sort((a,b)=>b.t-a.t).slice(0,150);const pinned=new Set(pinN.map(p=>p.id));
+ $('#feed').innerHTML=list.length?list.map(n=>{const url=safeUrl(n.link);return`<li><div style="flex:1"><div class="meta"><b style="color:#94a3b8">${esc(String(n.source).toUpperCase())}</b><span class="muted">${isFinite(n.t)?ago(n.t):''}</span><span class="pill" style="color:${NCOL[n.category]||'#94a3b8'}">${esc(String(n.category).replace('_','/'))}</span>${n.trending?.length?'<span class="pill trend">🔥 TRENDING CLUSTER</span>':''}</div>${url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(n.title)}</a>`:`<span>${esc(n.title)}</span>`}</div><button class="bm${pinned.has(n.id)?' on':''}" data-pin="${esc(n.id)}" aria-label="Bookmark">${pinned.has(n.id)?'★':'☆'}</button></li>`}).join('')
+  :`<li class="mono muted">${D?'No headlines match.':err?esc(err):'Loading headlines…'}</li>`;
+ $('#nsrc').innerHTML=((D?.news?.sources)||[]).map(s=>`<span class="sub" title="${esc(s.error||s.count+' items')}">${esc(s.name)} ${pill(s.status)}</span>`).join('');
+ $('#ncount').textContent=news.length?news.length+' items':''}
+$('#ntabs').onclick=e=>{const b=e.target.closest('button');if(b){ntab=b.dataset.t;drawNews()}};
+$('#trend').onclick=e=>{const b=e.target.closest('button');if(b){q=b.dataset.k;$('#q').value=q;drawNews()}};
+$('#q').oninput=e=>{q=e.target.value;drawNews()};
+$('#feed').onclick=e=>{const b=e.target.closest('[data-pin]');if(!b)return;const n=news.find(x=>x.id===b.dataset.pin)||pinN.find(x=>x.id===b.dataset.pin);if(n)togglePinN(n)};
+
+/* ---------- patterns (computed by the collector) ---------- */
+const LC={LOW:'#10B981',GUARDED:'#00F0FF',ELEVATED:'#F59E0B',HIGH:'#FF7A45',SEVERE:'#FF3B5C'};
+const openDet=new Set();
+function drawPatterns(){const c=D?.correlation;const el=$('#p-patterns');
+ if(!c){el.innerHTML=`<p class="mono muted">${err?esc(err):'Computing composite risk…'}</p>`;return}
+ el.querySelectorAll('details[open]').forEach(d=>openDet.add(d.dataset.k));
+ const L=Math.PI*52,col=LC[c.level]||'#00F0FF',score=Math.max(0,Math.min(100,+c.score||0));
+ el.innerHTML=`<div class="pe"><div><div class="box" style="text-align:center"><div class="sub">GLOBAL ESCALATION & ANOMALY SCORE</div><svg viewBox="0 0 130 80" width="180"><path d="M13 70A52 52 0 0 1 117 70" fill="none" stroke="#1E293B" stroke-width="10" stroke-linecap="round"/><path d="M13 70A52 52 0 0 1 117 70" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${L*score/100} ${L}"/><text x="65" y="62" text-anchor="middle" font-family="JetBrains Mono" font-size="26" font-weight="700" fill="#F1F5F9">${score}</text><text x="65" y="77" text-anchor="middle" font-family="JetBrains Mono" font-size="8" letter-spacing="2" fill="${col}">${esc(c.level)}</text></svg></div>
+ ${(c.components||[]).map(x=>`<div style="margin-top:10px" class="mono"><div style="display:flex;justify-content:space-between;font-size:10.5px"><span>${esc(x.label)} <span class="muted">×${esc(x.weight)}</span></span><b>${esc(x.value)}</b></div><div class="meter"><i style="width:${Math.max(0,Math.min(100,+x.value||0))}%;background:${x.value>=70?'#FF3B5C':x.value>=40?'#F59E0B':'#00F0FF'}"></i></div><div class="muted" style="font-size:9.5px">${esc(x.detail)}</div></div>`).join('')}
+ <p class="note">Feed coverage: markets ${Math.round((c.dataQuality?.markets||0)*100)}% · geo ${Math.round((c.dataQuality?.events||0)*100)}% · wire ${Math.round((c.dataQuality?.news||0)*100)}%</p></div>
+ <div><div class="sigs">${[...(c.signals||[])].sort((a,b)=>b.active-a.active||b.confidence-a.confidence).map(s=>`<article class="box sig${s.active?' act':''}"><div style="display:flex;justify-content:space-between;gap:6px;align-items:flex-start"><h3>${esc(String(s.name).toUpperCase())}</h3><span class="pill ${s.active?'DOWN':s.confidence>=.5?'CACHED':''}" style="${s.active||s.confidence>=.5?'':'color:#64748B'}">${s.active?'ACTIVE SIGNAL':s.confidence>=.5?'FORMING':'DORMANT'} · ${Math.round(s.confidence*100)}%</span></div><p>${esc(s.description)}</p>
+ <ul class="fac">${(s.factors||[]).map(f=>`<li><span style="color:${f.met?'#10B981':'#64748B'}">${f.met?'✔':'○'}</span><span style="color:${f.met?'#e2e8f0':'#64748B'}">${esc(f.label)}${f.detail?` <span style="color:var(--cyan)">[${esc(f.detail)}]</span>`:''}</span></li>`).join('')}</ul>
+ <details data-k="${esc(s.id)}p" ${openDet.has(s.id+'p')?'open':''}><summary>HISTORICAL PRECEDENT</summary><ul>${(s.precedent||[]).map(p=>`<li>${esc(p)}</li>`).join('')}</ul></details>
+ <details data-k="${esc(s.id)}w" ${s.active||openDet.has(s.id+'w')?'open':''}><summary>SCENARIO WATCH TRIGGERS</summary><ul class="watch">${(s.watch||[]).map(w=>`<li>▸ ${esc(w)}</li>`).join('')}</ul></details></article>`).join('')}</div>
+ <p class="note">${esc(c.methodology)} Precedent figures are approximate historical context, not forecasts.</p></div></div>`}
+
+/* ---------- rules ---------- */
+const OPS={'>':'rises above','<':'falls below','abs>':'moves ± more than'};
+let prevFire=null;
+const pctOf=k=>quotes.find(x=>x.key===k)?.changePct??null;
+function evalRule(r){const cut=Date.now()-r.h*H,kw=r.kw.toLowerCase();
+ const m=news.filter(n=>n.t>=cut&&(n.title+' '+(n.summary||'')).toLowerCase().includes(kw)).length+events.filter(e=>e.t>=cut&&!String(e.id).startsWith('news-')&&(e.title+' '+e.summary).toLowerCase().includes(kw)).length;
+ const mv=pctOf(r.a),mm=mv!=null&&(r.op==='>'?mv>r.p:r.op==='<'?mv<r.p:Math.abs(mv)>Math.abs(r.p));return{m,mv,sm:m>=r.min,mm,fire:r.on&&m>=r.min&&mm}}
+$('#p-rules').innerHTML=`<div class="rb"><div class="box"><div class="sub2">CUSTOM PATTERN BUILDER</div>
+ <div class="row"><b style="color:var(--cyan)">IF</b><input class="in" id="rk" placeholder="keyword / region" style="width:150px"><span>≥</span><input class="in n" id="rm" type="number" min="1" value="3"><span>mentions in</span><input class="in n" id="rh" type="number" min="1" max="168" value="6"><span>h</span></div>
+ <div class="row"><b style="color:var(--cyan)">+</b><select class="in" id="ra">${['XAU','BTC','WTI','BRENT','DXY'].map(a=>`<option>${a}</option>`).join('')}</select><select class="in" id="ro">${Object.entries(OPS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><input class="in n" id="rp" type="number" step="0.1" value="1.5"><span>%</span></div>
+ <div class="row"><b style="color:var(--red)">→ ALERT</b><input class="in" id="rn" placeholder="rule name (optional)" style="flex:1"></div>
+ <p id="rerr" class="mono" style="color:var(--red);font-size:11px;margin:4px 0"></p><button class="wide" id="radd">+ ADD RULE</button>
+ <p class="note">Mentions = live headlines + map events containing the keyword within the window. Asset move = current Δ% in the telemetry bar. Rules are saved in this browser.</p></div><div id="rlist"></div></div>`;
+$('#ra').value='WTI';
+$('#radd').onclick=()=>{const kw=$('#rk').value.trim(),min=+$('#rm').value,h=+$('#rh').value,p=+$('#rp').value;
+ if(!kw)return $('#rerr').textContent='Keyword / region is required';if(!(min>=1&&h>0&&isFinite(p)))return $('#rerr').textContent='Check mentions, window and %';
+ $('#rerr').textContent='';rules=[{id:'r'+Date.now(),name:$('#rn').value.trim()||kw.toUpperCase()+' × '+$('#ra').value,kw,min:Math.round(min),h,a:$('#ra').value,op:$('#ro').value,p,on:true},...rules];store.set('gim.rules',rules);$('#rk').value='';$('#rn').value='';drawRules()};
+$('#rlist').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.id;if(b.dataset.act==='del')rules=rules.filter(r=>r.id!==id);else rules=rules.map(r=>r.id===id?{...r,on:!r.on}:r);store.set('gim.rules',rules);drawRules()};
+function drawRules(){const fire=new Set();
+ $('#rlist').innerHTML=rules.length?rules.map(r=>{const v=evalRule(r);if(v.fire)fire.add(r.id);return`<div class="box rule${v.fire?' fire':''}" style="${r.on?'':'opacity:.5'}"><div style="flex:1"><div style="display:flex;gap:8px;align-items:center"><b class="mono" style="font-size:12px">${esc(r.name)}</b>${v.fire?'<span class="pill DOWN">🔔 ALERT</span>':''}</div><div class="mono muted" style="font-size:10.5px">IF “${esc(r.kw)}” ≥ ${r.min} in ${r.h}h + ${esc(r.a)} ${OPS[r.op]} ${r.p}%</div><div class="mono" style="font-size:10.5px;display:flex;gap:12px"><span style="color:${v.sm?'#10B981':'#64748B'}">mentions ${v.m}/${r.min}</span><span style="color:${v.mm?'#10B981':'#64748B'}">${esc(r.a)} ${sgn(v.mv,2,'%')}</span></div></div><button class="btn" data-act="tog" data-id="${r.id}">${r.on?'ON':'OFF'}</button><button class="btn" data-act="del" data-id="${r.id}" aria-label="Delete">✕</button></div>`}).join(''):'<div class="box mono muted" style="text-align:center;padding:28px">No custom rules yet. Example: IF “tanker” ≥ 3 in 6h + WTI rises above 1.5% → ALERT</div>';
+ if(D&&prevFire&&!muted&&[...fire].some(id=>!prevFire.has(id)))ping(.1);if(D)prevFire=fire;drawDockTabs()}
+
+/* ---------- board ---------- */
+function snapshot(){const c=D?.correlation;return JSON.stringify({exportedAt:new Date().toISOString(),dataAsOf:D?.generatedAt??null,hypothesis:notes,pinnedEvents:pinE,pinnedNews:pinN,customRules:rules,snapshot:{escalationScore:c?.score??null,level:c?.level??null,activeSignals:(c?.signals||[]).filter(s=>s.active).map(s=>s.name),quotes:quotes.map(x=>({key:x.key,price:x.price,changePct:x.changePct,status:x.status,updatedAt:x.updatedAt}))}},null,2)}
+function drawBoard(){$('#p-board').innerHTML=`<div class="board"><div class="box"><div class="sub2">PINNED MAP EVENTS (${pinE.length})</div><ul>${pinE.length?pinE.map(e=>`<li><span class="dot" style="background:${CAT[e.category]?.c||'#64748B'};margin-top:5px"></span><div style="flex:1"><div>${esc(e.title)}</div><div class="mono muted" style="font-size:9.5px">SEV ${esc(e.severity)} · ${esc(e.source)} · ${utc(e.t)}</div></div><button class="bm" data-ue="${esc(e.id)}" aria-label="Unpin">✕</button></li>`).join(''):'<li class="mono muted">Click a map pin → “Pin to Investigation Board”.</li>'}</ul></div>
+ <div class="box"><div class="sub2">PINNED HEADLINES (${pinN.length})</div><ul>${pinN.length?pinN.map(n=>`<li><div style="flex:1"><div>${esc(n.title)}</div><div class="mono muted" style="font-size:9.5px">${esc(n.source)}${isFinite(n.t)?' · '+utc(n.t):''}</div></div><button class="bm" data-un="${esc(n.id)}" aria-label="Unpin">✕</button></li>`).join(''):'<li class="mono muted">Use ☆ on any Intel Wire headline.</li>'}</ul></div>
+ <div class="box"><div class="sub2"><span>HYPOTHESIS SCRATCHPAD</span><span style="display:flex;gap:4px"><button class="btn" id="cp" style="min-height:30px;padding:4px 8px">COPY JSON</button><button class="btn" id="dl" style="min-height:30px;padding:4px 8px">EXPORT</button></span></div><textarea id="nt" placeholder="Working hypothesis…">${esc(notes)}</textarea><div class="note" id="cpm">Autosaved in this browser · ${notes.length} chars</div></div></div>`;
+ $('#nt').oninput=e=>{notes=e.target.value;store.set('gim.notes',notes)};
+ $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(snapshot());$('#cpm').textContent='Investigation JSON copied.'}catch{$('#cpm').textContent='Clipboard blocked by the browser.'}};
+ $('#dl').onclick=()=>{const u=URL.createObjectURL(new Blob([snapshot()],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='investigation-'+new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+ $('#p-board').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.ue){const x=pinE.find(p=>p.id===b.dataset.ue);x&&togglePinE(x)}if(b.dataset.un){const x=pinN.find(p=>p.id===b.dataset.un);x&&togglePinN(x)}}}
+
+/* ---------- dock ---------- */
+function drawDockTabs(){const act=(D?.correlation?.signals||[]).filter(s=>s.active).length;
+ $('#dtabs').innerHTML=[['patterns','PATTERN & SCENARIO ENGINE',act,'r'],['rules','CUSTOM RULES',rules.length,''],['board','INVESTIGATION BOARD',pinE.length+pinN.length,'']].map(([k,l,n,c])=>`<button class="dtab${dtab===k?' on':''}" data-d="${k}">${l}${n?`<span class="badge ${c}">${n}</span>`:''}</button>`).join('')}
+$('#dtabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;dtab=b.dataset.d;document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+dtab));drawDockTabs()};
+
+/* ---------- boot ---------- */
+drawMute();render();initMap();load();
+setInterval(()=>{const d=new Date();$('#utc').textContent=d.toISOString().slice(11,19)+' UTC';$('#loc').textContent=d.toLocaleTimeString([],{hour12:false})+' LOCAL';
+ const s=$('#secs');if(s)s.textContent='check in '+Math.max(0,Math.ceil((nextAt-Date.now())/1e3))+'s';const a=$('#asof');if(a&&D)a.textContent=ago(Date.parse(D.generatedAt));
+ if(Date.now()>=nextAt&&!document.hidden)load()},1000);
+}
+</script>
+</body>
+</html>
