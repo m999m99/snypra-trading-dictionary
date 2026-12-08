@@ -2,24 +2,27 @@ name: Probe geo sources (temporary)
 on:
   push:
     branches: [ccr-fe7d2eaf-csq0s1]
-    paths: ['.github/workflows/probe-geo-sources.yml']
+    paths: ['.github/workflows/probe-geo-sources.yml', 'global-intel-monitor/src/lib/**']
 permissions:
   contents: read
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 6
     steps:
-      - name: Probe
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - working-directory: global-intel-monitor
+        run: npm ci --no-audit --no-fund
+      - name: Dry-run collector (no publish)
+        working-directory: global-intel-monitor
+        timeout-minutes: 3
         run: |
-          probe() { echo "== $1"; curl -sS -o /tmp/out -w "HTTP %{http_code} size %{size_download} time %{time_total}s\n" -m 25 -A "Mozilla/5.0" "$1" 2>&1 | tail -2; head -c 300 /tmp/out 2>/dev/null | tr '\n' ' '; echo; }
-          probe "https://api.gdeltproject.org/api/v2/geo/geo?query=missile&mode=PointData&format=GeoJSON&timespan=24h"
-          probe "http://api.gdeltproject.org/api/v2/geo/geo?query=missile&mode=PointData&format=GeoJSON&timespan=24h"
-          probe "https://api.gdeltproject.org/api/v2/doc/doc?query=missile&mode=artlist&format=json&maxrecords=3&timespan=24h"
-          probe "http://data.gdeltproject.org/gdeltv2/lastupdate.txt"
-          probe "https://data.gdeltproject.org/gdeltv2/lastupdate.txt"
-          echo "== TLS detail"; curl -sv -o /dev/null -m 20 "https://api.gdeltproject.org/" 2>&1 | grep -iE "SSL|certificate|subject|expire|error|HTTP/" | head -12
-          URL=$(curl -s -m 20 http://data.gdeltproject.org/gdeltv2/lastupdate.txt | head -1 | awk '{print $3}')
-          echo "== export $URL"; curl -s -m 30 -o /tmp/e.zip "$URL" && ls -la /tmp/e.zip && unzip -p /tmp/e.zip | head -2 | cut -c1-600; unzip -p /tmp/e.zip | wc -l
-          probe "https://reliefweb.int/api/v2/reports?appname=intel-monitor&limit=1"
-          probe "https://api.reliefweb.int/v2/reports?appname=intel-monitor&limit=1"
+          npm run -s collect -- /tmp/data.json
+          node -e '
+            const d=require("/tmp/data.json");const g=d.events.events.filter(e=>e.source==="GDELT 2.0 Events");
+            const by={};g.forEach(e=>by[e.category]=(by[e.category]||0)+1);
+            console.log("GDELT events:",g.length,JSON.stringify(by));
+            g.slice(0,12).forEach(e=>console.log(" ",e.severity,e.category,e.geoPrecision,e.timestamp,e.title.slice(0,90),"|",e.url.slice(0,70)));
+            console.log("total events",d.events.events.length,"score",d.correlation.score,d.correlation.level);'

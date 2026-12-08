@@ -5,7 +5,8 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { getMarkets } from '../src/lib/markets';
-import { getEvents, seedFirstSeen } from '../src/lib/events';
+import { getEvents } from '../src/lib/events';
+import { seedGdelt } from '../src/lib/gdelt';
 import { getNews } from '../src/lib/news';
 import { computeCorrelation } from '../src/lib/correlation';
 import type { EventsResponse } from '../src/lib/types';
@@ -17,9 +18,9 @@ async function main() {
   if (prevPath) {
     try {
       const prev = JSON.parse(readFileSync(prevPath, 'utf8')) as { events?: EventsResponse };
-      seedFirstSeen(prev.events?.events ?? []);
+      seedGdelt(prev.events?.events ?? []);
     } catch {
-      console.warn('No usable previous snapshot; GDELT first-seen times start now.');
+      console.warn('No usable previous snapshot; GDELT history starts from the latest files.');
     }
   }
 
