@@ -60,3 +60,31 @@ jobs:
           git add data.json
           git commit -q -m "Monitor snapshot $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" monitor-data
+
+      # Append-only log for back-testing the score and pattern signals against
+      # later price moves. One JSON line per run in history/YYYY-MM.jsonl, plus the
+      # week's high-impact calendar (forecasts) in history/calendar/<week>.json.
+      # Kept on its own branch so the dashboard's data branch stays one small file.
+      - name: Append to history log
+        working-directory: global-intel-monitor
+        run: |
+          H="$RUNNER_TEMP/hist"
+          rm -rf "$H" && mkdir -p "$H"
+          git -C "$H" init -q -b monitor-history
+          git -C "$H" config user.name "github-actions[bot]"
+          git -C "$H" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$H" remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          if git -C "$H" fetch -q --depth=1 origin monitor-history 2>/dev/null; then
+            git -C "$H" reset -q --hard FETCH_HEAD
+          fi
+          mkdir -p "$H/history/calendar"
+          npm run -s history-row -- "$RUNNER_TEMP/data.json" >> "$H/history/$(date -u +%Y-%m).jsonl"
+          node -e '
+            const d = require(process.argv[1]); const c = d.calendar;
+            if (c && c.events && c.events.length) {
+              const wk = c.events[0].time.slice(0, 10);
+              require("fs").writeFileSync(process.argv[2] + "/history/calendar/" + wk + ".json", JSON.stringify(c.events));
+            }' "$RUNNER_TEMP/data.json" "$H"
+          git -C "$H" add history
+          git -C "$H" commit -q -m "History $(date -u +%Y-%m-%dT%H:%MZ)"
+          git -C "$H" push -q origin monitor-history

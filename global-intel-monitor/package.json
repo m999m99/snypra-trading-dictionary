@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "collect": "tsx scripts/collect.ts"
+    "collect": "tsx scripts/collect.ts",
+    "history-row": "tsx scripts/history-row.ts"
   },
   "dependencies": {
     "clsx": "^2.1.1",
