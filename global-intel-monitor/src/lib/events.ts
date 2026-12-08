@@ -1,91 +1,17 @@
 import { cached, fetchJson, fetchWithTimeout } from './cache';
-import { classifyEvent, scoreSeverity, stableId, stripHtml } from './classify';
+import { classifyEvent, scoreSeverity } from './classify';
+import { loadGdeltEvents } from './gdelt';
 import { countryFromHost, geocodeText, jitter, vendorHq } from './geo';
 import { getNews } from './news';
 import type { EventsResponse, IntelEvent, SourceStatus } from './types';
 
 export const EVENTS_POLL_MS = 90_000;
 
-const GDELT_URL =
-  'https://api.gdeltproject.org/api/v2/geo/geo?query=(cyberattack%20OR%20ransomware%20OR%20hormuz%20OR%20tanker%20OR%20missile%20OR%20%22artificial%20intelligence%22%20OR%20outage)&mode=PointData&format=GeoJSON&timespan=24h';
 const CISA_KEV_URL = 'https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json';
 const URLHAUS_URL = 'https://urlhaus-api.abuse.ch/v1/urls/recent/limit/25/';
 
-// GDELT point data carries no per-point timestamp; remember when we first saw each point.
-const g = globalThis as unknown as { __gimFirstSeen?: Map<string, string>; __gimIpGeo?: Map<string, GeoHit | null> };
-const firstSeen = (g.__gimFirstSeen ??= new Map());
+const g = globalThis as unknown as { __gimIpGeo?: Map<string, GeoHit | null> };
 const ipGeoCache = (g.__gimIpGeo ??= new Map());
-
-/** Restore first-seen times from a previous run (used by the static collector). */
-export function seedFirstSeen(entries: Array<{ id: string; timestamp: string }>) {
-  for (const e of entries) if (e.id.startsWith('gdelt-') && !firstSeen.has(e.id)) firstSeen.set(e.id, e.timestamp);
-}
-
-function seen(id: string): string {
-  let t = firstSeen.get(id);
-  if (!t) {
-    t = new Date().toISOString();
-    firstSeen.set(id, t);
-    if (firstSeen.size > 5000) firstSeen.delete(firstSeen.keys().next().value as string);
-  }
-  return t;
-}
-
-/* ---------------- GDELT 2.0 GEO ---------------- */
-
-interface GdeltFeature {
-  geometry?: { type?: string; coordinates?: [number, number] };
-  properties?: { name?: string; count?: number; html?: string; shareimage?: string };
-}
-
-async function loadGdelt(): Promise<IntelEvent[]> {
-  const res = await fetchWithTimeout(GDELT_URL, {}, 15_000);
-  const text = await res.text();
-  let json: { features?: GdeltFeature[] };
-  try {
-    json = JSON.parse(text);
-  } catch {
-    // GDELT returns plain-text errors (e.g. rate-limit notices) with HTTP 200.
-    throw new Error(`GDELT: non-JSON response: ${text.slice(0, 120)}`);
-  }
-  const out: IntelEvent[] = [];
-  for (const f of json.features ?? []) {
-    const c = f.geometry?.coordinates;
-    if (!c || c.length < 2 || !isFinite(c[0]) || !isFinite(c[1])) continue;
-    const [lng, lat] = c;
-    const name = f.properties?.name ?? 'Unknown location';
-    const html = f.properties?.html ?? '';
-    const count = f.properties?.count ?? 1;
-    const links = [...html.matchAll(/<a\s([^>]*)>([\s\S]*?)<\/a>/gi)].map((m) => {
-      const attrs = m[1];
-      return {
-        href: /href\s*=\s*"([^"]+)"/i.exec(attrs)?.[1] ?? '',
-        text: stripHtml(/title\s*=\s*"([^"]*)"/i.exec(attrs)?.[1] || m[2] || ''),
-      };
-    });
-    const firstUrl = links.find((l) => l.href)?.href ?? '';
-    const headlines = links.map((l) => l.text).filter(Boolean);
-    const title = headlines[0] ?? `Activity cluster near ${name}`;
-    const corpus = `${headlines.join(' ')} ${name}`;
-    const id = `gdelt-${stableId(name, lat.toFixed(2), lng.toFixed(2))}`;
-    out.push({
-      id,
-      title,
-      category: classifyEvent(corpus),
-      severity: scoreSeverity(corpus, count),
-      lat,
-      lng,
-      timestamp: seen(id),
-      source: 'GDELT 2.0 GEO',
-      url: firstUrl,
-      summary: `${count} article mention${count === 1 ? '' : 's'} geolocated to ${name} in the last 24h.${
-        headlines.length > 1 ? ' Also: ' + headlines.slice(1, 4).join(' · ') : ''
-      } (Timestamp = first seen by this monitor; GDELT point data has no per-point time.)`,
-      geoPrecision: 'city',
-    });
-  }
-  return out;
-}
 
 /* ---------------- CISA KEV ---------------- */
 
@@ -256,7 +182,7 @@ async function newsEvents(): Promise<{ events: IntelEvent[]; ok: boolean }> {
 
 export async function getEvents(): Promise<EventsResponse> {
   const [gdelt, kev, urlhaus, news] = await Promise.all([
-    cached('ev:gdelt', 5 * 60_000, loadGdelt, 60_000),
+    cached('ev:gdelt', 5 * 60_000, loadGdeltEvents, 60_000),
     cached('ev:kev', 30 * 60_000, loadKev, 120_000),
     cached('ev:urlhaus', 5 * 60_000, loadUrlhaus, 120_000),
     newsEvents().catch(() => ({ events: [] as IntelEvent[], ok: false })),
@@ -271,7 +197,7 @@ export async function getEvents(): Promise<EventsResponse> {
   });
 
   const sources: SourceStatus[] = [
-    mk('GDELT 2.0 GEO', gdelt),
+    mk('GDELT 2.0 Events', gdelt),
     mk('CISA KEV', kev),
     mk('abuse.ch URLhaus', urlhaus),
     { name: 'News geocoder', status: news.ok ? 'LIVE' : 'DOWN', count: news.events.length, updatedAt: new Date().toISOString() },
