@@ -45,6 +45,7 @@ jobs:
 
       - name: Collect live data
         working-directory: global-intel-monitor
+        timeout-minutes: 3
         env:
           URLHAUS_AUTH_KEY: ${{ secrets.URLHAUS_AUTH_KEY }}
         run: npm run -s collect -- "$RUNNER_TEMP/data.json" "$RUNNER_TEMP/prev.json"
