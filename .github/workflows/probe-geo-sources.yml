@@ -1,0 +1,25 @@
+name: Probe geo sources (temporary)
+on:
+  push:
+    branches: [ccr-fe7d2eaf-csq0s1]
+    paths: ['.github/workflows/probe-geo-sources.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Probe
+        run: |
+          probe() { echo "== $1"; curl -sS -o /tmp/out -w "HTTP %{http_code} size %{size_download} time %{time_total}s\n" -m 25 -A "Mozilla/5.0" "$1" 2>&1 | tail -2; head -c 300 /tmp/out 2>/dev/null | tr '\n' ' '; echo; }
+          probe "https://api.gdeltproject.org/api/v2/geo/geo?query=missile&mode=PointData&format=GeoJSON&timespan=24h"
+          probe "http://api.gdeltproject.org/api/v2/geo/geo?query=missile&mode=PointData&format=GeoJSON&timespan=24h"
+          probe "https://api.gdeltproject.org/api/v2/doc/doc?query=missile&mode=artlist&format=json&maxrecords=3&timespan=24h"
+          probe "http://data.gdeltproject.org/gdeltv2/lastupdate.txt"
+          probe "https://data.gdeltproject.org/gdeltv2/lastupdate.txt"
+          echo "== TLS detail"; curl -sv -o /dev/null -m 20 "https://api.gdeltproject.org/" 2>&1 | grep -iE "SSL|certificate|subject|expire|error|HTTP/" | head -12
+          URL=$(curl -s -m 20 http://data.gdeltproject.org/gdeltv2/lastupdate.txt | head -1 | awk '{print $3}')
+          echo "== export $URL"; curl -s -m 30 -o /tmp/e.zip "$URL" && ls -la /tmp/e.zip && unzip -p /tmp/e.zip | head -2 | cut -c1-600; unzip -p /tmp/e.zip | wc -l
+          probe "https://reliefweb.int/api/v2/reports?appname=intel-monitor&limit=1"
+          probe "https://api.reliefweb.int/v2/reports?appname=intel-monitor&limit=1"
