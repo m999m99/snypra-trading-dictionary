@@ -37,8 +37,9 @@ h1{margin:0;font:700 14px var(--mono);letter-spacing:.2em}
 .btn{border:1px solid var(--edge);border-radius:3px;padding:7px 10px;font:700 11px var(--mono);letter-spacing:.08em;color:#cbd5e1;min-height:36px}
 .btn:hover{border-color:#00F0FF99;color:var(--cyan)}
 .btn.on{border-color:#00F0FF88;background:#00F0FF14;color:var(--cyan)}
-.bar{position:sticky;top:0;z-index:30;background:#060911f2;backdrop-filter:blur(6px);border-bottom:1px solid var(--edge);padding:8px 16px;display:flex;gap:8px;overflow-x:auto}
-.tk{flex:1 0 220px;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border:1px solid var(--edge);border-radius:4px;padding:8px 10px}
+.bar{position:relative;z-index:30;background:#060911f2;border-bottom:1px solid var(--edge);padding:8px 16px;display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width:720px){.bar{position:sticky;top:0;flex-wrap:nowrap;overflow-x:auto;backdrop-filter:blur(6px)}}
+.tk{flex:1 0 230px;display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border:1px solid var(--edge);border-radius:4px;padding:8px 10px}
 .tk.vol{border-color:#F59E0B99}
 .tk .l{font:700 10px var(--mono);letter-spacing:.14em;color:#cbd5e1;display:flex;gap:5px;align-items:center;flex-wrap:wrap}
 .tk .s{font:9px var(--mono);color:var(--muted)}
@@ -304,11 +305,12 @@ function spark(d,pos){const W=110,Hh=30;if(!d||d.length<2)return`<svg width="${W
  const mn=Math.min(...d),mx=Math.max(...d),sp=mx-mn||1;const pts=d.map((v,i)=>[i/(d.length-1)*W,Hh-2-(v-mn)/sp*(Hh-4)]);const p=pts.map((x,i)=>(i?'L':'M')+x[0].toFixed(1)+','+x[1].toFixed(1)).join('');const c=pos==null?'#00F0FF':pos?'#10B981':'#FF3B5C';const l=pts.at(-1);
  return `<svg width="${W}" height="${Hh}" style="overflow:visible;flex:none"><path d="${p}L${W},${Hh}L0,${Hh}Z" fill="${c}" opacity=".14"/><path d="${p}" fill="none" stroke="${c}" stroke-width="1.4"/><circle cx="${l[0]}" cy="${l[1]}" r="2.2" fill="${c}"/></svg>`}
 function drawBar(){
- const cards=quotes.length?quotes.map(a=>{const dp=a.key==='BTC'?0:a.key==='DXY'?3:2,pos=a.changePct==null?null:a.changePct>=0;
+ const SWEEP=()=>`<div class="sweep"><span class="sub">DATA AS OF</span><b id="asof" style="font-size:13px">${D?ago(Date.parse(D.generatedAt)):'—'}</b><span class="sub" id="secs"></span></div>`;
+ const cards=quotes.length?quotes.map((a,i)=>{const dp=a.dp??(a.key==='BTC'?0:a.key==='DXY'?3:2),pos=a.changePct==null?null:a.changePct>=0;
   const tip=`${a.source||''} · change ${a.changeBasis||'n/a'}${a.updatedAt?' · quote fetched '+utc(Date.parse(a.updatedAt)):''}${a.volatilityReason?' · '+a.volatilityReason:''}`;
-  return `<div class="tk${a.volatilityAlert?' vol':''}" title="${esc(tip)}"><div><div class="l">${esc(a.label)} ${pill(a.status)}${a.volatilityAlert?'<span class="pill CACHED">⚠ VOL</span>':''}</div><div class="s">${esc(a.symbol)}</div><div class="p">${a.price==null?'—':esc(a.unit)+fmt(a.price,dp)}</div><div class="c ${pos==null?'muted':pos?'up':'dn'}">${sgn(a.change,dp)} (${sgn(a.changePct,2,'%')})</div></div>${spark(a.sparkline,pos)}</div>`}).join('')
+  return (i===5?SWEEP():'')+`<div class="tk${a.volatilityAlert?' vol':''}" title="${esc(tip)}"><div><div class="l">${esc(a.label)} ${pill(a.status)}${a.volatilityAlert?'<span class="pill CACHED">⚠ VOL</span>':''}</div><div class="s">${esc(a.symbol)}</div><div class="p">${a.price==null?'—':esc(a.unit)+fmt(a.price,dp)}</div><div class="c ${pos==null?'muted':pos?'up':'dn'}">${sgn(a.change,dp)} (${sgn(a.changePct,2,'%')})</div></div>${spark(a.sparkline,pos)}</div>`}).join('')
   :Array.from({length:5},()=>'<div class="tk" style="min-height:84px"><span class="mono muted">'+(err?'unavailable':'loading…')+'</span></div>').join('');
- $('#bar').innerHTML=cards+`<div class="sweep"><span class="sub">DATA AS OF</span><b id="asof" style="font-size:13px">${D?ago(Date.parse(D.generatedAt)):'—'}</b><span class="sub" id="secs"></span></div>`}
+ $('#bar').innerHTML=cards+(quotes.length>5?'':SWEEP())}
 
 /* ---------- map ---------- */
 let map=null,markers=new Map(),ready=false;
@@ -429,7 +431,7 @@ function evalRule(r){const cut=Date.now()-r.h*H,kw=r.kw.toLowerCase();
  const mv=pctOf(r.a),mm=mv!=null&&(r.op==='>'?mv>r.p:r.op==='<'?mv<r.p:Math.abs(mv)>Math.abs(r.p));return{m,mv,sm:m>=r.min,mm,fire:r.on&&m>=r.min&&mm}}
 $('#p-rules').innerHTML=`<div class="rb"><div class="box"><div class="sub2">CUSTOM PATTERN BUILDER</div>
  <div class="row"><b style="color:var(--cyan)">IF</b><input class="in" id="rk" placeholder="keyword / region" style="width:150px"><span>≥</span><input class="in n" id="rm" type="number" min="1" value="3"><span>mentions in</span><input class="in n" id="rh" type="number" min="1" max="168" value="6"><span>h</span></div>
- <div class="row"><b style="color:var(--cyan)">+</b><select class="in" id="ra">${['XAU','BTC','WTI','BRENT','DXY'].map(a=>`<option>${a}</option>`).join('')}</select><select class="in" id="ro">${Object.entries(OPS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><input class="in n" id="rp" type="number" step="0.1" value="1.5"><span>%</span></div>
+ <div class="row"><b style="color:var(--cyan)">+</b><select class="in" id="ra">${['XAU','BTC','WTI','BRENT','DXY','US10Y','VIX','ES','EURUSD','USDJPY'].map(a=>`<option>${a}</option>`).join('')}</select><select class="in" id="ro">${Object.entries(OPS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><input class="in n" id="rp" type="number" step="0.1" value="1.5"><span>%</span></div>
  <div class="row"><b style="color:var(--red)">→ ALERT</b><input class="in" id="rn" placeholder="rule name (optional)" style="flex:1"></div>
  <p id="rerr" class="mono" style="color:var(--red);font-size:11px;margin:4px 0"></p><button class="wide" id="radd">+ ADD RULE</button>
  <p class="note">Mentions = live headlines + map events containing the keyword within the window. Asset move = current Δ% in the telemetry bar. Rules are saved in this browser.</p></div><div id="rlist"></div></div>`;

@@ -10,16 +10,23 @@ interface AssetDef {
   symbol: string;
   unit: string;
   yahoo: string;
+  dp: number;
   /** |% change| that trips the volatility badge. Heuristic ~2x typical daily move. */
   volThresholdPct: number;
 }
 
 export const ASSETS: AssetDef[] = [
-  { key: 'XAU', label: 'GOLD', symbol: 'XAU/USD · GC=F', unit: '$', yahoo: 'GC=F', volThresholdPct: 1.5 },
-  { key: 'BTC', label: 'BITCOIN', symbol: 'BTC/USD', unit: '$', yahoo: 'BTC-USD', volThresholdPct: 4 },
-  { key: 'WTI', label: 'CRUDE WTI', symbol: 'CL=F', unit: '$', yahoo: 'CL=F', volThresholdPct: 3 },
-  { key: 'BRENT', label: 'CRUDE BRENT', symbol: 'BZ=F', unit: '$', yahoo: 'BZ=F', volThresholdPct: 3 },
-  { key: 'DXY', label: 'US DOLLAR IDX', symbol: 'DX-Y.NYB', unit: '', yahoo: 'DX-Y.NYB', volThresholdPct: 0.6 },
+  { key: 'XAU', label: 'GOLD', symbol: 'XAU/USD · GC=F', unit: '$', yahoo: 'GC=F', dp: 2, volThresholdPct: 1.5 },
+  { key: 'BTC', label: 'BITCOIN', symbol: 'BTC/USD', unit: '$', yahoo: 'BTC-USD', dp: 0, volThresholdPct: 4 },
+  { key: 'WTI', label: 'CRUDE WTI', symbol: 'CL=F', unit: '$', yahoo: 'CL=F', dp: 2, volThresholdPct: 3 },
+  { key: 'BRENT', label: 'CRUDE BRENT', symbol: 'BZ=F', unit: '$', yahoo: 'BZ=F', dp: 2, volThresholdPct: 3 },
+  { key: 'DXY', label: 'US DOLLAR IDX', symbol: 'DX-Y.NYB', unit: '', yahoo: 'DX-Y.NYB', dp: 3, volThresholdPct: 0.6 },
+  // Rates, risk and FX: the markets CPI and central-bank decisions hit first.
+  { key: 'US10Y', label: 'US 10Y YIELD', symbol: '^TNX · %', unit: '', yahoo: '^TNX', dp: 3, volThresholdPct: 2.5 },
+  { key: 'VIX', label: 'VIX', symbol: '^VIX', unit: '', yahoo: '^VIX', dp: 2, volThresholdPct: 12 },
+  { key: 'ES', label: 'S&P 500 FUT', symbol: 'ES=F', unit: '', yahoo: 'ES=F', dp: 2, volThresholdPct: 1.5 },
+  { key: 'EURUSD', label: 'EUR/USD', symbol: 'EURUSD=X', unit: '', yahoo: 'EURUSD=X', dp: 4, volThresholdPct: 0.7 },
+  { key: 'USDJPY', label: 'USD/JPY', symbol: 'JPY=X', unit: '', yahoo: 'JPY=X', dp: 3, volThresholdPct: 0.9 },
 ];
 
 interface RawQuote {
@@ -161,6 +168,7 @@ export async function getMarkets(): Promise<MarketsResponse> {
         label: a.label,
         symbol: a.symbol,
         unit: a.unit,
+        dp: a.dp,
         price: d?.price ?? null,
         prevClose: d?.prevClose ?? null,
         change,

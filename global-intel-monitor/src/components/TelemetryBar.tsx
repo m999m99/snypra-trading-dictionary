@@ -10,7 +10,7 @@ import type { Quote } from '@/lib/types';
 
 function Ticker({ q }: { q: Quote }) {
   const pos = q.changePct == null ? null : q.changePct >= 0;
-  const dp = q.key === 'BTC' ? 0 : q.key === 'DXY' ? 3 : 2;
+  const dp = q.dp ?? (q.key === 'BTC' ? 0 : q.key === 'DXY' ? 3 : 2);
   return (
     <div
       className={cn('flex min-w-[230px] flex-1 items-center justify-between gap-3 rounded border bg-panel px-3 py-2', q.volatilityAlert ? 'border-warn/60' : 'border-edge')}

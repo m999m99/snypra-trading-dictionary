@@ -7,7 +7,7 @@ import { sonarPing } from '@/lib/audio';
 import { cn, fmtSigned } from '@/lib/utils';
 import type { AssetKey, CustomRule, RuleOp } from '@/lib/types';
 
-const ASSET_OPTS: AssetKey[] = ['XAU', 'BTC', 'WTI', 'BRENT', 'DXY'];
+const ASSET_OPTS: AssetKey[] = ['XAU', 'BTC', 'WTI', 'BRENT', 'DXY', 'US10Y', 'VIX', 'ES', 'EURUSD', 'USDJPY'];
 const OP_LABEL: Record<RuleOp, string> = { '>': 'rises above', '<': 'falls below', 'abs>': 'moves ± more than' };
 
 interface Eval {

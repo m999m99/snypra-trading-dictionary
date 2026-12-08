@@ -10,13 +10,15 @@ export interface SourceStatus {
 
 /* ---------------- Markets ---------------- */
 
-export type AssetKey = 'XAU' | 'BTC' | 'WTI' | 'BRENT' | 'DXY';
+export type AssetKey = 'XAU' | 'BTC' | 'WTI' | 'BRENT' | 'DXY' | 'US10Y' | 'VIX' | 'ES' | 'EURUSD' | 'USDJPY';
 
 export interface Quote {
   key: AssetKey;
   label: string;
   symbol: string;
   unit: string;
+  /** Decimal places to display. */
+  dp: number;
   price: number | null;
   prevClose: number | null;
   change: number | null;
