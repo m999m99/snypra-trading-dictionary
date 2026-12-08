@@ -35,7 +35,12 @@ async function main() {
   console.log(`score ${correlation.score} ${correlation.level}; ${events.events.length} events, ${news.items.length} headlines`);
 }
 
-main().catch((e) => {
-  console.error(e);
-  process.exit(1);
-});
+// Exit explicitly: keep-alive sockets from the feed fetches otherwise hold the
+// process open until the CI job times out, and the snapshot never gets published.
+main().then(
+  () => process.exit(0),
+  (e) => {
+    console.error(e);
+    process.exit(1);
+  },
+);
