@@ -145,3 +145,24 @@ export interface CustomRule {
   enabled: boolean;
   createdAt: string;
 }
+
+/* ---------------- Economic calendar ---------------- */
+
+export interface CalendarEvent {
+  id: string;
+  title: string;
+  /** Currency the release moves, e.g. USD, EUR. */
+  currency: string;
+  /** Release time, ISO UTC. */
+  time: string;
+  forecast: string;
+  previous: string;
+}
+
+export interface CalendarResponse {
+  events: CalendarEvent[];
+  source: SourceStatus;
+  /** First and last day the feed covers (ISO UTC); the feed only publishes the current week. */
+  coverage: { from: string | null; to: string | null };
+  fetchedAt: string;
+}

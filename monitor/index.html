@@ -89,7 +89,21 @@ dt{color:var(--muted)}dd{margin:0}
 .gauge{display:flex;gap:2px;align-items:center}.gauge i{width:8px;height:12px;border-radius:1px;background:var(--edge)}
 .wide{width:100%;padding:10px;border:1px solid #00F0FF99;background:#00F0FF1a;color:var(--cyan);border-radius:2px;font:700 11px var(--mono);letter-spacing:.1em;min-height:44px}
 .wide.pinned{border-color:#F59E0B99;background:#F59E0B1a;color:var(--amber)}
-.news{grid-row:1/3;grid-column:2}
+.side{grid-row:1/3;grid-column:2;display:flex;flex-direction:column;gap:12px;min-height:0;overflow:hidden}
+.news{flex:1;min-height:360px}
+.cal{flex:none;max-height:min(46vh,420px)}
+.cal .next{padding:8px 12px;border-bottom:1px solid var(--edge);font:11px var(--mono);display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.cal .next>span{flex:1 1 auto}.cal .next b{flex:none;color:var(--amber);font-size:13px;white-space:nowrap}
+#calccy{flex-wrap:nowrap;overflow-x:auto}#calccy .chip{flex:none}
+.cal ul{list-style:none;margin:0;padding:0;overflow-y:auto;flex:1}
+.cal .day{padding:5px 12px;font:700 10px var(--mono);letter-spacing:.14em;color:var(--muted);background:var(--card2);border-bottom:1px solid var(--edge);position:sticky;top:0}
+.cal .ev{display:grid;grid-template-columns:44px 34px minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:6px 12px;border-bottom:1px solid var(--edge);font-size:12.5px}
+.cal .ev .tm{font:11px var(--mono);color:var(--muted)}
+.cal .ev .cc{font:700 10px var(--mono);color:var(--cyan)}
+.cal .ev .fp{font:10.5px var(--mono);color:var(--muted);white-space:nowrap;text-align:right}
+.cal .ev.past{opacity:.42}
+.cal .ev.soon{background:color-mix(in srgb,var(--amber) 10%,transparent)}.cal .ev.soon .tm{color:var(--amber)}
+.cal .ev.now{background:color-mix(in srgb,var(--red) 12%,transparent)}.cal .ev.now .tm{color:var(--red)}
 .tabs{display:flex;gap:4px;overflow-x:auto}
 .search{display:flex;gap:6px;align-items:center;border:1px solid var(--edge);background:var(--bg);border-radius:2px;padding:4px 8px}
 .search input{flex:1;background:none;border:0;outline:0;font:16px var(--mono);font-size:max(16px,1rem)}
@@ -139,7 +153,7 @@ textarea{width:100%;min-height:220px;background:transparent;border:0;resize:vert
 .maplibregl-ctrl-group{background:var(--card)!important;border:1px solid var(--edge)}
 .maplibregl-ctrl-group button .maplibregl-ctrl-icon{filter:invert(.85)}
 .maplibregl-ctrl-attrib{background:#060911b3!important;color:var(--muted)!important}
-@media (max-width:1100px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}.news{grid-row:auto;grid-column:auto;height:560px}.dock{grid-column:auto}.mapwrap{min-height:460px}.sigs{grid-template-columns:minmax(0,1fr)}.pe,.rb{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1100px){main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}.side{grid-row:auto;grid-column:auto;overflow:visible}.news{flex:none;height:560px}.dock{grid-column:auto}.mapwrap{min-height:460px}.sigs{grid-template-columns:minmax(0,1fr)}.pe,.rb{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:720px){.board{grid-template-columns:minmax(0,1fr)}.health{display:none}.ingest{max-width:calc(100% - 20px);bottom:auto;top:10px;left:auto;right:10px;display:none}.legend{display:none}}
 /* LIGHT THEME: same layout, paper background, accents darkened for contrast on white */
 :root[data-theme=light]{--bg:#F1F5F9;--card:#FFFFFF;--card2:#F8FAFC;--edge:#D5DDE8;--cyan:#0E7490;--red:#BE123C;--amber:#B45309;--green:#047857;--violet:#6D28D9;--muted:#5B6B80;--ink:#0F172A}
@@ -188,6 +202,14 @@ textarea{width:100%;min-height:220px;background:transparent;border:0;resize:vert
       <aside class="drawer" id="drawer" aria-hidden="true"></aside>
     </div>
   </section>
+  <div class="side">
+  <section class="card cal" aria-label="Economic calendar">
+    <div class="hd"><h2>ECON CALENDAR · HIGH IMPACT</h2><span id="calst"></span></div>
+    <div class="chips" id="calccy" style="padding:6px 8px"></div>
+    <div class="next" id="calnext"></div>
+    <ul id="callist"></ul>
+    <div class="note" style="padding:0 12px 8px">Your local time. Forecast (F) and previous (P) only: the feed has no actual results, so check the release at <a href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener noreferrer" style="color:var(--cyan)">forexfactory.com</a>. Covers the current week.</div>
+  </section>
   <section class="card news">
     <div class="hd"><h2>INTEL WIRE</h2><span class="mono muted" id="ncount"></span></div>
     <div style="padding:8px;border-bottom:1px solid var(--edge);display:grid;gap:8px">
@@ -198,6 +220,7 @@ textarea{width:100%;min-height:220px;background:transparent;border:0;resize:vert
     <ul class="feed" id="feed"></ul>
     <div class="chips" id="nsrc" style="border-top:1px solid var(--edge);border-bottom:0"></div>
   </section>
+  </div>
   <section class="card dock">
     <nav class="dtabs" id="dtabs"></nav>
     <div class="pane on" id="p-patterns"></div>
@@ -267,7 +290,7 @@ async function load(){
  }
  render();
 }
-function render(){drawStale();drawBar();drawHealth();drawCats();syncPins();drawNews();drawPatterns();drawRules();drawBoard();drawDockTabs()}
+function render(){drawCal();drawStale();drawBar();drawHealth();drawCats();syncPins();drawNews();drawPatterns();drawRules();drawBoard();drawDockTabs()}
 function drawStale(){const el=$('#stale');let msg='';
  if(err&&!D)msg=err;
  else if(err)msg='Refresh failed ('+err+'). Showing the last snapshot.';
@@ -336,6 +359,34 @@ function togglePinE(e){pinE=pinE.some(p=>p.id===e.id)?pinE.filter(p=>p.id!==e.id
 function togglePinN(n){pinN=pinN.some(p=>p.id===n.id)?pinN.filter(p=>p.id!==n.id):[n,...pinN];store.set('gim.pinN',pinN);drawNews();drawBoard();drawDockTabs()}
 
 /* ---------- news ---------- */
+/* ---- economic calendar (high impact only) ---- */
+let calCcy=store.get('gim.calCcy','ALL'),calScrolled=false;const calPinged=new Set();
+const calEv=()=>(D?.calendar?.events||[]).map(e=>({...e,t:Date.parse(e.time)})).filter(e=>isFinite(e.t));
+const until=ms=>{const s=Math.max(0,ms/1e3|0),d=s/86400|0,h=s%86400/3600|0,m=s%3600/60|0;return d?`${d}d ${h}h`:h?`${h}h ${String(m).padStart(2,'0')}m`:`${m}m ${String(s%60).padStart(2,'0')}s`};
+const calCls=t=>{const dt=t-Date.now();return dt< -30*60e3?'past':dt<=0?'now':dt<=60*60e3?'soon':''};
+function drawCal(){const all=calEv();const src=D?.calendar?.source;
+ $('#calst').innerHTML=src?pill(src.status):(D?'<span class="mono muted">not in this snapshot yet</span>':pill('LOADING'));
+ const ccys=[...new Set(all.map(e=>e.currency))].sort((a,b)=>(a==='USD'?-1:b==='USD'?1:a.localeCompare(b)));
+ if(calCcy!=='ALL'&&!ccys.includes(calCcy))calCcy='ALL';
+ $('#calccy').innerHTML=['ALL',...ccys].map(c=>`<button class="chip${calCcy===c?' on':''}" data-c="${esc(c)}">${esc(c)}${c==='ALL'?'':' '+all.filter(e=>e.currency===c).length}</button>`).join('');
+ const list=calCcy==='ALL'?all:all.filter(e=>e.currency===calCcy);
+ let html='',day='';
+ for(const e of list){const d=new Date(e.t);const k=d.toLocaleDateString([],{weekday:'short',day:'2-digit',month:'short'}).toUpperCase();
+  if(k!==day){day=k;html+=`<li class="day">${esc(k)}</li>`}
+  const fp=[e.forecast&&'F '+e.forecast,e.previous&&'P '+e.previous].filter(Boolean).join(' · ');
+  html+=`<li class="ev ${calCls(e.t)}" data-t="${e.t}"><span class="tm">${d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:false})}</span><span class="cc">${esc(e.currency)}</span><span>${esc(e.title)}</span><span class="fp">${esc(fp)}</span></li>`}
+ $('#callist').innerHTML=html||`<li class="ev"><span></span><span></span><span class="muted">${D?.calendar?'No high-impact releases'+(calCcy==='ALL'?'':' for '+esc(calCcy))+' this week.':'Calendar loads with the next data update.'}</span><span></span></li>`;
+ tickCal();
+ if(!calScrolled&&list.length){const first=[...$('#callist').querySelectorAll('.ev')].find(li=>!li.classList.contains('past'));if(first){const ul=$('#callist');ul.scrollTop+=first.getBoundingClientRect().top-ul.getBoundingClientRect().top-26;calScrolled=true}}}
+function tickCal(){const el=$('#calnext');if(!el)return;const now=Date.now();
+ const list=calEv().filter(e=>calCcy==='ALL'||e.currency===calCcy);
+ const nx=list.find(e=>e.t>now);
+ if(!nx){el.innerHTML=`<span class="muted">${list.length?'No more releases this week':'—'}</span>`;}
+ else{const same=list.filter(e=>e.t===nx.t);el.innerHTML=`<span>NEXT · <span style="color:var(--cyan)">${esc(nx.currency)}</span> ${esc(same.map(e=>e.title).slice(0,2).join(' + '))}${same.length>2?' +'+(same.length-2):''}</span><b>in ${until(nx.t-now)}</b>`}
+ document.querySelectorAll('#callist .ev[data-t]').forEach(li=>{const c=calCls(+li.dataset.t);li.classList.toggle('past',c==='past');li.classList.toggle('now',c==='now');li.classList.toggle('soon',c==='soon')});
+ // one sonar ping when a release in the current filter is 15 minutes out (only if sound is on)
+ for(const e of list){const dt=e.t-now;if(dt>0&&dt<=15*60e3&&!calPinged.has(e.id)){calPinged.add(e.id);if(!muted)ping(.09)}}}
+$('#calccy').onclick=ev=>{const b=ev.target.closest('[data-c]');if(!b)return;calCcy=b.dataset.c;store.set('gim.calCcy',calCcy);calScrolled=false;drawCal()};
 const NTABS=[['ALL','ALL'],['HORMUZ_OIL','HORMUZ/OIL'],['CYBER_AI','CYBER/AI'],['MACRO','MACRO'],['PINNED','PINNED']];
 const NCOL={HORMUZ_OIL:'#F59E0B',CYBER_AI:'#00F0FF',MACRO:'#10B981',GENERAL:'#94a3b8'};
 function drawNews(){
@@ -409,7 +460,7 @@ $('#dtabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;dtab=b.d
 /* ---------- boot ---------- */
 drawMute();render();initMap();load();
 setInterval(()=>{const d=new Date();$('#utc').textContent=d.toISOString().slice(11,19)+' UTC';$('#loc').textContent=d.toLocaleTimeString([],{hour12:false})+' LOCAL';
- const s=$('#secs');if(s)s.textContent='check in '+Math.max(0,Math.ceil((nextAt-Date.now())/1e3))+'s';const a=$('#asof');if(a&&D)a.textContent=ago(Date.parse(D.generatedAt));
+ tickCal();const s=$('#secs');if(s)s.textContent='check in '+Math.max(0,Math.ceil((nextAt-Date.now())/1e3))+'s';const a=$('#asof');if(a&&D)a.textContent=ago(Date.parse(D.generatedAt));
  if(Date.now()>=nextAt&&!document.hidden)load()},1000);
 }
 </script>
