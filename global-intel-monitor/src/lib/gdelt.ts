@@ -56,8 +56,11 @@ const ROOTS: Record<string, { label: string; sev: number }> = {
 const ARMED_TYPES = new Set(['MIL', 'REB', 'INS', 'SEP']);
 const STATE_TYPES = new Set(['MIL', 'GOV']);
 
-const MARITIME_URL = /hormuz|tanker|vessel|ship|maritime|navy|naval|houthi|red-?sea|strait|port|coast-?guard|frigate|warship/i;
-const CYBER_URL = /cyber|hack|ransomware|malware|breach/i;
+// Match whole URL-slug words only ("port" must not hit "report", "ship" not "relationship").
+const MARITIME_URL = /(^|[^a-z])(hormuz|tankers?|vessels?|ships?|shipping|maritime|navy|naval|houthis?|red-?sea|strait|ports?|coast-?guard|frigates?|warships?)([^a-z]|$)/i;
+const CYBER_URL = /(^|[^a-z])(cyber\w*|hack\w*|ransomware|malware|breach\w*)([^a-z]|$)/i;
+// Actor roles that mark a non-conflict story (business, courts, schools, health...).
+const NON_CONFLICT_TYPES = new Set(['BUS', 'EDU', 'MED', 'ENV', 'AGR', 'LAB', 'JUD', 'SPT', 'HLH', 'ELI']);
 
 // Previous run's GDELT events, so a 24h picture builds up across 15-minute files.
 const g = globalThis as unknown as { __gimGdelt?: Map<string, IntelEvent> };
@@ -137,6 +140,7 @@ export function parseExport(tsv: string): IntelEvent[] {
     const c2 = f[C.actor2Country];
     const international = !!c1 && !!c2 && c1 !== c2;
     const armed = types.some((t) => ARMED_TYPES.has(t));
+    if (!armed && types.some((t) => NON_CONFLICT_TYPES.has(t))) continue;
     if (root === '15' ? !(types.some((t) => STATE_TYPES.has(t)) && international) : root !== '20' && !(armed || international)) continue;
     const lat = Number(f[C.lat]);
     const lng = Number(f[C.lng]);
@@ -145,7 +149,7 @@ export function parseExport(tsv: string): IntelEvent[] {
     const ts = parseDateAdded(f[C.dateAdded]);
     if (!ts) continue;
     const url = f[C.url]?.trim() ?? '';
-    const inChoke = CHOKEPOINTS.some((c) => pointInPolygon(lng, lat, c.polygon));
+    const inChoke = geoType !== 1 && CHOKEPOINTS.some((c) => pointInPolygon(lng, lat, c.polygon));
     // Cluster by ~0.25° cell + event family so one story reported many times is one pin.
     const key = `${root}|${(lat * 4).toFixed(0)}|${(lng * 4).toFixed(0)}`;
     let c = clusters.get(key);
