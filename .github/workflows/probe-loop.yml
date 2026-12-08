@@ -1,0 +1,114 @@
+name: probe-loop (temporary)
+
+# Fetches live markets, threat events, news and the economic calendar every
+# 10 minutes and publishes one JSON snapshot to the `monitor-data` branch, which
+# monitor/index.html reads. Each run also appends a line to the history log on
+# the `monitor-history` branch.
+#
+# GitHub's `schedule` trigger proved unreliable here (it never fired), so each run
+# is a long-lived loop: it collects every 10 minutes for about 5.5 hours, then
+# starts its own successor with workflow_dispatch. The cron stays as a backstop
+# (every 2 h) that restarts the chain if it ever breaks. A newer run (push to main, manual
+# dispatch, cron) cancels the running loop and takes over, so code changes apply
+# at once and only one loop runs at a time.
+on:
+  push:
+    branches: [ccr-fe7d2eaf-csq0s1]
+    paths: ['.github/workflows/probe-loop.yml']
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: probe-loop
+  cancel-in-progress: true
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      URLHAUS_AUTH_KEY: ${{ secrets.URLHAUS_AUTH_KEY }}
+      REMOTE: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+      # Loop length: 33 cycles x 10 min = 5.5 h, safely inside the 6 h job limit.
+      CYCLES: '2'
+      INTERVAL: '60'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: global-intel-monitor/package-lock.json
+
+      - name: Install
+        working-directory: global-intel-monitor
+        run: npm ci --no-audit --no-fund
+
+      - name: Collect and publish every 10 minutes
+        working-directory: global-intel-monitor
+        run: |
+          set -u
+          T="$RUNNER_TEMP"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch -q --depth=1 origin monitor-data 2>/dev/null; then
+            git show FETCH_HEAD:data.json > "$T/prev.json" || true
+          fi
+
+          publish() {
+            rm -rf "$T/out" && mkdir -p "$T/out"
+            cp "$T/data.json" "$T/out/data.json"
+            git -C "$T/out" init -q -b monitor-data
+            git -C "$T/out" add data.json
+            git -C "$T/out" commit -q -m "Monitor snapshot $(date -u +%Y-%m-%dT%H:%MZ)"
+            git -C "$T/out" push -q --force "$REMOTE" monitor-data
+          }
+
+          history() {
+            H="$T/hist"
+            rm -rf "$H" && mkdir -p "$H"
+            git -C "$H" init -q -b monitor-history
+            git -C "$H" remote add origin "$REMOTE"
+            if git -C "$H" fetch -q --depth=1 origin monitor-history 2>/dev/null; then
+              git -C "$H" reset -q --hard FETCH_HEAD
+            fi
+            mkdir -p "$H/history/calendar"
+            npm run -s history-row -- "$T/data.json" >> "$H/history/$(date -u +%Y-%m).jsonl"
+            node -e '
+              const d = require(process.argv[1]); const c = d.calendar;
+              if (c && c.events && c.events.length) {
+                const wk = c.events[0].time.slice(0, 10);
+                require("fs").writeFileSync(process.argv[2] + "/history/calendar/" + wk + ".json", JSON.stringify(c.events));
+              }' "$T/data.json" "$H"
+            git -C "$H" add history
+            git -C "$H" commit -q -m "History $(date -u +%Y-%m-%dT%H:%MZ)"
+            git -C "$H" push -q origin monitor-history
+          }
+
+          for i in $(seq 1 "$CYCLES"); do
+            start=$(date +%s)
+            echo "::group::Cycle $i/$CYCLES at $(date -u +%H:%M:%SZ)"
+            # One bad cycle (feed outage, push race) must not end the loop.
+            if timeout 180 npm run -s collect -- "$T/data.json" "$T/prev.json"; then
+              publish || echo "::warning::publish failed in cycle $i"
+              history || echo "::warning::history append failed in cycle $i"
+              cp "$T/data.json" "$T/prev.json"
+            else
+              echo "::warning::collector failed in cycle $i; keeping the previous snapshot"
+            fi
+            echo "::endgroup::"
+            [ "$i" -lt "$CYCLES" ] || break
+            left=$(( INTERVAL - ($(date +%s) - start) ))
+            [ "$left" -gt 0 ] && sleep "$left"
+          done
+
+      # Hand over to a fresh run before the 6 h job limit. Skipped when this run
+      # was cancelled by a newer one, which then owns the chain.
+      - name: Start next loop
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow list --repo "${{ github.repository }}" && echo "would dispatch next loop"
