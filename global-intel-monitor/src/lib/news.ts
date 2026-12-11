@@ -8,12 +8,23 @@ const FEED_TTL = 55_000;
 const TREND_WINDOW_MS = 60 * 60_000;
 const TREND_MIN = 3;
 
+export const AU_CYBER_FEED = 'Google News AU Cyber';
+
 export const FEEDS = [
   { name: 'BBC World', url: 'http://feeds.bbci.co.uk/news/world/rss.xml' },
   { name: 'Al Jazeera', url: 'https://www.aljazeera.com/xml/rss/all.xml' },
   { name: 'BleepingComputer', url: 'https://www.bleepingcomputer.com/feed/' },
   { name: 'The Hacker News', url: 'https://feeds.feedburner.com/TheHackersNews' },
   { name: 'OilPrice.com', url: 'https://oilprice.com/rss/main' },
+  // None of the feeds above is Australian, so Australian cyber incidents only showed
+  // up when a global outlet happened to cover one. This search feed adds them.
+  {
+    name: AU_CYBER_FEED,
+    url:
+      'https://news.google.com/rss/search?q=' +
+      encodeURIComponent('(cyberattack OR "cyber attack" OR "cyber incident" OR "data breach" OR ransomware OR hackers OR hacked) Australia when:2d') +
+      '&hl=en-AU&gl=AU&ceid=AU:en',
+  },
 ];
 
 const parser = new Parser({
@@ -27,13 +38,17 @@ async function loadFeed(name: string, url: string): Promise<RawItem[]> {
   const feed = await parser.parseURL(url);
   const items: RawItem[] = [];
   for (const it of feed.items ?? []) {
-    const title = stripHtml(it.title ?? '').trim();
+    let title = stripHtml(it.title ?? '').trim();
+    // Google News appends " - Publisher" to titles; drop it so a masthead such as
+    // "The Washington Post" isn't geocoded as the story's location.
+    if (name.startsWith('Google News')) title = title.replace(/\s+-\s+[^-]+$/, '').trim();
     const link = (it.link ?? it.guid ?? '').trim();
     if (!title || !link) continue;
     const dateStr = it.isoDate ?? it.pubDate;
     const d = dateStr ? new Date(dateStr) : null;
     const publishedAt = d && !isNaN(d.getTime()) ? d.toISOString() : new Date().toISOString();
-    const summary = stripHtml(it.contentSnippet ?? it.summary ?? it.content ?? '').slice(0, 320);
+    // Google News summaries are only the title and publisher again, so skip them.
+    const summary = name.startsWith('Google News') ? '' : stripHtml(it.contentSnippet ?? it.summary ?? it.content ?? '').slice(0, 320);
     items.push({
       id: stableId(name, link),
       title,

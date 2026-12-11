@@ -1,8 +1,8 @@
 import { cached, fetchJson, fetchWithTimeout } from './cache';
 import { classifyEvent, scoreSeverity } from './classify';
 import { loadGdeltEvents } from './gdelt';
-import { countryFromHost, geocodeText, jitter, vendorHq } from './geo';
-import { getNews } from './news';
+import { COUNTRY_BY_ISO, countryFromHost, geocodeText, jitter, vendorHq } from './geo';
+import { AU_CYBER_FEED, getNews } from './news';
 import type { EventsResponse, IntelEvent, SourceStatus } from './types';
 
 export const EVENTS_POLL_MS = 90_000;
@@ -158,7 +158,12 @@ async function newsEvents(): Promise<{ events: IntelEvent[]; ok: boolean }> {
   for (const n of news.items) {
     if (new Date(n.publishedAt).getTime() < cutoff) continue;
     const text = `${n.title} ${n.summary}`;
-    const place = geocodeText(n.title) ?? geocodeText(n.summary);
+    // The AU cyber search feed only returns Australian stories, so a headline that
+    // names just a company ("Medibank hack: Russian man sanctioned") still belongs in Australia.
+    const place =
+      n.source === AU_CYBER_FEED
+        ? (/australia|aussie/i.test(text) ? COUNTRY_BY_ISO.AU : geocodeText(n.title)) ?? COUNTRY_BY_ISO.AU
+        : geocodeText(n.title) ?? geocodeText(n.summary);
     if (!place) continue;
     const [dx, dy] = jitter(n.id, place.precision === 'country' ? 1.4 : 0.4);
     events.push({
