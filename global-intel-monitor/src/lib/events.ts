@@ -169,7 +169,8 @@ async function newsEvents(): Promise<{ events: IntelEvent[]; ok: boolean }> {
     events.push({
       id: `news-${n.id}`,
       title: n.title,
-      category: classifyEvent(text),
+      // Every story in the AU cyber feed matched a cyber search, so keep it on the cyber layer.
+      category: n.source === AU_CYBER_FEED ? 'CYBER' : classifyEvent(text),
       severity: scoreSeverity(text),
       lat: place.lat + dy,
       lng: place.lng + dx,
