@@ -1,0 +1,128 @@
+market XAU: LIVE
+market BTC: LIVE
+market WTI: LIVE
+market BRENT: LIVE
+market DXY: LIVE
+market US10Y: LIVE
+market VIX: LIVE
+market ES: LIVE
+market EURUSD: LIVE
+market USDJPY: LIVE
+events GDELT 2.0 Events: LIVE (14)
+events CISA KEV: LIVE (40)
+events News geocoder: LIVE (130)
+news BBC World: LIVE (36)
+news Al Jazeera: LIVE (25)
+news BleepingComputer: LIVE (15)
+news The Hacker News: LIVE (50)
+news OilPrice.com: LIVE (15)
+news Google News AU Cyber: LIVE (100)
+calendar Forex Factory calendar: LIVE (23)
+score 75 HIGH; 184 events, 237 headlines
+
+AU feed items: 96
+  2026-12-11T01:49:57.000Z Hackers demand ransom for Monash IVF data; Bunnings hit by cyberattack
+  2026-12-11T01:45:43.000Z Woolworths Offline 4 Days: Australia Cyberattack Fallout
+  2026-12-11T01:30:48.000Z Was the Attorney-General's Department hacked? Yes, its family dispute resolution register was breached
+  2026-12-11T01:30:00.000Z Your personal information has been stolen in a cyber-attack. Can you sue?
+  2026-12-11T01:17:20.000Z ‘Everyone should be paranoid’: National hacking crisis escalates
+  2026-12-11T01:12:59.000Z Bunnings latest retailer to be hacked, with 70,000 affected
+  2026-12-11T01:06:39.000Z One week, 18 businesses, millions of records: Australia’s cyber breach crisis deepens
+  2026-12-11T01:06:00.000Z Australian attorney general’s department hit by cyber-attack as Woolworths remains offline
+  2026-12-11T01:00:45.000Z ‘We’re at war’: Start-up launches sovereign AI tool to fight cyber attacks
+  2026-12-11T01:00:05.000Z Every Major Australian Cyber Attack in 2026 (And How to Check Your Data)
+  2026-12-11T00:58:00.000Z As Australia is hit by a wave of cyber-attacks, how are they doing it? And why now?
+  2026-12-11T00:58:00.000Z Australian reader callout: tell us your experience with the Woolworths online outage and other cyber-attacks
+  2026-12-11T00:50:36.000Z Australian Attorney-General's Department and Bunnings hit as cyberattack wave widens past 15 firms
+  2026-12-11T00:50:14.000Z Bunnings Warehouse the latest retailer to be hit by cyber attack
+  2026-12-11T00:47:29.000Z Attorney-General’s Department hacked in latest cyberattack
+  2026-12-11T00:46:44.000Z 'Review safety arrangements': Family law workers warned after Attorney General's Department hacked
+  2026-12-11T00:36:50.000Z Attorney-general's department hit by cyber attack, prompting warning over personal details
+  2026-12-11T00:28:01.000Z Can I still use my points? What the Woolworths outage means for you
+  2026-12-11T00:24:00.000Z Australia's December cyber incidents: key learnings for OT/CPS operators
+  2026-12-11T00:09:14.000Z Coles’ big move after Woolies hack
+  2026-12-11T00:07:41.000Z Australia’s Cyberattack Crisis Spirals As Queensland Govt & Bunnings Join The Hit List
+  2026-12-11T00:00:39.000Z AG’s department hacked, safety warning for family court practitioners, domestic violence cases
+  2026-12-10T23:37:16.000Z Can you sue over a data breach in Australia? Yes, but a class action or OAIC complaint is likelier
+  2026-12-10T23:23:38.000Z Woolworths cyber attack shuts its Norwest support office as internal systems stay down, says a person at the r
+  2026-12-10T22:39:07.000Z Woolworths still battling cyber attack as website remains down
+  2026-12-10T22:10:25.000Z Australia faces worst ever cyber attack wave, how can we protect ourselves?
+  2026-12-10T21:48:51.000Z 70,000 records accessed: Now Bunnings victim of cyber breach
+  2026-12-10T21:28:55.000Z Woolworths data breach continues as multiple businesses suffer cyber attacks
+  2026-12-10T21:09:32.000Z Bunnings latest big-name victim in Australia’s growing cyberattack crisis
+  2026-12-10T20:23:17.000Z Premier calls urgent meeting as Qld govt scrambles amid cyber hack chaos
+AU-box events:
+  CYBER News · Google News AU Cyber 2026-12-11T01:49:57.000Z Hackers demand ransom for Monash IVF data; Bunnings hit by cyberattack
+  CYBER News · Google News AU Cyber 2026-12-11T01:45:43.000Z Woolworths Offline 4 Days: Australia Cyberattack Fallout
+  CYBER News · Google News AU Cyber 2026-12-11T01:30:48.000Z Was the Attorney-General's Department hacked? Yes, its family dispute resolution register was breach
+  CYBER News · Google News AU Cyber 2026-12-11T01:30:00.000Z Your personal information has been stolen in a cyber-attack. Can you sue?
+  GEOPOLITICAL News · Google News AU Cyber 2026-12-11T01:17:20.000Z ‘Everyone should be paranoid’: National hacking crisis escalates
+  CYBER News · Google News AU Cyber 2026-12-11T01:12:59.000Z Bunnings latest retailer to be hacked, with 70,000 affected
+  CYBER News · Google News AU Cyber 2026-12-11T01:06:39.000Z One week, 18 businesses, millions of records: Australia’s cyber breach crisis deepens
+  CYBER News · Google News AU Cyber 2026-12-11T01:06:00.000Z Australian attorney general’s department hit by cyber-attack as Woolworths remains offline
+  CYBER News · Google News AU Cyber 2026-12-11T01:00:45.000Z ‘We’re at war’: Start-up launches sovereign AI tool to fight cyber attacks
+  CYBER News · Google News AU Cyber 2026-12-11T01:00:05.000Z Every Major Australian Cyber Attack in 2026 (And How to Check Your Data)
+  CYBER News · Google News AU Cyber 2026-12-11T00:58:00.000Z As Australia is hit by a wave of cyber-attacks, how are they doing it? And why now?
+  CYBER News · Google News AU Cyber 2026-12-11T00:58:00.000Z Australian reader callout: tell us your experience with the Woolworths online outage and other cyber
+  CYBER News · Google News AU Cyber 2026-12-11T00:50:36.000Z Australian Attorney-General's Department and Bunnings hit as cyberattack wave widens past 15 firms
+  CYBER News · Google News AU Cyber 2026-12-11T00:50:14.000Z Bunnings Warehouse the latest retailer to be hit by cyber attack
+  CYBER News · Google News AU Cyber 2026-12-11T00:47:29.000Z Attorney-General’s Department hacked in latest cyberattack
+  CYBER News · Google News AU Cyber 2026-12-11T00:46:44.000Z 'Review safety arrangements': Family law workers warned after Attorney General's Department hacked
+  CYBER News · Google News AU Cyber 2026-12-11T00:36:50.000Z Attorney-general's department hit by cyber attack, prompting warning over personal details
+  AI_INFRA News · Google News AU Cyber 2026-12-11T00:28:01.000Z Can I still use my points? What the Woolworths outage means for you
+  CYBER News · Google News AU Cyber 2026-12-11T00:24:00.000Z Australia's December cyber incidents: key learnings for OT/CPS operators
+  CYBER News · Google News AU Cyber 2026-12-11T00:09:14.000Z Coles’ big move after Woolies hack
+  CYBER News · Google News AU Cyber 2026-12-11T00:07:41.000Z Australia’s Cyberattack Crisis Spirals As Queensland Govt & Bunnings Join The Hit List
+  CYBER News · Google News AU Cyber 2026-12-11T00:00:39.000Z AG’s department hacked, safety warning for family court practitioners, domestic violence cases
+  CYBER News · Google News AU Cyber 2026-12-10T23:37:16.000Z Can you sue over a data breach in Australia? Yes, but a class action or OAIC complaint is likelier
+  CYBER News · Google News AU Cyber 2026-12-10T23:23:38.000Z Woolworths cyber attack shuts its Norwest support office as internal systems stay down, says a perso
+  CYBER News · Google News AU Cyber 2026-12-10T22:39:07.000Z Woolworths still battling cyber attack as website remains down
+  CYBER News · Google News AU Cyber 2026-12-10T22:10:25.000Z Australia faces worst ever cyber attack wave, how can we protect ourselves?
+  CYBER News · Google News AU Cyber 2026-12-10T21:48:51.000Z 70,000 records accessed: Now Bunnings victim of cyber breach
+  CYBER News · Google News AU Cyber 2026-12-10T21:28:55.000Z Woolworths data breach continues as multiple businesses suffer cyber attacks
+  CYBER News · Google News AU Cyber 2026-12-10T21:09:32.000Z Bunnings latest big-name victim in Australia’s growing cyberattack crisis
+  CYBER News · Google News AU Cyber 2026-12-10T20:23:17.000Z Premier calls urgent meeting as Qld govt scrambles amid cyber hack chaos
+  CYBER News · Google News AU Cyber 2026-12-10T20:03:26.000Z 'Malicious actor' targets Qld justice department in cyber attack
+  CYBER News · Google News AU Cyber 2026-12-10T19:50:52.000Z Watch 9News Latest Stories - Season 2026 - Australian companies hit by cyber attack
+  CYBER News · Google News AU Cyber 2026-12-10T19:42:28.000Z Woolworths under scrutiny over cyber defence after data breach
+  AI_INFRA News · BBC World 2026-12-10T19:28:58.000Z AI firms want Australia to change copyright laws - artists are crying foul
+  CYBER News · Google News AU Cyber 2026-12-10T19:20:24.000Z Bunnings, Queensland government department latest hit by cyber attacks
+  CYBER News · Google News AU Cyber 2026-12-10T19:10:50.000Z Bunnings latest Australian company to face data breach
+  CYBER News · Google News AU Cyber 2026-12-10T19:05:07.000Z Bunnings hit by cyberattack in latest online blow to Aussie business
+  GEOPOLITICAL News · Google News AU Cyber 2026-12-10T18:32:00.000Z Other countries are preparing for the worst. What's Australia's plan?
+  AI_INFRA News · Google News AU Cyber 2026-12-10T18:00:00.000Z The economy just got hit with a big new tax. Blame AI
+  GEOPOLITICAL News · Google News AU Cyber 2026-12-10T18:00:00.000Z ‘We’re at war’: Inside Woolworths HQ as IT systems go haywire
+  CYBER News · Google News AU Cyber 2026-12-10T15:29:21.000Z Australia Post says 5.3M personal records exposed in cyberattack
+  CYBER News · Google News AU Cyber 2026-12-10T14:25:45.000Z Major Australian grocery chain takes down online platforms following cyber incident
+  CYBER News · Google News AU Cyber 2026-12-10T13:15:35.000Z Spy agency warns AI hackers can steal data in minutes, as enemy nations target Australians
+  CYBER News · Google News AU Cyber 2026-12-10T12:44:38.000Z How do I protect myself from the Australian cyber attacks? Six steps to take this week
+  AI_INFRA News · Google News AU Cyber 2026-12-10T11:09:14.000Z AI-assisted hacks costing millions of dollars a day
+  CYBER News · Google News AU Cyber 2026-12-10T11:07:34.000Z Qld Justice Department joins cyber fallout
+  CYBER News · Google News AU Cyber 2026-12-10T10:30:12.000Z Australia calls for global action against surge in AI-fuelled cyberattacks
+  CYBER News · Google News AU Cyber 2026-12-10T10:25:11.000Z Australia’s worst cyber month on record: more than 25 organisations hit in just 10 days
+  AI_INFRA News · Google News AU Cyber 2026-12-10T10:14:12.000Z Australia calls for global response to wave of AI-fuelled hacks
+  CYBER News · Google News AU Cyber 2026-12-10T10:08:00.000Z Bunnings cyber attack: Personal details of about 70,000 customers and suppliers exposed
+  CYBER News · Google News AU Cyber 2026-12-10T09:37:18.000Z Why Australia’s Corporate Giants Make Juicy Targets for Hackers
+  CYBER News · Google News AU Cyber 2026-12-10T09:35:18.000Z War rooms and CEO texts: Inside Woolworths’ fight against an “inexcusable” cyber attack
+  CYBER News · Google News AU Cyber 2026-12-10T09:28:00.000Z Bunnings data breach impacts 70,000 customers and suppliers
+  GEOPOLITICAL News · Google News AU Cyber 2026-12-10T09:02:10.000Z Bunnings hit: 70k records exposed in nationwide hacking spree
+  CYBER News · Google News AU Cyber 2026-12-10T08:46:02.000Z Bunnings reveals cyber attack to ASX in latest Aussie company targeted: 'Remain alert'
+  CYBER News · Google News AU Cyber 2026-12-10T08:38:39.000Z Bunnings hit by cyber attack, with 70,000 customer and supplier details accessed
+  GEOPOLITICAL News · Google News AU Cyber 2026-12-10T08:36:35.000Z Listed: Every Aussie company targeted by hacks
+  CYBER News · Google News AU Cyber 2026-12-10T08:36:09.000Z Cyberattack hits Queensland public service, employees warned of suspect Teams calls
+  CYBER News · Google News AU Cyber 2026-12-10T08:35:27.000Z Which Australian companies have been hacked? Bunnings is the latest in a week of cyber attacks
+  CYBER News · Google News AU Cyber 2026-12-10T08:02:06.000Z NAB apologises after cyber incident hits online banking
+  CYBER News · Google News AU Cyber 2026-12-10T08:01:34.000Z Australians share unease about digital reliance amid cyber attacks
+  CYBER News · Google News AU Cyber 2026-12-10T07:54:43.000Z Nation faces new frontier of cyber fear
+  CYBER News · Google News AU Cyber 2026-12-10T07:32:00.000Z Banks, super funds given three weeks to come up with AI hack plans
+  GEOPOLITICAL News · Google News AU Cyber 2026-12-10T07:00:00.000Z Chemist Warehouse takes website down, Bunnings breached
+  GEOPOLITICAL News · Google News AU Cyber 2026-12-10T06:45:16.000Z Attacks will now come ‘thick and fast’
+  CYBER News · Google News AU Cyber 2026-12-10T06:20:06.000Z Australia Post cyber attack reveals shocking government dysfunction
+  CYBER News · Google News AU Cyber 2026-12-10T06:19:55.000Z After this week’s cyberattacks, how safe is your money?
+  CYBER News · Google News AU Cyber 2026-12-10T06:13:31.000Z Hackers demand Monash IVF pay ransom by Sunday or patient data will be released
+  CYBER News · Google News AU Cyber 2026-12-10T06:07:02.000Z Some of Australia's biggest companies hit by major cyberattacks
+  CYBER News · Google News AU Cyber 2026-12-10T05:52:28.000Z Fresh advice released for Australians impacted by cyberattacks
+  CYBER News · Google News AU Cyber 2026-12-10T05:23:00.000Z Woolworths hack throws workers and consumers up in air
+  CYBER News · Google News AU Cyber 2026-12-10T04:51:00.000Z What you need to know about Australian cyber attacks
+  CYBER News · Google News AU Cyber 2026-12-10T03:15:57.000Z Banks, super funds and insurers called to emergency cyber attack briefing
+  CYBER News · Google News AU Cyber 2026-12-10T02:45:42.000Z ‘At least a few days, if not a week’: Cash warning as cyberattacks plague banks, businesses
