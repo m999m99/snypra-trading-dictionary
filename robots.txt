@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://m999m99.github.io/snypra-trading-dictionary/sitemap.xml
