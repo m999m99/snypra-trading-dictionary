@@ -9,7 +9,11 @@ const MACRO = /\b(fed|federal reserve|ecb|boj|bank of england|central bank|inter
 const KINETIC = /\b(missile|missiles|drone strike|airstrike|air strike|strike|strikes|bombing|explosion|blast|killed|dead|casualties|invasion|shelling|attack|attacked|war|clash|clashes|ballistic|nuclear|warhead|troops|offensive)\b/i;
 const CRITICAL = /\b(nuclear|ballistic|mass casualty|state of emergency|martial law|declares war|closure of|closes the strait|shut(s)? down|critical infrastructure|nationwide outage|zero-day|actively exploited|emergency directive)\b/i;
 
+// Unambiguous cyber wording wins over maritime, so "Port of Melbourne cyber attack" is CYBER.
+const STRONG_CYBER = /\b(cyber\w*|ransomware|malware|hack|hacks|hacked|hacking|hacker|hackers|ddos|data breach)\b/i;
+
 export function classifyEvent(text: string): EventCategory {
+  if (STRONG_CYBER.test(text)) return 'CYBER';
   if (MARITIME.test(text)) return 'MARITIME_HORMUZ';
   if (CYBER.test(text)) return 'CYBER';
   if (AI_INFRA.test(text)) return 'AI_INFRA';

@@ -112,7 +112,7 @@ const COUNTRY_ROWS: Array<[string, string, number, number, ...string[]]> = [
   ['MN', 'Mongolia', 46.9, 103.8, 'mongolian'],
   ['KZ', 'Kazakhstan', 48.0, 66.9, 'kazakh', 'astana'],
   ['UZ', 'Uzbekistan', 41.4, 64.6, 'uzbek', 'tashkent'],
-  ['AU', 'Australia', -25.3, 133.8, 'australian', 'sydney', 'canberra', 'melbourne'],
+  ['AU', 'Australia', -25.3, 133.8, 'australian', 'australians', 'aussie', 'sydney', 'canberra', 'melbourne', 'brisbane', 'adelaide', 'hobart', 'queensland', 'new south wales', 'nsw', 'tasmania', 'western australia'],
   ['NZ', 'New Zealand', -40.9, 174.9, 'zealand', 'wellington', 'auckland'],
 ];
 
