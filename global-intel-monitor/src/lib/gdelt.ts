@@ -70,6 +70,19 @@ export function seedGdelt(prev: IntelEvent[]) {
   for (const e of prev) if (e.id.startsWith('gdelt-') && !carried.has(e.id)) carried.set(e.id, e);
 }
 
+/**
+ * The carried 24h events, for when this run's GDELT download fails. The static collector
+ * is a new process every cycle and seeds from the last snapshot, so publishing a snapshot
+ * without them would wipe the whole 24h history after a single GDELT outage.
+ */
+export function carriedGdelt(): IntelEvent[] {
+  const cutoff = Date.now() - WINDOW_MS;
+  return [...carried.values()]
+    .filter((e) => Date.parse(e.timestamp) >= cutoff)
+    .sort((a, b) => b.severity - a.severity || b.timestamp.localeCompare(a.timestamp))
+    .slice(0, MAX_EVENTS);
+}
+
 /* ---------- minimal single-entry ZIP reader (central directory based) ---------- */
 
 export function unzipFirst(buf: Buffer): Buffer {

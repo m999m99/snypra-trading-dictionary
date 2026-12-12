@@ -9,6 +9,7 @@ const TREND_WINDOW_MS = 60 * 60_000;
 const TREND_MIN = 3;
 
 export const AU_CYBER_FEED = 'Google News AU Cyber';
+const AU_CYBER_MAX = 30;
 
 export const FEEDS = [
   { name: 'BBC World', url: 'http://feeds.bbci.co.uk/news/world/rss.xml' },
@@ -105,8 +106,10 @@ export async function getNews(): Promise<NewsResponse> {
   const seenLink = new Set<string>();
   const seenTitle = new Set<string>();
   const merged: RawItem[] = [];
-  for (const { res } of results) {
-    for (const it of res.data ?? []) {
+  for (const { f, res } of results) {
+    // The AU cyber search returns up to 100 items; cap it so it can't crowd global stories off the wire.
+    const items = f.name === AU_CYBER_FEED ? (res.data ?? []).slice().sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, AU_CYBER_MAX) : res.data ?? [];
+    for (const it of items) {
       const nt = normTitle(it.title);
       if (seenLink.has(it.link) || seenTitle.has(nt)) continue;
       seenLink.add(it.link);
