@@ -1,6 +1,6 @@
 import { cached, fetchJson, fetchWithTimeout } from './cache';
 import { classifyEvent, scoreSeverity } from './classify';
-import { loadGdeltEvents } from './gdelt';
+import { carriedGdelt, loadGdeltEvents } from './gdelt';
 import { COUNTRY_BY_ISO, countryFromHost, geocodeText, jitter, vendorHq } from './geo';
 import { AU_CYBER_FEED, getNews } from './news';
 import type { EventsResponse, IntelEvent, SourceStatus } from './types';
@@ -190,12 +190,15 @@ export async function getEvents(): Promise<EventsResponse> {
   // URLhaus is optional: without a free Auth-Key it is switched off and not listed.
   const urlhausOn = !!process.env.URLHAUS_AUTH_KEY?.trim();
   const off = { status: 'DOWN' as const, data: null, fetchedAt: null };
-  const [gdelt, kev, urlhaus, news] = await Promise.all([
+  const [gdeltLive, kev, urlhaus, news] = await Promise.all([
     cached('ev:gdelt', 5 * 60_000, loadGdeltEvents, 60_000),
     cached('ev:kev', 30 * 60_000, loadKev, 120_000),
     urlhausOn ? cached('ev:urlhaus', 5 * 60_000, loadUrlhaus, 120_000) : off,
     newsEvents().catch(() => ({ events: [] as IntelEvent[], ok: false })),
   ]);
+  // GDELT sometimes 404s for a while. Keep showing the carried 24h events, marked CACHED.
+  const held = gdeltLive.data ? [] : carriedGdelt();
+  const gdelt = held.length ? { ...gdeltLive, status: 'CACHED' as const, data: held, fetchedAt: Date.now() } : gdeltLive;
 
   const mk = (name: string, r: { status: SourceStatus['status']; data: IntelEvent[] | null; fetchedAt: number | null; error?: string }): SourceStatus => ({
     name,
